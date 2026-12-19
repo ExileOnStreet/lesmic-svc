@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SVC 48 kHz GTSinger 真唱实测 · 五系统对照</title>
+  <style>
+    :root {
+      --bg: #0e131d;
+      --surface: #161e2e;
+      --surface-alt: #1e283b;
+      --text: #e6ecf5;
+      --muted: #9aa7b8;
+      --border: #2c3950;
+      --accent: #60a5fa;
+      --accent-soft: #1d3557;
+      --purple: #c4b5fd;
+      --purple-bg: #2e1065;
+      --green: #4ade80;
+      --green-bg: #143625;
+      --amber: #fbbf24;
+      --amber-bg: #3b2a11;
+      --red: #f87171;
+      --red-bg: #3f1515;
+      --pink: #f472b6;
+      --pink-bg: rgba(244, 114, 182, 0.16);
+      --cyan: #38bdf8;
+      --cyan-bg: rgba(56, 189, 248, 0.16);
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
+    html.light {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f3f8;
+      --text: #18212f;
+      --muted: #5a6778;
+      --border: #dce2ec;
+      --accent: #2563eb;
+      --accent-soft: #e8f0fe;
+      --purple: #7c3aed;
+      --purple-bg: #f3e8ff;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --pink: #be185d;
+      --pink-bg: #fce7f3;
+      --cyan: #0369a1;
+      --cyan-bg: #e0f2fe;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html, body { overflow-x: hidden; max-width: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: var(--accent); }
+    .container { max-width: 1440px; margin: 0 auto; padding: 18px 20px 64px; }
+    header.hero { background: var(--surface); border-bottom: 1px solid var(--border); padding: 18px 0 16px; }
+    .hero-top {
+      max-width: 1440px; margin: 0 auto; padding: 0 20px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 22px; }
+    .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 13px; color: var(--muted); }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .theme-btn, .tab-btn {
+      background: var(--surface-alt); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 14px; font-size: 13px; cursor: pointer; font-weight: 600;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .tab-btn { color: var(--muted); padding: 6px 13px; }
+    .theme-btn:hover, .tab-btn:hover, a[href="../"]:hover, a[href="../svc-v2/"]:hover, a[href="../svc-ytdlp/"]:hover { border-color: var(--accent); color: var(--accent); }
+    a[href="../"], a[href="../svc-v2/"], a[href="../svc-ytdlp/"] {
+      background: var(--surface-alt); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 13px; font-size: 13px; font-weight: 600;
+      text-decoration: none; display: inline-flex; align-items: center;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .sticky-nav {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+    }
+    .nav-inner {
+      max-width: 1440px; margin: 0 auto; padding: 10px 20px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; margin-bottom: 18px; box-shadow: var(--shadow);
+      max-width: 100%; min-width: 0;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 18px; }
+    .card h3 { margin: 0 0 8px; font-size: 15px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { background: var(--surface-alt); font-weight: 600; white-space: normal; }
+    .th-sub { display: block; font-weight: 500; color: var(--muted); font-size: 11px; line-height: 1.35; margin-top: 2px; }
+    td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    td.num.best { color: var(--green); font-weight: 700; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border);
+    }
+    .badge.ok { background: var(--green-bg); color: var(--green); border-color: transparent; }
+    .badge.warn { background: var(--amber-bg); color: var(--amber); border-color: transparent; }
+    .badge.bad { background: var(--red-bg); color: var(--red); border-color: transparent; }
+    .badge.accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+    .badge.purple { background: var(--purple-bg); color: var(--purple); border-color: transparent; }
+    .badge.gender-f { background: var(--pink-bg); color: var(--pink); border-color: transparent; }
+    .badge.gender-m { background: var(--cyan-bg); color: var(--cyan); border-color: transparent; }
+    .legend-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin: 10px 0 14px;
+    }
+    .legend-item {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px;
+      padding: 7px 10px; font-size: 12px; color: var(--muted);
+    }
+    .legend-item strong { color: var(--text); }
+    audio { display: block; width: 100%; max-width: 100%; min-width: 0; margin: 6px 0 2px; height: 36px; }
+    .muted { color: var(--muted); font-size: 12.5px; }
+    .toolbar-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px;
+      min-width: 0; max-width: 100%;
+    }
+    .empty-state {
+      background: var(--surface-alt); border: 1px dashed var(--border); border-radius: 10px;
+      padding: 16px 18px; color: var(--text);
+    }
+    .empty-state strong { display: block; margin-bottom: 4px; }
+    .sys-name { font-weight: 700; margin-bottom: 4px; }
+    .song-picker {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      min-width: 0; max-width: 100%; flex: 1 1 220px;
+    }
+    .filter-select {
+      background: var(--surface-alt); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 10px; font-size: 13px;
+      width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+    .callout {
+      background: var(--accent-soft); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; margin: 0 0 12px; font-size: 13px;
+    }
+    .listen-shell { display: grid; gap: 12px; min-width: 0; max-width: 100%; }
+    .listen-shell > * { min-width: 0; max-width: 100%; }
+    .listen-song-head {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      min-width: 0; max-width: 100%;
+    }
+    .listen-song-head h3 { margin: 0; font-size: 16px; word-break: break-word; }
+    .listen-badges { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+    .mix-toggle { min-width: 0; max-width: 100%; }
+    .player-box { min-width: 0; max-width: 100%; overflow: hidden; }
+    .source-grid, .voice-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+      min-width: 0; max-width: 100%;
+    }
+    .voice-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; max-width: 100%; }
+    .voice-col h3 { margin: 0; font-size: 13px; }
+    .track-btn {
+      background: var(--surface-alt); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; text-align: left; cursor: pointer; font-weight: 650;
+      min-width: 0; width: 100%; word-break: break-word;
+    }
+    .track-btn .track-sub { display: block; font-weight: 500; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .track-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .metric-pills { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; max-width: 100%; }
+    .metric-pill {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; font-size: 12px; color: var(--muted);
+    }
+    .metric-pill strong { color: var(--text); display: block; font-size: 13px; }
+    footer.card { margin-bottom: 0; }
+    .container, .card, .hero-top, .nav-inner { max-width: 100%; min-width: 0; }
+    @media (max-width: 640px) {
+      .container { padding: 12px; }
+      .card { padding: 12px; }
+      .hero-top, .nav-inner { padding-left: 12px; padding-right: 12px; }
+      .theme-btn, .tab-btn { padding: 6px 8px; font-size: 12px; }
+      .track-btn { padding: 8px; font-size: 12px; }
+      .track-btn .track-sub { font-size: 10px; }
+    }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-top">
+    <div>
+      <h1>SVC 48 kHz GTSinger 真唱实测 · 五系统对照</h1>
+      <div class="hero-meta"><span class="badge accent">svc_gtsinger_eval</span> <span class="badge ok">4 首全曲</span> <span class="badge ok">40 条转换</span> <span class="badge ok">48 kHz</span></div>
+    </div>
+    <div class="hero-actions">
+      <a href="../">← 返回主站</a>
+      <a href="../svc-ytdlp/">10 首全曲实测</a>
+      <a href="../svc-v2/">SVC Benchmark v2</a>
+      <button class="theme-btn" id="theme-toggle" type="button">☀️ 切换浅色模式</button>
+    </div>
+  </div>
+</header>
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <div class="tabs">
+      <a href="../">← 返回主站</a>
+      <a href="../svc-ytdlp/">10 首全曲实测</a>
+      <a href="../svc-v2/">SVC Benchmark v2</a>
+      <a class="tab-btn" href="#listen">试听台</a>
+      <a class="tab-btn" href="#leaderboard">总榜</a>
+      <a class="tab-btn" href="#training">训练摘要</a>
+      <a class="tab-btn" href="#ablation">调参对照</a>
+      <a class="tab-btn" href="#legend">指标说明</a>
+    </div>
+  </div>
+</nav>
+<main class="container">
+<section class="card" id="listen">
+  <h2>同步切换全曲试听台</h2>
+  <p class="muted">选择曲目后，可在混音与干声之间切换，并在原唱、MSST 干声与 5 模型 × 2 个 GTSinger 音色之间瞬时切换；播放进度与暂停状态会保留。</p>
+  <div class="listen-shell">
+    <div class="listen-song-head">
+      <h3 id="listen-song-title">My Way — Elvis Presley</h3>
+      <div class="listen-badges" id="listen-song-badges"><span class="badge accent">EN</span><span class="badge purple">Sing</span></div>
+    </div>
+    <div class="toolbar-row">
+      <label class="muted song-picker">曲目
+        <select class="filter-select" id="listen-song"><option value="02_elvis_my_way">02 · My Way — Elvis Presley [EN · Sing]</option><option value="03_janji_heroes_tonight">03 · Heroes Tonight — Janji feat. Johnning [EN · Sing]</option><option value="07_morikawa_yes_i_will">07 · Yes, I Will... — 森川美穂 [JA · Sing]</option><option value="10_bobby_chen_alone">10 · 不再讓你孤單 — 陳昇 [ZH · Sing]</option></select>
+      </label>
+      <div class="tabs mix-toggle" role="group" aria-label="混音或干声">
+        <button class="tab-btn active" type="button" data-mix="remix">混音 (Remix)</button>
+        <button class="tab-btn" type="button" data-mix="dry">干声 (Dry)</button>
+      </div>
+    </div>
+    <div class="player-box">
+      <audio id="listen-audio" controls preload="metadata"></audio>
+    </div>
+    <div class="source-grid">
+      <button class="track-btn active" type="button" data-track="original">原唱 Original</button>
+      <button class="track-btn" type="button" data-track="msst">MSST 干声</button>
+    </div>
+    <div class="voice-grid"><div class="voice-col"><h3>EN-Tenor-1（男高音）</h3><button class="track-btn" type="button" data-track="rvc_v2_retrained__en_tenor_1">RVC v2<span class="track-sub">MOS / Sim</span></button><button class="track-btn" type="button" data-track="seed_svc__en_tenor_1">Seed-SVC (Zero-Shot Baseline)<span class="track-sub">MOS / Sim</span></button><button class="track-btn" type="button" data-track="sovits_svc_4_1__en_tenor_1">So-VITS-SVC 4.1<span class="track-sub">MOS / Sim</span></button><button class="track-btn" type="button" data-track="reflow_vae_svc__en_tenor_1">ReFlow-VAE-SVC<span class="track-sub">MOS / Sim</span></button><button class="track-btn" type="button" data-track="ddsp_svc_6_3__en_tenor_1">DDSP-SVC 6.3<span class="track-sub">MOS / Sim</span></button></div><div class="voice-col"><h3>ZH-Alto-1（女中音）</h3><button class="track-btn" type="button" data-track="rvc_v2_retrained__zh_alto_1">RVC v2<span class="track-sub">MOS / Sim</span></button><button class="track-btn" type="button" data-track="seed_svc__zh_alto_1">Seed-SVC (Zero-Shot Baseline)<span class="track-sub">MOS / Sim</span></button><button class="track-btn" type="button" data-track="sovits_svc_4_1__zh_alto_1">So-VITS-SVC 4.1<span class="track-sub">MOS / Sim</span></button><button class="track-btn" type="button" data-track="reflow_vae_svc__zh_alto_1">ReFlow-VAE-SVC<span class="track-sub">MOS / Sim</span></button><button class="track-btn" type="button" data-track="ddsp_svc_6_3__zh_alto_1">DDSP-SVC 6.3<span class="track-sub">MOS / Sim</span></button></div></div>
+    <div class="metric-pills" id="listen-metrics"></div>
+  </div>
+</section>
+<section class="card" id="leaderboard"><h2>5 系统 GTSinger 48 kHz 总榜</h2><div class="callout">48 kHz 真唱干声 vs 24 kHz TTS（Fenrir/小何）：GTSinger 总均 SingMOS-Pro 2.871 / WavLM-SV 0.892 / F0-RMSE 58.39 c；24 kHz TTS 总均 SingMOS-Pro 2.910 / WavLM-SV 0.863 / F0-RMSE 59.35 c。音色映射为 EN-Tenor-1 ↔ Fenrir、ZH-Alto-1 ↔ 小何。</div>
+  <div class="toolbar-row">
+    <div class="tabs" role="group" aria-label="榜单筛选"><button class="tab-btn active" type="button" data-filter="overall">Overall</button><button class="tab-btn" type="button" data-filter="en_tenor_1">EN-Tenor-1（男高音）</button><button class="tab-btn" type="button" data-filter="zh_alto_1">ZH-Alto-1（女中音）</button></div>
+    <label class="muted song-picker">按曲目筛选
+      <select class="filter-select" id="song-filter"><option value="">全部 4 首</option><option value="02_elvis_my_way">02 · My Way — Elvis Presley [EN · Sing]</option><option value="03_janji_heroes_tonight">03 · Heroes Tonight — Janji feat. Johnning [EN · Sing]</option><option value="07_morikawa_yes_i_will">07 · Yes, I Will... — 森川美穂 [JA · Sing]</option><option value="10_bobby_chen_alone">10 · 不再讓你孤單 — 陳昇 [ZH · Sing]</option></select>
+    </label>
+  </div>
+  <p class="muted">绿色数字是当前筛选里的最优值。Seed-SVC 固定标为 Seed-SVC (Zero-Shot Baseline)。全部试听输出按 -16.0 LUFS 响度对齐。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>系统 / 范式<span class="th-sub">Zero-Shot 与训练型</span></th><th>SingMOS-Pro ↑<span class="th-sub">歌声感知质量 1–5</span></th><th>WavLM-SV ↑<span class="th-sub">目标音色余弦像度</span></th><th>F0-RMSE (c) ↓<span class="th-sub">八度对齐音高均方根误差</span></th><th>F0-Corr ↑<span class="th-sub">音高曲线相关度</span></th><th>GPE % ↓<span class="th-sub">大音偏帧占比 &gt;50c</span></th><th>VDE % ↓<span class="th-sub">清浊音判错率</span></th><th>FFE % ↓<span class="th-sub">综合音高帧错误率</span></th><th>4–22 kHz %<span class="th-sub">4–22 kHz 能量占比</span></th><th>平坦度<span class="th-sub">频谱平坦度</span></th><th>平均 RTF ↓<span class="th-sub">推理耗时 / 成片时长</span></th></tr></thead>
+    <tbody id="leaderboard-body"><tr><td><div class="sys-name">RVC v2</div><div style="display:flex;gap:6px;align-items:center;"><span class="badge purple">训练型</span><span class="muted">n=8</span></div></td><td class="num best">3.258</td><td class="num">0.885</td><td class="num">94.60</td><td class="num">0.974</td><td class="num">16.62</td><td class="num">3.47</td><td class="num">14.28</td><td class="num">0.76</td><td class="num">0.00094</td><td class="num best">0.077</td></tr><tr><td><div class="sys-name">Seed-SVC (Zero-Shot Baseline)</div><div style="display:flex;gap:6px;align-items:center;"><span class="badge accent">Zero-Shot</span><span class="muted">n=8</span></div></td><td class="num">3.168</td><td class="num">0.894</td><td class="num">77.55</td><td class="num">0.981</td><td class="num">11.19</td><td class="num best">1.68</td><td class="num">9.34</td><td class="num">0.85</td><td class="num">0.00070</td><td class="num">0.368</td></tr><tr><td><div class="sys-name">So-VITS-SVC 4.1</div><div style="display:flex;gap:6px;align-items:center;"><span class="badge purple">训练型</span><span class="muted">n=8</span></div></td><td class="num">2.667</td><td class="num best">0.901</td><td class="num">46.74</td><td class="num">0.993</td><td class="num">6.39</td><td class="num">3.71</td><td class="num">7.99</td><td class="num">0.69</td><td class="num">0.00072</td><td class="num">0.120</td></tr><tr><td><div class="sys-name">ReFlow-VAE-SVC</div><div style="display:flex;gap:6px;align-items:center;"><span class="badge purple">训练型</span><span class="muted">n=8</span></div></td><td class="num">2.661</td><td class="num">0.888</td><td class="num">36.98</td><td class="num best">0.995</td><td class="num">3.00</td><td class="num">2.41</td><td class="num">4.42</td><td class="num">1.14</td><td class="num">0.00133</td><td class="num">0.195</td></tr><tr><td><div class="sys-name">DDSP-SVC 6.3</div><div style="display:flex;gap:6px;align-items:center;"><span class="badge purple">训练型</span><span class="muted">n=8</span></div></td><td class="num">2.599</td><td class="num">0.892</td><td class="num best">36.08</td><td class="num best">0.995</td><td class="num best">2.94</td><td class="num">2.30</td><td class="num best">4.26</td><td class="num">1.68</td><td class="num">0.00195</td><td class="num">0.099</td></tr></tbody>
+  </table></div></section>
+<section class="card" id="training">
+  <h2>8 个已训模型摘要</h2>
+  <p class="muted">Seed-SVC (Zero-Shot Baseline) 为零样本系统，不进入本表。ReFlow-VAE-SVC 训练学习率固定为 LR=1e-4；DDSP-SVC 6.3 使用 6.3-Pretrain 底模微调。</p>
+  <div class="table-wrap"><table>
+    <thead><tr>
+      <th>模型</th><th>音色</th><th>checkpoint</th><th>step</th><th>val loss</th><th>耗时</th><th>说明</th>
+    </tr></thead>
+    <tbody><tr><td>RVC v2</td><td>EN-Tenor-1（男高音）</td><td>eval_en_tenor_1_gtsinger_120e_9000s.pth</td><td class="num">9000</td><td class="num">0.5066</td><td class="num">52 min 28 s</td><td>held-out log-mel MAE</td></tr><tr><td>RVC v2</td><td>ZH-Alto-1（女中音）</td><td>eval_zh_alto_1_gtsinger_120e_9120s.pth</td><td class="num">9120</td><td class="num">0.4740</td><td class="num">53 min 3 s</td><td>held-out log-mel MAE</td></tr><tr><td>So-VITS-SVC 4.1</td><td>EN-Tenor-1（男高音）</td><td>G_1000.pth</td><td class="num">1000</td><td class="num">0.4987</td><td class="num">28 min 6 s</td><td>held-out log-mel MAE</td></tr><tr><td>So-VITS-SVC 4.1</td><td>ZH-Alto-1（女中音）</td><td>G_2100.pth</td><td class="num">2100</td><td class="num">0.4650</td><td class="num">29 min 26 s</td><td>held-out log-mel MAE</td></tr><tr><td>ReFlow-VAE-SVC</td><td>EN-Tenor-1（男高音）</td><td>model_1000.pt</td><td class="num">1000</td><td class="num">0.0490</td><td class="num">8 min 39 s</td><td>ReFlow LR=1e-4</td></tr><tr><td>ReFlow-VAE-SVC</td><td>ZH-Alto-1（女中音）</td><td>model_1000.pt</td><td class="num">1000</td><td class="num">0.0482</td><td class="num">8 min 54 s</td><td>ReFlow LR=1e-4</td></tr><tr><td>DDSP-SVC 6.3</td><td>EN-Tenor-1（男高音）</td><td>model_250.pt</td><td class="num">250</td><td class="num">0.4158</td><td class="num">3 min 32 s</td><td>DDSP 6.3-Pretrain</td></tr><tr><td>DDSP-SVC 6.3</td><td>ZH-Alto-1（女中音）</td><td>model_500.pt</td><td class="num">500</td><td class="num">0.3859</td><td class="num">3 min 33 s</td><td>DDSP 6.3-Pretrain</td></tr></tbody>
+  </table></div>
+</section>
+<section class="card" id="ablation">
+  <h2>Fenrir/小何 调参与 DDSP6.3-Pretrain 对照</h2>
+  <p class="muted">本表来自 24 kHz TTS 音色（Fenrir / 小何）上的 02 / 03 / 07 调参批次，用来对照 Seed-SVC 步数、RVC index、So-VITS 增强、ReFlow 步数，以及 DDSP-SVC 6.3 从 scratch 到 6.3-Pretrain 微调的前后差异。Seed-SVC 固定标为 Seed-SVC (Zero-Shot Baseline)。</p>
+  <div class="table-wrap"><table>
+    <thead><tr>
+      <th>变体</th><th>SingMOS-Pro ↑</th><th>WavLM-SV ↑</th><th>F0-RMSE (c) ↓</th>
+      <th>FFE % ↓</th><th>4–22 kHz %</th><th>平均 RTF ↓</th>
+    </tr></thead>
+    <tbody><tr><td><div class="sys-name">RVC v2 · 原版</div><div class="muted">Fenrir / 小何 原版基线</div></td><td class="num">3.447</td><td class="num">0.876</td><td class="num">70.29</td><td class="num">15.12</td><td class="num">0.93</td><td class="num">0.055</td></tr><tr><td><div class="sys-name">Seed-SVC (Zero-Shot Baseline) · 原版</div><div class="muted">Fenrir / 小何 原版基线</div></td><td class="num">2.982</td><td class="num">0.895</td><td class="num">67.72</td><td class="num">11.89</td><td class="num">3.04</td><td class="num">0.449</td></tr><tr><td><div class="sys-name">So-VITS-SVC 4.1 · 原版</div><div class="muted">Fenrir / 小何 原版基线</div></td><td class="num">2.909</td><td class="num">0.868</td><td class="num">59.16</td><td class="num">9.42</td><td class="num">0.99</td><td class="num">0.097</td></tr><tr><td><div class="sys-name">ReFlow-VAE-SVC · 原版</div><div class="muted">Fenrir / 小何 原版基线</div></td><td class="num">2.975</td><td class="num">0.855</td><td class="num">48.17</td><td class="num">5.69</td><td class="num">0.84</td><td class="num">0.084</td></tr><tr><td><div class="sys-name">DDSP-SVC 6.3 · 原版</div><div class="muted">Fenrir / 小何 原版基线</div></td><td class="num">2.698</td><td class="num">0.838</td><td class="num">45.50</td><td class="num">6.54</td><td class="num">1.49</td><td class="num">0.056</td></tr><tr><td><div class="sys-name">Seed-SVC (Zero-Shot Baseline) · 45 steps, 10 s ref</div><div class="muted">45 steps, 10 s ref</div></td><td class="num">3.000</td><td class="num">0.901</td><td class="num">69.82</td><td class="num">10.33</td><td class="num">3.34</td><td class="num">0.371</td></tr><tr><td><div class="sys-name">RVC v2 · Index 0.00</div><div class="muted">Index 0.00</div></td><td class="num">3.277</td><td class="num">0.869</td><td class="num">68.51</td><td class="num">14.89</td><td class="num">0.95</td><td class="num">0.079</td></tr><tr><td><div class="sys-name">RVC v2 · Index 0.35</div><div class="muted">Index 0.35</div></td><td class="num">3.399</td><td class="num">0.875</td><td class="num">70.87</td><td class="num">14.92</td><td class="num">0.97</td><td class="num">0.073</td></tr><tr><td><div class="sys-name">So-VITS-SVC 4.1 · NSF-HiFiGAN enhancer</div><div class="muted">NSF-HiFiGAN enhancer</div></td><td class="num">2.855</td><td class="num">0.853</td><td class="num">52.91</td><td class="num">7.94</td><td class="num">0.78</td><td class="num">0.146</td></tr><tr><td><div class="sys-name">ReFlow-VAE-SVC · 50 steps, model_1000.pt</div><div class="muted">50 steps, model_1000.pt</div></td><td class="num">2.962</td><td class="num">0.854</td><td class="num">42.96</td><td class="num">5.65</td><td class="num">0.85</td><td class="num">0.194</td></tr><tr><td><div class="sys-name">DDSP-SVC 6.3 · Scratch, 50 steps</div><div class="muted">Scratch, 50 steps</div></td><td class="num">2.695</td><td class="num">0.838</td><td class="num">45.57</td><td class="num">6.54</td><td class="num">1.49</td><td class="num">0.099</td></tr><tr><td><div class="sys-name">DDSP-SVC 6.3 · Pretrained + fine-tuned, 50 steps</div><div class="muted">Pretrained + fine-tuned, 50 steps</div></td><td class="num">2.952</td><td class="num">0.844</td><td class="num">40.48</td><td class="num">5.07</td><td class="num">1.06</td><td class="num">0.101</td></tr></tbody>
+  </table></div>
+</section>
+<footer class="card" id="legend">
+  <h2>指标说明</h2>
+  <div class="legend-grid"><div class="legend-item"><strong>SingMOS-Pro</strong><div>歌声感知质量，1 到 5，越高越耐听。</div></div><div class="legend-item"><strong>WavLM-SV</strong><div>转换结果与 GTSinger 目标音色参考的余弦像度，越接近 1 越像。</div></div><div class="legend-item"><strong>F0-RMSE (c)</strong><div>八度对齐后的音高均方根误差，单位音分，越低越准。</div></div><div class="legend-item"><strong>F0-Corr</strong><div>对齐后音高曲线与源干声的相关度，越高越跟旋律。</div></div><div class="legend-item"><strong>GPE %</strong><div>双方都判为浊音且误差超过 50 音分的帧占比，越低越好。</div></div><div class="legend-item"><strong>VDE %</strong><div>清音 / 浊音判断与参考不一致的帧占比，越低越好。</div></div><div class="legend-item"><strong>FFE %</strong><div>综合音高帧错误率，越低越稳。</div></div><div class="legend-item"><strong>4–22 kHz %</strong><div>4–22 kHz 频带能量占比，用来观察高频空气感。</div></div><div class="legend-item"><strong>质心</strong><div>频谱质心，单位 Hz。</div></div><div class="legend-item"><strong>平坦度</strong><div>频谱平坦度，越低越偏谐波结构。</div></div><div class="legend-item"><strong>移调</strong><div>相对源干声的半音偏移，按目标音色音域预先设定。</div></div><div class="legend-item"><strong>平均 RTF</strong><div>推理耗时除以成片时长，小于 1 表示快于实时。</div></div><div class="legend-item"><strong>响度</strong><div>Dry 与 Remix 都收到 -16.0 LUFS，便于同曲对照。</div></div><div class="legend-item"><strong>48 kHz vs 24 kHz</strong><div>本页主结果是 GTSinger 48 kHz 真唱参考；对照栏引用 24 kHz TTS 音色 Fenrir / 小何。</div></div></div>
+</footer>
+</main>
+<script type="application/json" id="gtsinger-board">{"systems": ["rvc_v2_retrained", "seed_svc", "sovits_svc_4_1", "reflow_vae_svc", "ddsp_svc_6_3"], "labels": {"rvc_v2_retrained": "RVC v2", "seed_svc": "Seed-SVC (Zero-Shot Baseline)", "sovits_svc_4_1": "So-VITS-SVC 4.1", "reflow_vae_svc": "ReFlow-VAE-SVC", "ddsp_svc_6_3": "DDSP-SVC 6.3"}, "columns": [{"key": "singmos_pro", "higher": true, "digits": 3}, {"key": "wavlm_sv_sim", "higher": true, "digits": 3}, {"key": "f0_rmse_cents", "higher": false, "digits": 2}, {"key": "f0_corr", "higher": true, "digits": 3}, {"key": "gpe_pct", "higher": false, "digits": 2}, {"key": "vde_pct", "higher": false, "digits": 2}, {"key": "ffe_pct", "higher": false, "digits": 2}, {"key": "band_4_22_pct", "higher": null, "digits": 2}, {"key": "flatness", "higher": null, "digits": 5}, {"key": "infer_rtf", "higher": false, "digits": 3}], "songs": {"02_elvis_my_way": {"overall": {"rvc_v2_retrained": {"n": 2, "singmos_pro": 3.287, "wavlm_sv_sim": 0.867, "f0_rmse_cents": 100.24, "f0_corr": 0.978, "gpe_pct": 12.51, "vde_pct": 3.08, "ffe_pct": 12.03, "flatness": 0.0009, "infer_rtf": 0.097, "centroid_hz": 775.0, "band_4_22_pct": 0.82}, "seed_svc": {"n": 2, "singmos_pro": 3.262, "wavlm_sv_sim": 0.849, "f0_rmse_cents": 62.27, "f0_corr": 0.993, "gpe_pct": 14.54, "vde_pct": 1.44, "ffe_pct": 12.07, "flatness": 0.00066, "infer_rtf": 0.39, "centroid_hz": 935.5, "band_4_22_pct": 0.82}, "sovits_svc_4_1": {"n": 2, "singmos_pro": 2.736, "wavlm_sv_sim": 0.884, "f0_rmse_cents": 46.16, "f0_corr": 0.996, "gpe_pct": 9.19, "vde_pct": 2.91, "ffe_pct": 9.51, "flatness": 0.00072, "infer_rtf": 0.142, "centroid_hz": 698.6, "band_4_22_pct": 0.67}, "reflow_vae_svc": {"n": 2, "singmos_pro": 2.717, "wavlm_sv_sim": 0.843, "f0_rmse_cents": 32.75, "f0_corr": 0.998, "gpe_pct": 2.75, "vde_pct": 2.4, "ffe_pct": 4.38, "flatness": 0.00098, "infer_rtf": 0.223, "centroid_hz": 688.7, "band_4_22_pct": 0.84}, "ddsp_svc_6_3": {"n": 2, "singmos_pro": 2.641, "wavlm_sv_sim": 0.86, "f0_rmse_cents": 31.58, "f0_corr": 0.998, "gpe_pct": 2.59, "vde_pct": 2.22, "ffe_pct": 4.09, "flatness": 0.00142, "infer_rtf": 0.106, "centroid_hz": 715.9, "band_4_22_pct": 1.13}}, "en_tenor_1": {"rvc_v2_retrained": {"n": 1, "singmos_pro": 3.728, "wavlm_sv_sim": 0.805, "f0_rmse_cents": 54.47, "f0_corr": 0.995, "gpe_pct": 13.19, "vde_pct": 2.93, "ffe_pct": 12.41, "flatness": 0.00065, "infer_rtf": 0.119, "centroid_hz": 665.9, "band_4_22_pct": 0.3}, "seed_svc": {"n": 1, "singmos_pro": 3.629, "wavlm_sv_sim": 0.83, "f0_rmse_cents": 60.65, "f0_corr": 0.994, "gpe_pct": 16.63, "vde_pct": 1.63, "ffe_pct": 13.78, "flatness": 0.00054, "infer_rtf": 0.409, "centroid_hz": 894.7, "band_4_22_pct": 0.41}, "sovits_svc_4_1": {"n": 1, "singmos_pro": 3.111, "wavlm_sv_sim": 0.843, "f0_rmse_cents": 48.43, "f0_corr": 0.996, "gpe_pct": 9.04, "vde_pct": 2.72, "ffe_pct": 9.27, "flatness": 0.00068, "infer_rtf": 0.165, "centroid_hz": 605.2, "band_4_22_pct": 0.43}, "reflow_vae_svc": {"n": 1, "singmos_pro": 2.918, "wavlm_sv_sim": 0.788, "f0_rmse_cents": 39.27, "f0_corr": 0.997, "gpe_pct": 3.08, "vde_pct": 2.54, "ffe_pct": 4.75, "flatness": 0.0007, "infer_rtf": 0.242, "centroid_hz": 631.1, "band_4_22_pct": 0.45}, "ddsp_svc_6_3": {"n": 1, "singmos_pro": 2.853, "wavlm_sv_sim": 0.795, "f0_rmse_cents": 37.58, "f0_corr": 0.998, "gpe_pct": 3.02, "vde_pct": 2.09, "ffe_pct": 4.28, "flatness": 0.00105, "infer_rtf": 0.106, "centroid_hz": 645.8, "band_4_22_pct": 0.67}}, "zh_alto_1": {"rvc_v2_retrained": {"n": 1, "singmos_pro": 2.846, "wavlm_sv_sim": 0.928, "f0_rmse_cents": 146.01, "f0_corr": 0.961, "gpe_pct": 11.83, "vde_pct": 3.22, "ffe_pct": 11.65, "flatness": 0.00115, "infer_rtf": 0.076, "centroid_hz": 884.1, "band_4_22_pct": 1.34}, "seed_svc": {"n": 1, "singmos_pro": 2.895, "wavlm_sv_sim": 0.868, "f0_rmse_cents": 63.89, "f0_corr": 0.993, "gpe_pct": 12.45, "vde_pct": 1.24, "ffe_pct": 10.36, "flatness": 0.00078, "infer_rtf": 0.371, "centroid_hz": 976.3, "band_4_22_pct": 1.23}, "sovits_svc_4_1": {"n": 1, "singmos_pro": 2.362, "wavlm_sv_sim": 0.926, "f0_rmse_cents": 43.89, "f0_corr": 0.997, "gpe_pct": 9.34, "vde_pct": 3.1, "ffe_pct": 9.75, "flatness": 0.00076, "infer_rtf": 0.119, "centroid_hz": 792.0, "band_4_22_pct": 0.92}, "reflow_vae_svc": {"n": 1, "singmos_pro": 2.516, "wavlm_sv_sim": 0.898, "f0_rmse_cents": 26.22, "f0_corr": 0.999, "gpe_pct": 2.43, "vde_pct": 2.25, "ffe_pct": 4.0, "flatness": 0.00125, "infer_rtf": 0.204, "centroid_hz": 746.3, "band_4_22_pct": 1.23}, "ddsp_svc_6_3": {"n": 1, "singmos_pro": 2.43, "wavlm_sv_sim": 0.924, "f0_rmse_cents": 25.58, "f0_corr": 0.999, "gpe_pct": 2.16, "vde_pct": 2.35, "ffe_pct": 3.9, "flatness": 0.00178, "infer_rtf": 0.106, "centroid_hz": 786.0, "band_4_22_pct": 1.6}}}, "03_janji_heroes_tonight": {"overall": {"rvc_v2_retrained": {"n": 2, "singmos_pro": 3.396, "wavlm_sv_sim": 0.918, "f0_rmse_cents": 58.61, "f0_corr": 0.987, "gpe_pct": 5.95, "vde_pct": 2.64, "ffe_pct": 6.71, "flatness": 0.00113, "infer_rtf": 0.08, "centroid_hz": 772.3, "band_4_22_pct": 0.79}, "seed_svc": {"n": 2, "singmos_pro": 3.228, "wavlm_sv_sim": 0.919, "f0_rmse_cents": 95.44, "f0_corr": 0.967, "gpe_pct": 10.88, "vde_pct": 1.83, "ffe_pct": 9.41, "flatness": 0.00084, "infer_rtf": 0.371, "centroid_hz": 885.2, "band_4_22_pct": 0.73}, "sovits_svc_4_1": {"n": 2, "singmos_pro": 2.68, "wavlm_sv_sim": 0.926, "f0_rmse_cents": 66.98, "f0_corr": 0.983, "gpe_pct": 5.88, "vde_pct": 3.34, "ffe_pct": 7.34, "flatness": 0.00091, "infer_rtf": 0.127, "centroid_hz": 791.5, "band_4_22_pct": 0.91}, "reflow_vae_svc": {"n": 2, "singmos_pro": 2.721, "wavlm_sv_sim": 0.922, "f0_rmse_cents": 52.35, "f0_corr": 0.989, "gpe_pct": 3.48, "vde_pct": 2.62, "ffe_pct": 5.0, "flatness": 0.00202, "infer_rtf": 0.188, "centroid_hz": 873.8, "band_4_22_pct": 1.72}, "ddsp_svc_6_3": {"n": 2, "singmos_pro": 2.674, "wavlm_sv_sim": 0.927, "f0_rmse_cents": 54.61, "f0_corr": 0.989, "gpe_pct": 3.43, "vde_pct": 2.66, "ffe_pct": 5.0, "flatness": 0.00337, "infer_rtf": 0.105, "centroid_hz": 1015.1, "band_4_22_pct": 2.97}}, "en_tenor_1": {"rvc_v2_retrained": {"n": 1, "singmos_pro": 3.456, "wavlm_sv_sim": 0.943, "f0_rmse_cents": 57.02, "f0_corr": 0.987, "gpe_pct": 5.82, "vde_pct": 2.6, "ffe_pct": 6.61, "flatness": 0.00077, "infer_rtf": 0.082, "centroid_hz": 884.7, "band_4_22_pct": 0.46}, "seed_svc": {"n": 1, "singmos_pro": 3.594, "wavlm_sv_sim": 0.921, "f0_rmse_cents": 93.83, "f0_corr": 0.968, "gpe_pct": 10.16, "vde_pct": 2.05, "ffe_pct": 9.13, "flatness": 0.00075, "infer_rtf": 0.372, "centroid_hz": 1062.6, "band_4_22_pct": 0.34}, "sovits_svc_4_1": {"n": 1, "singmos_pro": 2.749, "wavlm_sv_sim": 0.939, "f0_rmse_cents": 66.8, "f0_corr": 0.983, "gpe_pct": 5.88, "vde_pct": 3.22, "ffe_pct": 7.23, "flatness": 0.00075, "infer_rtf": 0.13, "centroid_hz": 888.0, "band_4_22_pct": 0.51}, "reflow_vae_svc": {"n": 1, "singmos_pro": 2.745, "wavlm_sv_sim": 0.927, "f0_rmse_cents": 51.15, "f0_corr": 0.99, "gpe_pct": 3.52, "vde_pct": 2.69, "ffe_pct": 5.11, "flatness": 0.00145, "infer_rtf": 0.188, "centroid_hz": 968.3, "band_4_22_pct": 1.2}, "ddsp_svc_6_3": {"n": 1, "singmos_pro": 2.742, "wavlm_sv_sim": 0.934, "f0_rmse_cents": 54.84, "f0_corr": 0.989, "gpe_pct": 3.29, "vde_pct": 2.74, "ffe_pct": 4.99, "flatness": 0.00247, "infer_rtf": 0.105, "centroid_hz": 1070.6, "band_4_22_pct": 2.33}}, "zh_alto_1": {"rvc_v2_retrained": {"n": 1, "singmos_pro": 3.337, "wavlm_sv_sim": 0.893, "f0_rmse_cents": 60.2, "f0_corr": 0.986, "gpe_pct": 6.07, "vde_pct": 2.68, "ffe_pct": 6.82, "flatness": 0.00149, "infer_rtf": 0.078, "centroid_hz": 659.9, "band_4_22_pct": 1.12}, "seed_svc": {"n": 1, "singmos_pro": 2.862, "wavlm_sv_sim": 0.917, "f0_rmse_cents": 97.06, "f0_corr": 0.965, "gpe_pct": 11.59, "vde_pct": 1.62, "ffe_pct": 9.68, "flatness": 0.00094, "infer_rtf": 0.371, "centroid_hz": 707.8, "band_4_22_pct": 1.11}, "sovits_svc_4_1": {"n": 1, "singmos_pro": 2.612, "wavlm_sv_sim": 0.913, "f0_rmse_cents": 67.16, "f0_corr": 0.983, "gpe_pct": 5.87, "vde_pct": 3.46, "ffe_pct": 7.44, "flatness": 0.00108, "infer_rtf": 0.123, "centroid_hz": 695.1, "band_4_22_pct": 1.31}, "reflow_vae_svc": {"n": 1, "singmos_pro": 2.698, "wavlm_sv_sim": 0.917, "f0_rmse_cents": 53.55, "f0_corr": 0.989, "gpe_pct": 3.44, "vde_pct": 2.54, "ffe_pct": 4.89, "flatness": 0.0026, "infer_rtf": 0.187, "centroid_hz": 779.3, "band_4_22_pct": 2.24}, "ddsp_svc_6_3": {"n": 1, "singmos_pro": 2.606, "wavlm_sv_sim": 0.92, "f0_rmse_cents": 54.37, "f0_corr": 0.989, "gpe_pct": 3.57, "vde_pct": 2.57, "ffe_pct": 5.0, "flatness": 0.00427, "infer_rtf": 0.106, "centroid_hz": 959.6, "band_4_22_pct": 3.61}}}, "07_morikawa_yes_i_will": {"overall": {"rvc_v2_retrained": {"n": 2, "singmos_pro": 3.196, "wavlm_sv_sim": 0.87, "f0_rmse_cents": 93.62, "f0_corr": 0.974, "gpe_pct": 33.68, "vde_pct": 5.1, "ffe_pct": 26.09, "flatness": 0.00098, "infer_rtf": 0.069, "centroid_hz": 718.4, "band_4_22_pct": 0.78}, "seed_svc": {"n": 2, "singmos_pro": 3.163, "wavlm_sv_sim": 0.924, "f0_rmse_cents": 75.84, "f0_corr": 0.983, "gpe_pct": 13.64, "vde_pct": 2.58, "ffe_pct": 11.27, "flatness": 0.00085, "infer_rtf": 0.362, "centroid_hz": 791.1, "band_4_22_pct": 0.95}, "sovits_svc_4_1": {"n": 2, "singmos_pro": 2.569, "wavlm_sv_sim": 0.895, "f0_rmse_cents": 48.15, "f0_corr": 0.993, "gpe_pct": 7.38, "vde_pct": 7.08, "ffe_pct": 11.59, "flatness": 0.00078, "infer_rtf": 0.105, "centroid_hz": 670.8, "band_4_22_pct": 0.74}, "reflow_vae_svc": {"n": 2, "singmos_pro": 2.579, "wavlm_sv_sim": 0.887, "f0_rmse_cents": 45.75, "f0_corr": 0.994, "gpe_pct": 4.27, "vde_pct": 3.83, "ffe_pct": 6.48, "flatness": 0.00167, "infer_rtf": 0.19, "centroid_hz": 744.2, "band_4_22_pct": 1.45}, "ddsp_svc_6_3": {"n": 2, "singmos_pro": 2.531, "wavlm_sv_sim": 0.884, "f0_rmse_cents": 39.43, "f0_corr": 0.995, "gpe_pct": 4.29, "vde_pct": 3.6, "ffe_pct": 6.28, "flatness": 0.0022, "infer_rtf": 0.097, "centroid_hz": 829.6, "band_4_22_pct": 1.96}}, "en_tenor_1": {"rvc_v2_retrained": {"n": 1, "singmos_pro": 3.377, "wavlm_sv_sim": 0.794, "f0_rmse_cents": 98.61, "f0_corr": 0.972, "gpe_pct": 34.51, "vde_pct": 5.25, "ffe_pct": 26.91, "flatness": 0.00069, "infer_rtf": 0.069, "centroid_hz": 622.9, "band_4_22_pct": 0.34}, "seed_svc": {"n": 1, "singmos_pro": 3.189, "wavlm_sv_sim": 0.907, "f0_rmse_cents": 95.99, "f0_corr": 0.974, "gpe_pct": 16.42, "vde_pct": 3.25, "ffe_pct": 13.69, "flatness": 0.00074, "infer_rtf": 0.362, "centroid_hz": 775.4, "band_4_22_pct": 0.61}, "sovits_svc_4_1": {"n": 1, "singmos_pro": 2.878, "wavlm_sv_sim": 0.853, "f0_rmse_cents": 49.54, "f0_corr": 0.993, "gpe_pct": 7.71, "vde_pct": 6.3, "ffe_pct": 11.03, "flatness": 0.00061, "infer_rtf": 0.107, "centroid_hz": 583.2, "band_4_22_pct": 0.45}, "reflow_vae_svc": {"n": 1, "singmos_pro": 2.6, "wavlm_sv_sim": 0.827, "f0_rmse_cents": 56.09, "f0_corr": 0.991, "gpe_pct": 5.28, "vde_pct": 4.5, "ffe_pct": 7.8, "flatness": 0.00102, "infer_rtf": 0.19, "centroid_hz": 674.9, "band_4_22_pct": 0.82}, "ddsp_svc_6_3": {"n": 1, "singmos_pro": 2.635, "wavlm_sv_sim": 0.825, "f0_rmse_cents": 47.38, "f0_corr": 0.994, "gpe_pct": 4.95, "vde_pct": 3.94, "ffe_pct": 7.02, "flatness": 0.00152, "infer_rtf": 0.098, "centroid_hz": 752.5, "band_4_22_pct": 1.36}}, "zh_alto_1": {"rvc_v2_retrained": {"n": 1, "singmos_pro": 3.015, "wavlm_sv_sim": 0.946, "f0_rmse_cents": 88.62, "f0_corr": 0.977, "gpe_pct": 32.85, "vde_pct": 4.95, "ffe_pct": 25.28, "flatness": 0.00126, "infer_rtf": 0.069, "centroid_hz": 813.9, "band_4_22_pct": 1.21}, "seed_svc": {"n": 1, "singmos_pro": 3.137, "wavlm_sv_sim": 0.94, "f0_rmse_cents": 55.7, "f0_corr": 0.991, "gpe_pct": 10.87, "vde_pct": 1.91, "ffe_pct": 8.84, "flatness": 0.00095, "infer_rtf": 0.362, "centroid_hz": 806.8, "band_4_22_pct": 1.3}, "sovits_svc_4_1": {"n": 1, "singmos_pro": 2.26, "wavlm_sv_sim": 0.937, "f0_rmse_cents": 46.76, "f0_corr": 0.994, "gpe_pct": 7.05, "vde_pct": 7.87, "ffe_pct": 12.15, "flatness": 0.00094, "infer_rtf": 0.104, "centroid_hz": 758.5, "band_4_22_pct": 1.03}, "reflow_vae_svc": {"n": 1, "singmos_pro": 2.558, "wavlm_sv_sim": 0.946, "f0_rmse_cents": 35.4, "f0_corr": 0.997, "gpe_pct": 3.25, "vde_pct": 3.15, "ffe_pct": 5.17, "flatness": 0.00232, "infer_rtf": 0.189, "centroid_hz": 813.6, "band_4_22_pct": 2.08}, "ddsp_svc_6_3": {"n": 1, "singmos_pro": 2.426, "wavlm_sv_sim": 0.944, "f0_rmse_cents": 31.48, "f0_corr": 0.997, "gpe_pct": 3.64, "vde_pct": 3.27, "ffe_pct": 5.53, "flatness": 0.00288, "infer_rtf": 0.097, "centroid_hz": 906.7, "band_4_22_pct": 2.55}}}, "10_bobby_chen_alone": {"overall": {"rvc_v2_retrained": {"n": 2, "singmos_pro": 3.155, "wavlm_sv_sim": 0.885, "f0_rmse_cents": 125.94, "f0_corr": 0.957, "gpe_pct": 14.34, "vde_pct": 3.08, "ffe_pct": 12.29, "flatness": 0.00076, "infer_rtf": 0.062, "centroid_hz": 749.0, "band_4_22_pct": 0.63}, "seed_svc": {"n": 2, "singmos_pro": 3.02, "wavlm_sv_sim": 0.886, "f0_rmse_cents": 76.63, "f0_corr": 0.982, "gpe_pct": 5.68, "vde_pct": 0.88, "ffe_pct": 4.62, "flatness": 0.00044, "infer_rtf": 0.349, "centroid_hz": 917.6, "band_4_22_pct": 0.89}, "sovits_svc_4_1": {"n": 2, "singmos_pro": 2.684, "wavlm_sv_sim": 0.899, "f0_rmse_cents": 25.66, "f0_corr": 0.999, "gpe_pct": 3.13, "vde_pct": 1.48, "ffe_pct": 3.54, "flatness": 0.00046, "infer_rtf": 0.105, "centroid_hz": 697.5, "band_4_22_pct": 0.43}, "reflow_vae_svc": {"n": 2, "singmos_pro": 2.628, "wavlm_sv_sim": 0.9, "f0_rmse_cents": 17.09, "f0_corr": 0.999, "gpe_pct": 1.5, "vde_pct": 0.82, "ffe_pct": 1.81, "flatness": 0.00067, "infer_rtf": 0.179, "centroid_hz": 753.6, "band_4_22_pct": 0.54}, "ddsp_svc_6_3": {"n": 2, "singmos_pro": 2.551, "wavlm_sv_sim": 0.899, "f0_rmse_cents": 18.7, "f0_corr": 0.999, "gpe_pct": 1.44, "vde_pct": 0.71, "ffe_pct": 1.67, "flatness": 0.00083, "infer_rtf": 0.088, "centroid_hz": 775.4, "band_4_22_pct": 0.66}}, "en_tenor_1": {"rvc_v2_retrained": {"n": 1, "singmos_pro": 3.451, "wavlm_sv_sim": 0.867, "f0_rmse_cents": 73.37, "f0_corr": 0.988, "gpe_pct": 13.98, "vde_pct": 2.52, "ffe_pct": 11.61, "flatness": 0.00047, "infer_rtf": 0.062, "centroid_hz": 640.0, "band_4_22_pct": 0.22}, "seed_svc": {"n": 1, "singmos_pro": 3.297, "wavlm_sv_sim": 0.879, "f0_rmse_cents": 31.25, "f0_corr": 0.998, "gpe_pct": 6.56, "vde_pct": 0.98, "ffe_pct": 5.3, "flatness": 0.00036, "infer_rtf": 0.349, "centroid_hz": 898.2, "band_4_22_pct": 0.24}, "sovits_svc_4_1": {"n": 1, "singmos_pro": 3.009, "wavlm_sv_sim": 0.882, "f0_rmse_cents": 25.7, "f0_corr": 0.999, "gpe_pct": 3.32, "vde_pct": 1.39, "ffe_pct": 3.58, "flatness": 0.00037, "infer_rtf": 0.106, "centroid_hz": 602.8, "band_4_22_pct": 0.24}, "reflow_vae_svc": {"n": 1, "singmos_pro": 2.923, "wavlm_sv_sim": 0.884, "f0_rmse_cents": 18.26, "f0_corr": 0.999, "gpe_pct": 1.63, "vde_pct": 0.88, "ffe_pct": 1.96, "flatness": 0.00044, "infer_rtf": 0.179, "centroid_hz": 692.8, "band_4_22_pct": 0.27}, "ddsp_svc_6_3": {"n": 1, "singmos_pro": 2.883, "wavlm_sv_sim": 0.891, "f0_rmse_cents": 19.12, "f0_corr": 0.999, "gpe_pct": 1.56, "vde_pct": 0.7, "ffe_pct": 1.73, "flatness": 0.00049, "infer_rtf": 0.089, "centroid_hz": 671.1, "band_4_22_pct": 0.3}}, "zh_alto_1": {"rvc_v2_retrained": {"n": 1, "singmos_pro": 2.859, "wavlm_sv_sim": 0.903, "f0_rmse_cents": 178.5, "f0_corr": 0.925, "gpe_pct": 14.7, "vde_pct": 3.63, "ffe_pct": 12.98, "flatness": 0.00105, "infer_rtf": 0.062, "centroid_hz": 858.1, "band_4_22_pct": 1.05}, "seed_svc": {"n": 1, "singmos_pro": 2.743, "wavlm_sv_sim": 0.892, "f0_rmse_cents": 122.01, "f0_corr": 0.966, "gpe_pct": 4.8, "vde_pct": 0.78, "ffe_pct": 3.94, "flatness": 0.00051, "infer_rtf": 0.349, "centroid_hz": 936.9, "band_4_22_pct": 1.54}, "sovits_svc_4_1": {"n": 1, "singmos_pro": 2.36, "wavlm_sv_sim": 0.916, "f0_rmse_cents": 25.62, "f0_corr": 0.999, "gpe_pct": 2.94, "vde_pct": 1.58, "ffe_pct": 3.49, "flatness": 0.00055, "infer_rtf": 0.105, "centroid_hz": 792.2, "band_4_22_pct": 0.62}, "reflow_vae_svc": {"n": 1, "singmos_pro": 2.334, "wavlm_sv_sim": 0.917, "f0_rmse_cents": 15.93, "f0_corr": 0.999, "gpe_pct": 1.38, "vde_pct": 0.76, "ffe_pct": 1.66, "flatness": 0.0009, "infer_rtf": 0.179, "centroid_hz": 814.3, "band_4_22_pct": 0.81}, "ddsp_svc_6_3": {"n": 1, "singmos_pro": 2.22, "wavlm_sv_sim": 0.907, "f0_rmse_cents": 18.29, "f0_corr": 0.999, "gpe_pct": 1.32, "vde_pct": 0.73, "ffe_pct": 1.6, "flatness": 0.00117, "infer_rtf": 0.087, "centroid_hz": 879.8, "band_4_22_pct": 1.01}}}}, "overall": {"rvc_v2_retrained": {"n": 8, "singmos_pro": 3.258, "wavlm_sv_sim": 0.885, "f0_rmse_cents": 94.6, "f0_corr": 0.974, "gpe_pct": 16.62, "vde_pct": 3.47, "ffe_pct": 14.28, "flatness": 0.00094, "infer_rtf": 0.077, "centroid_hz": 753.7, "band_4_22_pct": 0.76}, "seed_svc": {"n": 8, "singmos_pro": 3.168, "wavlm_sv_sim": 0.894, "f0_rmse_cents": 77.55, "f0_corr": 0.981, "gpe_pct": 11.19, "vde_pct": 1.68, "ffe_pct": 9.34, "flatness": 0.0007, "infer_rtf": 0.368, "centroid_hz": 882.3, "band_4_22_pct": 0.85}, "sovits_svc_4_1": {"n": 8, "singmos_pro": 2.667, "wavlm_sv_sim": 0.901, "f0_rmse_cents": 46.74, "f0_corr": 0.993, "gpe_pct": 6.39, "vde_pct": 3.71, "ffe_pct": 7.99, "flatness": 0.00072, "infer_rtf": 0.12, "centroid_hz": 714.6, "band_4_22_pct": 0.69}, "reflow_vae_svc": {"n": 8, "singmos_pro": 2.661, "wavlm_sv_sim": 0.888, "f0_rmse_cents": 36.98, "f0_corr": 0.995, "gpe_pct": 3.0, "vde_pct": 2.41, "ffe_pct": 4.42, "flatness": 0.00133, "infer_rtf": 0.195, "centroid_hz": 765.1, "band_4_22_pct": 1.14}, "ddsp_svc_6_3": {"n": 8, "singmos_pro": 2.599, "wavlm_sv_sim": 0.892, "f0_rmse_cents": 36.08, "f0_corr": 0.995, "gpe_pct": 2.94, "vde_pct": 2.3, "ffe_pct": 4.26, "flatness": 0.00195, "infer_rtf": 0.099, "centroid_hz": 834.0, "band_4_22_pct": 1.68}}, "en_tenor_1": {"rvc_v2_retrained": {"n": 4, "singmos_pro": 3.503, "wavlm_sv_sim": 0.852, "f0_rmse_cents": 70.87, "f0_corr": 0.985, "gpe_pct": 16.88, "vde_pct": 3.33, "ffe_pct": 14.38, "flatness": 0.00065, "infer_rtf": 0.083, "centroid_hz": 703.4, "band_4_22_pct": 0.33}, "seed_svc": {"n": 4, "singmos_pro": 3.427, "wavlm_sv_sim": 0.884, "f0_rmse_cents": 70.43, "f0_corr": 0.983, "gpe_pct": 12.44, "vde_pct": 1.98, "ffe_pct": 10.47, "flatness": 0.0006, "infer_rtf": 0.373, "centroid_hz": 907.7, "band_4_22_pct": 0.4}, "sovits_svc_4_1": {"n": 4, "singmos_pro": 2.936, "wavlm_sv_sim": 0.879, "f0_rmse_cents": 47.62, "f0_corr": 0.993, "gpe_pct": 6.49, "vde_pct": 3.41, "ffe_pct": 7.78, "flatness": 0.0006, "infer_rtf": 0.127, "centroid_hz": 669.8, "band_4_22_pct": 0.41}, "reflow_vae_svc": {"n": 4, "singmos_pro": 2.796, "wavlm_sv_sim": 0.857, "f0_rmse_cents": 41.19, "f0_corr": 0.994, "gpe_pct": 3.38, "vde_pct": 2.65, "ffe_pct": 4.91, "flatness": 0.0009, "infer_rtf": 0.2, "centroid_hz": 741.8, "band_4_22_pct": 0.69}, "ddsp_svc_6_3": {"n": 4, "singmos_pro": 2.778, "wavlm_sv_sim": 0.861, "f0_rmse_cents": 39.73, "f0_corr": 0.995, "gpe_pct": 3.21, "vde_pct": 2.37, "ffe_pct": 4.5, "flatness": 0.00138, "infer_rtf": 0.099, "centroid_hz": 785.0, "band_4_22_pct": 1.16}}, "zh_alto_1": {"rvc_v2_retrained": {"n": 4, "singmos_pro": 3.014, "wavlm_sv_sim": 0.917, "f0_rmse_cents": 118.33, "f0_corr": 0.962, "gpe_pct": 16.36, "vde_pct": 3.62, "ffe_pct": 14.18, "flatness": 0.00124, "infer_rtf": 0.071, "centroid_hz": 804.0, "band_4_22_pct": 1.18}, "seed_svc": {"n": 4, "singmos_pro": 2.909, "wavlm_sv_sim": 0.904, "f0_rmse_cents": 84.66, "f0_corr": 0.979, "gpe_pct": 9.93, "vde_pct": 1.39, "ffe_pct": 8.21, "flatness": 0.00079, "infer_rtf": 0.363, "centroid_hz": 857.0, "band_4_22_pct": 1.3}, "sovits_svc_4_1": {"n": 4, "singmos_pro": 2.398, "wavlm_sv_sim": 0.923, "f0_rmse_cents": 45.86, "f0_corr": 0.993, "gpe_pct": 6.3, "vde_pct": 4.0, "ffe_pct": 8.21, "flatness": 0.00083, "infer_rtf": 0.113, "centroid_hz": 759.5, "band_4_22_pct": 0.97}, "reflow_vae_svc": {"n": 4, "singmos_pro": 2.526, "wavlm_sv_sim": 0.92, "f0_rmse_cents": 32.77, "f0_corr": 0.996, "gpe_pct": 2.62, "vde_pct": 2.17, "ffe_pct": 3.93, "flatness": 0.00177, "infer_rtf": 0.19, "centroid_hz": 788.3, "band_4_22_pct": 1.59}, "ddsp_svc_6_3": {"n": 4, "singmos_pro": 2.42, "wavlm_sv_sim": 0.924, "f0_rmse_cents": 32.43, "f0_corr": 0.996, "gpe_pct": 2.67, "vde_pct": 2.23, "ffe_pct": 4.01, "flatness": 0.00253, "infer_rtf": 0.099, "centroid_hz": 883.0, "band_4_22_pct": 2.19}}}</script>
+<script type="application/json" id="gtsinger-listen">{"songs": [{"slug": "02_elvis_my_way", "title": "My Way — Elvis Presley", "lang": "EN", "style": "Sing", "tracks": {"original": {"url": "media/audio/orig__02_elvis_my_way.m4a", "metrics": {}}, "msst": {"url": "media/audio/src_dry__02_elvis_my_way.m4a", "metrics": {}}, "rvc_v2_retrained__en_tenor_1": {"url_remix": "media/audio/rvc_v2_retrained__02_elvis_my_way__en_tenor_1_remix.m4a", "url_dry": "media/audio/rvc_v2_retrained__02_elvis_my_way__en_tenor_1_dry.m4a", "metrics": {"singmos_pro": 3.7276, "wavlm_sv_sim": 0.8054, "f0_rmse_cents": 54.47, "f0_corr": 0.9946, "gpe_pct": 13.19, "vde_pct": 2.93, "ffe_pct": 12.41, "band_4_22_pct": 0.2983863426733535, "centroid_hz": 665.8616873103955, "flatness": 0.0006547042979267954, "shift": 0}}, "rvc_v2_retrained__zh_alto_1": {"url_remix": "media/audio/rvc_v2_retrained__02_elvis_my_way__zh_alto_1_remix.m4a", "url_dry": "media/audio/rvc_v2_retrained__02_elvis_my_way__zh_alto_1_dry.m4a", "metrics": {"singmos_pro": 2.8463, "wavlm_sv_sim": 0.9279, "f0_rmse_cents": 146.01, "f0_corr": 0.9608, "gpe_pct": 11.83, "vde_pct": 3.22, "ffe_pct": 11.65, "band_4_22_pct": 1.3436186563035502, "centroid_hz": 884.0591931327243, "flatness": 0.0011530197832444735, "shift": 12}}, "seed_svc__en_tenor_1": {"url_remix": "media/audio/seed_svc__02_elvis_my_way__en_tenor_1_remix.m4a", "url_dry": "media/audio/seed_svc__02_elvis_my_way__en_tenor_1_dry.m4a", "metrics": {"singmos_pro": 3.6293, "wavlm_sv_sim": 0.8304, "f0_rmse_cents": 60.65, "f0_corr": 0.9935, "gpe_pct": 16.63, "vde_pct": 1.63, "ffe_pct": 13.78, "band_4_22_pct": 0.41374885871783884, "centroid_hz": 894.704464803003, "flatness": 0.0005409240064589343, "shift": 0}}, "seed_svc__zh_alto_1": {"url_remix": "media/audio/seed_svc__02_elvis_my_way__zh_alto_1_remix.m4a", "url_dry": "media/audio/seed_svc__02_elvis_my_way__zh_alto_1_dry.m4a", "metrics": {"singmos_pro": 2.8954, "wavlm_sv_sim": 0.868, "f0_rmse_cents": 63.89, "f0_corr": 0.9928, "gpe_pct": 12.45, "vde_pct": 1.24, "ffe_pct": 10.36, "band_4_22_pct": 1.2343974423094728, "centroid_hz": 976.2819216287633, "flatness": 0.0007790851155213255, "shift": 12}}, "sovits_svc_4_1__en_tenor_1": {"url_remix": "media/audio/sovits_svc_4_1__02_elvis_my_way__en_tenor_1_remix.m4a", "url_dry": "media/audio/sovits_svc_4_1__02_elvis_my_way__en_tenor_1_dry.m4a", "metrics": {"singmos_pro": 3.1105, "wavlm_sv_sim": 0.8425, "f0_rmse_cents": 48.43, "f0_corr": 0.9958, "gpe_pct": 9.04, "vde_pct": 2.72, "ffe_pct": 9.27, "band_4_22_pct": 0.4274151841258838, "centroid_hz": 605.1790062042415, "flatness": 0.0006785325508043795, "shift": 0}}, "sovits_svc_4_1__zh_alto_1": {"url_remix": "media/audio/sovits_svc_4_1__02_elvis_my_way__zh_alto_1_remix.m4a", "url_dry": "media/audio/sovits_svc_4_1__02_elvis_my_way__zh_alto_1_dry.m4a", "metrics": {"singmos_pro": 2.3618, "wavlm_sv_sim": 0.9258, "f0_rmse_cents": 43.89, "f0_corr": 0.9965, "gpe_pct": 9.34, "vde_pct": 3.1, "ffe_pct": 9.75, "band_4_22_pct": 0.9192377074960103, "centroid_hz": 792.0369618954911, "flatness": 0.000763422410053397, "shift": 12}}, "reflow_vae_svc__en_tenor_1": {"url_remix": "media/audio/reflow_vae_svc__02_elvis_my_way__en_tenor_1_remix.m4a", "url_dry": "media/audio/reflow_vae_svc__02_elvis_my_way__en_tenor_1_dry.m4a", "metrics": {"singmos_pro": 2.9182, "wavlm_sv_sim": 0.7882, "f0_rmse_cents": 39.27, "f0_corr": 0.9972, "gpe_pct": 3.08, "vde_pct": 2.54, "ffe_pct": 4.75, "band_4_22_pct": 0.4464323849409111, "centroid_hz": 631.0500521811117, "flatness": 0.0007027022899239714, "shift": 0}}, "reflow_vae_svc__zh_alto_1": {"url_remix": "media/audio/reflow_vae_svc__02_elvis_my_way__zh_alto_1_remix.m4a", "url_dry": "media/audio/reflow_vae_svc__02_elvis_my_way__zh_alto_1_dry.m4a", "metrics": {"singmos_pro": 2.5158, "wavlm_sv_sim": 0.8984, "f0_rmse_cents": 26.22, "f0_corr": 0.9988, "gpe_pct": 2.43, "vde_pct": 2.25, "ffe_pct": 4.0, "band_4_22_pct": 1.2259646129637882, "centroid_hz": 746.2504011705743, "flatness": 0.0012500431475903474, "shift": 12}}, "ddsp_svc_6_3__en_tenor_1": {"url_remix": "media/audio/ddsp_svc_6_3__02_elvis_my_way__en_tenor_1_remix.m4a", "url_dry": "media/audio/ddsp_svc_6_3__02_elvis_my_way__en_tenor_1_dry.m4a", "metrics": {"singmos_pro": 2.8526, "wavlm_sv_sim": 0.7953, "f0_rmse_cents": 37.58, "f0_corr": 0.9975, "gpe_pct": 3.02, "vde_pct": 2.09, "ffe_pct": 4.28, "band_4_22_pct": 0.6657617275020422, "centroid_hz": 645.8265887228112, "flatness": 0.0010504542095256322, "shift": 0}}, "ddsp_svc_6_3__zh_alto_1": {"url_remix": "media/audio/ddsp_svc_6_3__02_elvis_my_way__zh_alto_1_remix.m4a", "url_dry": "media/audio/ddsp_svc_6_3__02_elvis_my_way__zh_alto_1_dry.m4a", "metrics": {"singmos_pro": 2.4304, "wavlm_sv_sim": 0.9243, "f0_rmse_cents": 25.58, "f0_corr": 0.9988, "gpe_pct": 2.16, "vde_pct": 2.35, "ffe_pct": 3.9, "band_4_22_pct": 1.595699792473171, "centroid_hz": 786.0308454389037, "flatness": 0.0017807806132005889, "shift": 12}}}}, {"slug": "03_janji_heroes_tonight", "title": "Heroes Tonight — Janji feat. Johnning", "lang": "EN", "style": "Sing", "tracks": {"original": {"url": "media/audio/orig__03_janji_heroes_tonight.m4a", "metrics": {}}, "msst": {"url": "media/audio/src_dry__03_janji_heroes_tonight.m4a", "metrics": {}}, "rvc_v2_retrained__en_tenor_1": {"url_remix": "media/audio/rvc_v2_retrained__03_janji_heroes_tonight__en_tenor_1_remix.m4a", "url_dry": "media/audio/rvc_v2_retrained__03_janji_heroes_tonight__en_tenor_1_dry.m4a", "metrics": {"singmos_pro": 3.4563, "wavlm_sv_sim": 0.9428, "f0_rmse_cents": 57.02, "f0_corr": 0.9874, "gpe_pct": 5.82, "vde_pct": 2.6, "ffe_pct": 6.61, "band_4_22_pct": 0.4624947461922313, "centroid_hz": 884.6873602110539, "flatness": 0.000772670462478197, "shift": 0}}, "rvc_v2_retrained__zh_alto_1": {"url_remix": "media/audio/rvc_v2_retrained__03_janji_heroes_tonight__zh_alto_1_remix.m4a", "url_dry": "media/audio/rvc_v2_retrained__03_janji_heroes_tonight__zh_alto_1_dry.m4a", "metrics": {"singmos_pro": 3.3365, "wavlm_sv_sim": 0.8928, "f0_rmse_cents": 60.2, "f0_corr": 0.9858, "gpe_pct": 6.07, "vde_pct": 2.68, "ffe_pct": 6.82, "band_4_22_pct": 1.1243082710609293, "centroid_hz": 659.9370379164205, "flatness": 0.0014851681705215852, "shift": 0}}, "seed_svc__en_tenor_1": {"url_remix": "media/audio/seed_svc__03_janji_heroes_tonight__en_tenor_1_remix.m4a", "url_dry": "media/audio/seed_svc__03_janji_heroes_tonight__en_tenor_1_dry.m4a", "metrics": {"singmos_pro": 3.5938, "wavlm_sv_sim": 0.9211, "f0_rmse_cents": 93.83, "f0_corr": 0.9676, "gpe_pct": 10.16, "vde_pct": 2.05, "ffe_pct": 9.13, "band_4_22_pct": 0.34252513543983415, "centroid_hz": 1062.6396505851167, "flatness": 0.0007460640260254255, "shift": 0}}, "seed_svc__zh_alto_1": {"url_remix": "media/audio/seed_svc__03_janji_heroes_tonight__zh_alto_1_remix.m4a", "url_dry": "media/audio/seed_svc__03_janji_heroes_tonight__zh_alto_1_dry.m4a", "metrics": {"singmos_pro": 2.8619, "wavlm_sv_sim": 0.9171, "f0_rmse_cents": 97.06, "f0_corr": 0.9654, "gpe_pct": 11.59, "vde_pct": 1.62, "ffe_pct": 9.68, "band_4_22_pct": 1.109752750210979, "centroid_hz": 707.7755992206258, "flatness": 0.0009350011775923435, "shift": 0}}, "sovits_svc_4_1__en_tenor_1": {"url_remix": "media/audio/sovits_svc_4_1__03_janji_heroes_tonight__en_tenor_1_remix.m4a", "url_dry": "media/audio/sovits_svc_4_1__03_janji_heroes_tonight__en_tenor_1_dry.m4a", "metrics": {"singmos_pro": 2.7488, "wavlm_sv_sim": 0.9391, "f0_rmse_cents": 66.8, "f0_corr": 0.983, "gpe_pct": 5.88, "vde_pct": 3.22, "ffe_pct": 7.23, "band_4_22_pct": 0.5135211968799008, "centroid_hz": 887.9750494708402, "flatness": 0.0007480408689409194, "shift": 0}}, "sovits_svc_4_1__zh_alto_1": {"url_remix": "media/audio/sovits_svc_4_1__03_janji_heroes_tonight__zh_alto_1_remix.m4a", "url_dry": "media/audio/sovits_svc_4_1__03_janji_heroes_tonight__zh_alto_1_dry.m4a", "metrics": {"singmos_pro": 2.6117, "wavlm_sv_sim": 0.9126, "f0_rmse_cents": 67.16, "f0_corr": 0.9827, "gpe_pct": 5.87, "vde_pct": 3.46, "ffe_pct": 7.44, "band_4_22_pct": 1.307741290199168, "centroid_hz": 695.1098473923466, "flatness": 0.0010767092800658604, "shift": 0}}, "reflow_vae_svc__en_tenor_1": {"url_remix": "media/audio/reflow_vae_svc__03_janji_heroes_tonight__en_tenor_1_remix.m4a", "url_dry": "media/audio/reflow_vae_svc__03_janji_heroes_tonight__en_tenor_1_dry.m4a", "metrics": {"singmos_pro": 2.7452, "wavlm_sv_sim": 0.9275, "f0_rmse_cents": 51.15, "f0_corr": 0.99, "gpe_pct": 3.52, "vde_pct": 2.69, "ffe_pct": 5.11, "band_4_22_pct": 1.203876383329259, "centroid_hz": 968.3446615452809, "flatness": 0.0014471646837616824, "shift": 0}}, "reflow_vae_svc__zh_alto_1": {"url_remix": "media/audio/reflow_vae_svc__03_janji_heroes_tonight__zh_alto_1_remix.m4a", "url_dry": "media/audio/reflow_vae_svc__03_janji_heroes_tonight__zh_alto_1_dry.m4a", "metrics": {"singmos_pro": 2.6977, "wavlm_sv_sim": 0.9175, "f0_rmse_cents": 53.55, "f0_corr": 0.9889, "gpe_pct": 3.44, "vde_pct": 2.54, "ffe_pct": 4.89, "band_4_22_pct": 2.2428245245676797, "centroid_hz": 779.2503637237255, "flatness": 0.0025999886757710673, "shift": 0}}, "ddsp_svc_6_3__en_tenor_1": {"url_remix": "media/audio/ddsp_svc_6_3__03_janji_heroes_tonight__en_tenor_1_remix.m4a", "url_dry": "media/audio/ddsp_svc_6_3__03_janji_heroes_tonight__en_tenor_1_dry.m4a", "metrics": {"singmos_pro": 2.7422, "wavlm_sv_sim": 0.9338, "f0_rmse_cents": 54.84, "f0_corr": 0.9886, "gpe_pct": 3.29, "vde_pct": 2.74, "ffe_pct": 4.99, "band_4_22_pct": 2.326361391578533, "centroid_hz": 1070.5953647717743, "flatness": 0.002469790078643114, "shift": 0}}, "ddsp_svc_6_3__zh_alto_1": {"url_remix": "media/audio/ddsp_svc_6_3__03_janji_heroes_tonight__zh_alto_1_remix.m4a", "url_dry": "media/audio/ddsp_svc_6_3__03_janji_heroes_tonight__zh_alto_1_dry.m4a", "metrics": {"singmos_pro": 2.6056, "wavlm_sv_sim": 0.9196, "f0_rmse_cents": 54.37, "f0_corr": 0.9886, "gpe_pct": 3.57, "vde_pct": 2.57, "ffe_pct": 5.0, "band_4_22_pct": 3.6085014470752546, "centroid_hz": 959.6119833460698, "flatness": 0.004268036499956267, "shift": 0}}}}, {"slug": "07_morikawa_yes_i_will", "title": "Yes, I Will... — 森川美穂", "lang": "JA", "style": "Sing", "tracks": {"original": {"url": "media/audio/orig__07_morikawa_yes_i_will.m4a", "metrics": {}}, "msst": {"url": "media/audio/src_dry__07_morikawa_yes_i_will.m4a", "metrics": {}}, "rvc_v2_retrained__en_tenor_1": {"url_remix": "media/audio/rvc_v2_retrained__07_morikawa_yes_i_will__en_tenor_1_remix.m4a", "url_dry": "media/audio/rvc_v2_retrained__07_morikawa_yes_i_will__en_tenor_1_dry.m4a", "metrics": {"singmos_pro": 3.3766, "wavlm_sv_sim": 0.7943, "f0_rmse_cents": 98.61, "f0_corr": 0.9717, "gpe_pct": 34.51, "vde_pct": 5.25, "ffe_pct": 26.91, "band_4_22_pct": 0.34225906152543484, "centroid_hz": 622.9294409071563, "flatness": 0.0006939628178705219, "shift": -12}}, "rvc_v2_retrained__zh_alto_1": {"url_remix": "media/audio/rvc_v2_retrained__07_morikawa_yes_i_will__zh_alto_1_remix.m4a", "url_dry": "media/audio/rvc_v2_retrained__07_morikawa_yes_i_will__zh_alto_1_dry.m4a", "metrics": {"singmos_pro": 3.0149, "wavlm_sv_sim": 0.9463, "f0_rmse_cents": 88.62, "f0_corr": 0.9773, "gpe_pct": 32.85, "vde_pct": 4.95, "ffe_pct": 25.28, "band_4_22_pct": 1.210951917325286, "centroid_hz": 813.9463819216525, "flatness": 0.001264964044142688, "shift": 0}}, "seed_svc__en_tenor_1": {"url_remix": "media/audio/seed_svc__07_morikawa_yes_i_will__en_tenor_1_remix.m4a", "url_dry": "media/audio/seed_svc__07_morikawa_yes_i_will__en_tenor_1_dry.m4a", "metrics": {"singmos_pro": 3.1893, "wavlm_sv_sim": 0.9072, "f0_rmse_cents": 95.99, "f0_corr": 0.9738, "gpe_pct": 16.42, "vde_pct": 3.25, "ffe_pct": 13.69, "band_4_22_pct": 0.6121716465261275, "centroid_hz": 775.419788942039, "flatness": 0.0007432675723953523, "shift": -12}}, "seed_svc__zh_alto_1": {"url_remix": "media/audio/seed_svc__07_morikawa_yes_i_will__zh_alto_1_remix.m4a", "url_dry": "media/audio/seed_svc__07_morikawa_yes_i_will__zh_alto_1_dry.m4a", "metrics": {"singmos_pro": 3.1372, "wavlm_sv_sim": 0.94, "f0_rmse_cents": 55.7, "f0_corr": 0.9913, "gpe_pct": 10.87, "vde_pct": 1.91, "ffe_pct": 8.84, "band_4_22_pct": 1.296431669626413, "centroid_hz": 806.8473639215955, "flatness": 0.0009545981855004143, "shift": 0}}, "sovits_svc_4_1__en_tenor_1": {"url_remix": "media/audio/sovits_svc_4_1__07_morikawa_yes_i_will__en_tenor_1_remix.m4a", "url_dry": "media/audio/sovits_svc_4_1__07_morikawa_yes_i_will__en_tenor_1_dry.m4a", "metrics": {"singmos_pro": 2.8779, "wavlm_sv_sim": 0.8528, "f0_rmse_cents": 49.54, "f0_corr": 0.993, "gpe_pct": 7.71, "vde_pct": 6.3, "ffe_pct": 11.03, "band_4_22_pct": 0.45119784254941847, "centroid_hz": 583.1808336056719, "flatness": 0.0006149010087611429, "shift": -12}}, "sovits_svc_4_1__zh_alto_1": {"url_remix": "media/audio/sovits_svc_4_1__07_morikawa_yes_i_will__zh_alto_1_remix.m4a", "url_dry": "media/audio/sovits_svc_4_1__07_morikawa_yes_i_will__zh_alto_1_dry.m4a", "metrics": {"singmos_pro": 2.2598, "wavlm_sv_sim": 0.9374, "f0_rmse_cents": 46.76, "f0_corr": 0.9937, "gpe_pct": 7.05, "vde_pct": 7.87, "ffe_pct": 12.15, "band_4_22_pct": 1.0306129422575694, "centroid_hz": 758.5050422749491, "flatness": 0.0009378010993845874, "shift": 0}}, "reflow_vae_svc__en_tenor_1": {"url_remix": "media/audio/reflow_vae_svc__07_morikawa_yes_i_will__en_tenor_1_remix.m4a", "url_dry": "media/audio/reflow_vae_svc__07_morikawa_yes_i_will__en_tenor_1_dry.m4a", "metrics": {"singmos_pro": 2.5998, "wavlm_sv_sim": 0.8269, "f0_rmse_cents": 56.09, "f0_corr": 0.9911, "gpe_pct": 5.28, "vde_pct": 4.5, "ffe_pct": 7.8, "band_4_22_pct": 0.8200609935849853, "centroid_hz": 674.8936386641592, "flatness": 0.0010240399417566646, "shift": -12}}, "reflow_vae_svc__zh_alto_1": {"url_remix": "media/audio/reflow_vae_svc__07_morikawa_yes_i_will__zh_alto_1_remix.m4a", "url_dry": "media/audio/reflow_vae_svc__07_morikawa_yes_i_will__zh_alto_1_dry.m4a", "metrics": {"singmos_pro": 2.5579, "wavlm_sv_sim": 0.9461, "f0_rmse_cents": 35.4, "f0_corr": 0.9965, "gpe_pct": 3.25, "vde_pct": 3.15, "ffe_pct": 5.17, "band_4_22_pct": 2.076341114133914, "centroid_hz": 813.5566873180838, "flatness": 0.0023169849655525353, "shift": 0}}, "ddsp_svc_6_3__en_tenor_1": {"url_remix": "media/audio/ddsp_svc_6_3__07_morikawa_yes_i_will__en_tenor_1_remix.m4a", "url_dry": "media/audio/ddsp_svc_6_3__07_morikawa_yes_i_will__en_tenor_1_dry.m4a", "metrics": {"singmos_pro": 2.6353, "wavlm_sv_sim": 0.8245, "f0_rmse_cents": 47.38, "f0_corr": 0.9936, "gpe_pct": 4.95, "vde_pct": 3.94, "ffe_pct": 7.02, "band_4_22_pct": 1.3628661933565442, "centroid_hz": 752.4565716097987, "flatness": 0.0015229182350259079, "shift": -12}}, "ddsp_svc_6_3__zh_alto_1": {"url_remix": "media/audio/ddsp_svc_6_3__07_morikawa_yes_i_will__zh_alto_1_remix.m4a", "url_dry": "media/audio/ddsp_svc_6_3__07_morikawa_yes_i_will__zh_alto_1_dry.m4a", "metrics": {"singmos_pro": 2.4262, "wavlm_sv_sim": 0.9442, "f0_rmse_cents": 31.48, "f0_corr": 0.9972, "gpe_pct": 3.64, "vde_pct": 3.27, "ffe_pct": 5.53, "band_4_22_pct": 2.5547520689242575, "centroid_hz": 906.7485654403023, "flatness": 0.002882516502807337, "shift": 0}}}}, {"slug": "10_bobby_chen_alone", "title": "不再讓你孤單 — 陳昇", "lang": "ZH", "style": "Sing", "tracks": {"original": {"url": "media/audio/orig__10_bobby_chen_alone.m4a", "metrics": {}}, "msst": {"url": "media/audio/src_dry__10_bobby_chen_alone.m4a", "metrics": {}}, "rvc_v2_retrained__en_tenor_1": {"url_remix": "media/audio/rvc_v2_retrained__10_bobby_chen_alone__en_tenor_1_remix.m4a", "url_dry": "media/audio/rvc_v2_retrained__10_bobby_chen_alone__en_tenor_1_dry.m4a", "metrics": {"singmos_pro": 3.4508, "wavlm_sv_sim": 0.8672, "f0_rmse_cents": 73.37, "f0_corr": 0.988, "gpe_pct": 13.98, "vde_pct": 2.52, "ffe_pct": 11.61, "band_4_22_pct": 0.22199393608739576, "centroid_hz": 640.0196300091828, "flatness": 0.0004652819372142276, "shift": 0}}, "rvc_v2_retrained__zh_alto_1": {"url_remix": "media/audio/rvc_v2_retrained__10_bobby_chen_alone__zh_alto_1_remix.m4a", "url_dry": "media/audio/rvc_v2_retrained__10_bobby_chen_alone__zh_alto_1_dry.m4a", "metrics": {"singmos_pro": 2.8589, "wavlm_sv_sim": 0.9029, "f0_rmse_cents": 178.5, "f0_corr": 0.9252, "gpe_pct": 14.7, "vde_pct": 3.63, "ffe_pct": 12.98, "band_4_22_pct": 1.0460731241894687, "centroid_hz": 858.0700184057797, "flatness": 0.0010496184873040875, "shift": 12}}, "seed_svc__en_tenor_1": {"url_remix": "media/audio/seed_svc__10_bobby_chen_alone__en_tenor_1_remix.m4a", "url_dry": "media/audio/seed_svc__10_bobby_chen_alone__en_tenor_1_dry.m4a", "metrics": {"singmos_pro": 3.2966, "wavlm_sv_sim": 0.879, "f0_rmse_cents": 31.25, "f0_corr": 0.9978, "gpe_pct": 6.56, "vde_pct": 0.98, "ffe_pct": 5.3, "band_4_22_pct": 0.24003111113998649, "centroid_hz": 898.2013412318285, "flatness": 0.00036256009930921997, "shift": 0}}, "seed_svc__zh_alto_1": {"url_remix": "media/audio/seed_svc__10_bobby_chen_alone__zh_alto_1_remix.m4a", "url_dry": "media/audio/seed_svc__10_bobby_chen_alone__zh_alto_1_dry.m4a", "metrics": {"singmos_pro": 2.7425, "wavlm_sv_sim": 0.8923, "f0_rmse_cents": 122.01, "f0_corr": 0.9664, "gpe_pct": 4.8, "vde_pct": 0.78, "ffe_pct": 3.94, "band_4_22_pct": 1.5395691610164906, "centroid_hz": 936.9286662502277, "flatness": 0.000507997247709894, "shift": 12}}, "sovits_svc_4_1__en_tenor_1": {"url_remix": "media/audio/sovits_svc_4_1__10_bobby_chen_alone__en_tenor_1_remix.m4a", "url_dry": "media/audio/sovits_svc_4_1__10_bobby_chen_alone__en_tenor_1_dry.m4a", "metrics": {"singmos_pro": 3.0085, "wavlm_sv_sim": 0.8818, "f0_rmse_cents": 25.7, "f0_corr": 0.9985, "gpe_pct": 3.32, "vde_pct": 1.39, "ffe_pct": 3.58, "band_4_22_pct": 0.2394304595881246, "centroid_hz": 602.7976417665307, "flatness": 0.0003741228695304066, "shift": 0}}, "sovits_svc_4_1__zh_alto_1": {"url_remix": "media/audio/sovits_svc_4_1__10_bobby_chen_alone__zh_alto_1_remix.m4a", "url_dry": "media/audio/sovits_svc_4_1__10_bobby_chen_alone__zh_alto_1_dry.m4a", "metrics": {"singmos_pro": 2.3604, "wavlm_sv_sim": 0.9161, "f0_rmse_cents": 25.62, "f0_corr": 0.9985, "gpe_pct": 2.94, "vde_pct": 1.58, "ffe_pct": 3.49, "band_4_22_pct": 0.616217849430157, "centroid_hz": 792.2036067258164, "flatness": 0.000549667210738154, "shift": 12}}, "reflow_vae_svc__en_tenor_1": {"url_remix": "media/audio/reflow_vae_svc__10_bobby_chen_alone__en_tenor_1_remix.m4a", "url_dry": "media/audio/reflow_vae_svc__10_bobby_chen_alone__en_tenor_1_dry.m4a", "metrics": {"singmos_pro": 2.9226, "wavlm_sv_sim": 0.8841, "f0_rmse_cents": 18.26, "f0_corr": 0.9993, "gpe_pct": 1.63, "vde_pct": 0.88, "ffe_pct": 1.96, "band_4_22_pct": 0.27188523071904935, "centroid_hz": 692.8212932019524, "flatness": 0.00043755262620754287, "shift": 0}}, "reflow_vae_svc__zh_alto_1": {"url_remix": "media/audio/reflow_vae_svc__10_bobby_chen_alone__zh_alto_1_remix.m4a", "url_dry": "media/audio/reflow_vae_svc__10_bobby_chen_alone__zh_alto_1_dry.m4a", "metrics": {"singmos_pro": 2.3343, "wavlm_sv_sim": 0.9168, "f0_rmse_cents": 15.93, "f0_corr": 0.9994, "gpe_pct": 1.38, "vde_pct": 0.76, "ffe_pct": 1.66, "band_4_22_pct": 0.8085292605221082, "centroid_hz": 814.3067501356803, "flatness": 0.0009010810793647888, "shift": 12}}, "ddsp_svc_6_3__en_tenor_1": {"url_remix": "media/audio/ddsp_svc_6_3__10_bobby_chen_alone__en_tenor_1_remix.m4a", "url_dry": "media/audio/ddsp_svc_6_3__10_bobby_chen_alone__en_tenor_1_dry.m4a", "metrics": {"singmos_pro": 2.8828, "wavlm_sv_sim": 0.8907, "f0_rmse_cents": 19.12, "f0_corr": 0.9992, "gpe_pct": 1.56, "vde_pct": 0.7, "ffe_pct": 1.73, "band_4_22_pct": 0.3023209573281767, "centroid_hz": 671.0806190400959, "flatness": 0.0004905004661269626, "shift": 0}}, "ddsp_svc_6_3__zh_alto_1": {"url_remix": "media/audio/ddsp_svc_6_3__10_bobby_chen_alone__zh_alto_1_remix.m4a", "url_dry": "media/audio/ddsp_svc_6_3__10_bobby_chen_alone__zh_alto_1_dry.m4a", "metrics": {"singmos_pro": 2.2198, "wavlm_sv_sim": 0.9068, "f0_rmse_cents": 18.29, "f0_corr": 0.9993, "gpe_pct": 1.32, "vde_pct": 0.73, "ffe_pct": 1.6, "band_4_22_pct": 1.0137884539731774, "centroid_hz": 879.7758447130169, "flatness": 0.0011704688793416358, "shift": 12}}}}]}</script>
+<script>
+(function () {
+  var themeKey = "eval_report_theme";
+  function applyTheme(theme) {
+    var isDark = theme !== "light";
+    document.documentElement.classList.toggle("light", !isDark);
+    document.documentElement.classList.toggle("dark", isDark);
+    var btn = document.getElementById("theme-toggle");
+    if (btn) btn.textContent = isDark ? "☀️ 切换浅色模式" : "🌙 切换深色模式";
+  }
+  var saved = "dark";
+  try { saved = localStorage.getItem(themeKey) || "dark"; } catch (err) { saved = "dark"; }
+  applyTheme(saved);
+  var themeBtn = document.getElementById("theme-toggle");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var next = document.documentElement.classList.contains("dark") ? "light" : "dark";
+      try { localStorage.setItem(themeKey, next); } catch (err) {}
+      applyTheme(next);
+    });
+  }
+
+  function readJson(id) {
+    var node = document.getElementById(id);
+    if (!node) return null;
+    try { return JSON.parse(node.textContent || "null"); } catch (err) { return null; }
+  }
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+  function isFiniteNumber(value) {
+    return typeof value === "number" && Number.isFinite(value);
+  }
+
+  var board = readJson("gtsinger-board");
+  var scope = "overall";
+  var song = "";
+  function fmt(key, value, digits) {
+    if (!isFiniteNumber(value)) return "—";
+    return value.toFixed(digits);
+  }
+  function currentBlocks() {
+    if (!board) return {};
+    if (song && board.songs && board.songs[song] && board.songs[song][scope]) {
+      return board.songs[song][scope];
+    }
+    return board[scope] || {};
+  }
+  function renderBoard() {
+    var body = document.getElementById("leaderboard-body");
+    if (!body || !board) return;
+    var blocks = currentBlocks();
+    var systems = board.systems || [];
+    var cols = board.columns || [];
+    var winners = {};
+    cols.forEach(function (col) {
+      if (col.higher === null || col.higher === undefined) return;
+      var present = [];
+      systems.forEach(function (sid) {
+        var block = blocks[sid] || {};
+        var val = block[col.key];
+        if (isFiniteNumber(val)) present.push([sid, val]);
+      });
+      if (!present.length) return;
+      var target = col.higher ? Math.max.apply(null, present.map(function (row) { return row[1]; }))
+                              : Math.min.apply(null, present.map(function (row) { return row[1]; }));
+      winners[col.key] = {};
+      present.forEach(function (row) { if (row[1] === target) winners[col.key][row[0]] = true; });
+    });
+    body.innerHTML = systems.map(function (sid) {
+      var block = blocks[sid] || {};
+      var label = (board.labels && board.labels[sid]) || sid;
+      var paradigm = sid === "seed_svc"
+        ? '<span class="badge accent">Zero-Shot</span>'
+        : '<span class="badge purple">训练型</span>';
+      var n = block.n;
+      var nHtml = isFiniteNumber(n) ? '<span class="muted">n=' + n + "</span>" : "";
+      var cells = '<td><div class="sys-name">' + escapeHtml(label) + '</div><div style="display:flex;gap:6px;align-items:center;">' + paradigm + nHtml + "</div></td>";
+      cols.forEach(function (col) {
+        var css = (winners[col.key] && winners[col.key][sid]) ? "num best" : "num";
+        cells += '<td class="' + css + '">' + fmt(col.key, block[col.key], col.digits) + "</td>";
+      });
+      return "<tr>" + cells + "</tr>";
+    }).join("");
+  }
+  document.querySelectorAll("[data-filter]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      scope = btn.getAttribute("data-filter") || "overall";
+      document.querySelectorAll("[data-filter]").forEach(function (el) {
+        el.classList.toggle("active", el === btn);
+      });
+      renderBoard();
+    });
+  });
+  var songSelect = document.getElementById("song-filter");
+  if (songSelect) {
+    songSelect.addEventListener("change", function () {
+      song = songSelect.value || "";
+      renderBoard();
+    });
+  }
+  renderBoard();
+
+  var listen = readJson("gtsinger-listen");
+  var audio = document.getElementById("listen-audio");
+  var listenSong = document.getElementById("listen-song");
+  var mixMode = "remix";
+  var trackId = "original";
+  function songEntry() {
+    if (!listen || !listen.songs) return null;
+    var slug = listenSong ? listenSong.value : "";
+    for (var i = 0; i < listen.songs.length; i++) {
+      if (listen.songs[i].slug === slug) return listen.songs[i];
+    }
+    return listen.songs[0] || null;
+  }
+  function updateSongHead(entry) {
+    var titleEl = document.getElementById("listen-song-title");
+    var badgesEl = document.getElementById("listen-song-badges");
+    if (titleEl) titleEl.textContent = entry && entry.title ? entry.title : "";
+    if (!badgesEl) return;
+    var bits = [];
+    if (entry && entry.lang) bits.push('<span class="badge accent">' + escapeHtml(entry.lang) + "</span>");
+    if (entry && entry.style) bits.push('<span class="badge purple">' + escapeHtml(entry.style) + "</span>");
+    badgesEl.innerHTML = bits.join("");
+  }
+  function updateTrackSubs(entry) {
+    document.querySelectorAll("[data-track]").forEach(function (btn) {
+      var sub = btn.querySelector(".track-sub");
+      if (!sub) return;
+      var trackKey = btn.getAttribute("data-track") || "";
+      var track = entry && entry.tracks ? entry.tracks[trackKey] : null;
+      var metrics = track && track.metrics ? track.metrics : {};
+      var mos = isFiniteNumber(metrics.singmos_pro) ? metrics.singmos_pro.toFixed(2) : "—";
+      var sim = isFiniteNumber(metrics.wavlm_sv_sim) ? metrics.wavlm_sv_sim.toFixed(2) : "—";
+      if (trackKey === "original" || trackKey === "msst") {
+        sub.textContent = trackKey === "original" ? "原唱混音" : "MSST 分离干声";
+      } else {
+        sub.textContent = "MOS " + mos + " / Sim " + sim;
+      }
+    });
+  }
+  function trackUrl(entry, id) {
+    if (!entry || !entry.tracks || !entry.tracks[id]) return "";
+    var track = entry.tracks[id];
+    if (id === "original") return track.url || "";
+    if (id === "msst") return track.url || "";
+    return mixMode === "dry" ? (track.url_dry || "") : (track.url_remix || "");
+  }
+  function setMetrics(entry, id) {
+    var host = document.getElementById("listen-metrics");
+    if (!host) return;
+    var track = entry && entry.tracks ? entry.tracks[id] : null;
+    var metrics = track && track.metrics ? track.metrics : {};
+    var rows = [
+      ["SingMOS-Pro", metrics.singmos_pro, 3, ""],
+      ["WavLM-SV", metrics.wavlm_sv_sim, 3, ""],
+      ["F0-RMSE", metrics.f0_rmse_cents, 2, ""],
+      ["F0-Corr", metrics.f0_corr, 3, ""],
+      ["GPE", metrics.gpe_pct, 2, "%"],
+      ["VDE", metrics.vde_pct, 2, "%"],
+      ["FFE", metrics.ffe_pct, 2, "%"],
+      ["4–22 kHz%", metrics.band_4_22_pct, 2, "%"],
+      ["质心", metrics.centroid_hz, 0, " Hz"],
+      ["平坦度", metrics.flatness, 5, ""],
+      ["移调", metrics.shift, 0, " st"]
+    ];
+    host.innerHTML = rows.map(function (row) {
+      var value = row[1];
+      var text = "—";
+      if (row[0] === "移调") {
+        if (typeof value === "number" && Number.isFinite(value)) text = String(value) + " st";
+      } else if (isFiniteNumber(value)) {
+        text = value.toFixed(row[2]) + row[3];
+      }
+      return '<div class="metric-pill"><strong>' + escapeHtml(text) + "</strong>" + escapeHtml(row[0]) + "</div>";
+    }).join("");
+  }
+  function markActive() {
+    document.querySelectorAll("[data-track]").forEach(function (btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-track") === trackId);
+    });
+    document.querySelectorAll("[data-mix]").forEach(function (btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-mix") === mixMode);
+    });
+  }
+  var switchSeq = 0;
+  var pendingSeekTime = 0;
+  var pendingResumePlay = false;
+  var mediaLoading = false;
+  function capturePlaybackState() {
+    if (!audio || mediaLoading || audio.readyState < 1) return;
+    pendingSeekTime = audio.currentTime || 0;
+    pendingResumePlay = !audio.paused && !audio.ended;
+  }
+  function switchTrack(nextId, keepSong) {
+    if (!audio) return;
+    var seq = ++switchSeq;
+    capturePlaybackState();
+    var entry = songEntry();
+    var url = trackUrl(entry, nextId);
+    trackId = nextId;
+    markActive();
+    updateSongHead(entry);
+    updateTrackSubs(entry);
+    setMetrics(entry, trackId);
+    if (!url) {
+      mediaLoading = false;
+      audio.removeAttribute("src");
+      audio.load();
+      return;
+    }
+    var apply = function () {
+      if (seq !== switchSeq) return;
+      mediaLoading = false;
+      try { audio.currentTime = pendingSeekTime; } catch (err) {}
+      if (pendingResumePlay) {
+        var playPromise = audio.play();
+        if (playPromise && playPromise.catch) playPromise.catch(function () {});
+      } else {
+        audio.pause();
+      }
+    };
+    if (audio.getAttribute("src") === url && keepSong) {
+      mediaLoading = false;
+      apply();
+      return;
+    }
+    mediaLoading = true;
+    audio.src = url;
+    if (audio.readyState >= 1) apply();
+    else audio.addEventListener("loadedmetadata", apply, { once: true });
+  }
+  document.querySelectorAll("[data-mix]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      mixMode = btn.getAttribute("data-mix") || "remix";
+      switchTrack(trackId, false);
+    });
+  });
+  document.querySelectorAll("[data-track]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      switchTrack(btn.getAttribute("data-track") || "original", false);
+    });
+  });
+  if (listenSong) {
+    listenSong.addEventListener("change", function () {
+      switchTrack(trackId, false);
+    });
+  }
+  if (listen && listen.songs && listen.songs.length) {
+    switchTrack("original", false);
+  }
+})();
+</script>
+</body>
+</html>
