@@ -3,32 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>《悲惨世界》完整版视频 × 全音色同步试听</title>
+  <title>悲惨世界全长5模型对比 · 5 模型真歌手同步试听</title>
   <style>
     :root {
-      --bg: #f4f6f9;
-      --surface: #ffffff;
-      --surface-alt: #f0f3f8;
-      --text: #18212f;
-      --muted: #5a6778;
-      --border: #dce2ec;
-      --accent: #2563eb;
-      --accent-soft: #e8f0fe;
-      --purple: #7c3aed;
-      --purple-bg: #f3e8ff;
-      --green: #15803d;
-      --green-bg: #dcfce7;
-      --amber: #b45309;
-      --amber-bg: #fef3c7;
-      --red: #b91c1c;
-      --red-bg: #fee2e2;
-      --pink: #be185d;
-      --pink-bg: #fce7f3;
-      --cyan: #0369a1;
-      --cyan-bg: #e0f2fe;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
-    }
-    html.dark {
       --bg: #0e131d;
       --surface: #161e2e;
       --surface-alt: #1e283b;
@@ -50,8 +27,34 @@
       --cyan: #38bdf8;
       --cyan-bg: rgba(56, 189, 248, 0.16);
       --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
+    html.light {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f3f8;
+      --text: #18212f;
+      --muted: #5a6778;
+      --border: #dce2ec;
+      --accent: #2563eb;
+      --accent-soft: #e8f0fe;
+      --purple: #7c3aed;
+      --purple-bg: #f3e8ff;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --pink: #be185d;
+      --pink-bg: #fce7f3;
+      --cyan: #0369a1;
+      --cyan-bg: #e0f2fe;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      color-scheme: light;
     }
     * { box-sizing: border-box; }
+    html, body { overflow-x: clip; max-width: 100%; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -59,21 +62,30 @@
       color: var(--text);
       line-height: 1.55;
     }
-    .container { max-width: 1440px; margin: 0 auto; padding: 18px 20px 64px; }
+    a { color: var(--accent); }
+    .container { max-width: 1440px; margin: 0 auto; padding: 18px 20px 64px; min-width: 0; }
     header.hero { background: var(--surface); border-bottom: 1px solid var(--border); padding: 18px 0 16px; }
     .hero-top {
       max-width: 1440px; margin: 0 auto; padding: 0 20px;
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px;
     }
-    .hero h1 { margin: 0 0 6px; font-size: 22px; }
-    .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 13px; color: var(--muted); }
+    .hero h1 { margin: 0 0 6px; font-size: 21px; line-height: 1.3; }
+    .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 12.5px; color: var(--muted); }
     .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .theme-btn {
+    .theme-btn, .tab-btn {
       background: var(--surface-alt); color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 7px 14px; font-size: 13px; cursor: pointer; font-weight: 600;
+      border-radius: 8px; padding: 7px 13px; font-size: 13px; cursor: pointer; font-weight: 600;
       text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
     }
-    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .tab-btn { color: var(--muted); padding: 6px 12px; }
+    .tab-btn.sub-tag { font-size: 12px; padding: 5px 10px; }
+    .theme-btn:hover, .tab-btn:hover, .nav-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .nav-pill {
+      background: var(--surface-alt); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .sticky-nav {
       position: sticky; top: 0; z-index: 20;
       background: var(--surface); border-bottom: 1px solid var(--border);
@@ -81,33 +93,93 @@
     }
     .nav-inner {
       max-width: 1440px; margin: 0 auto; padding: 10px 20px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
     }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tab-btn {
-      border: 1px solid var(--border); background: var(--surface-alt); color: var(--muted);
-      border-radius: 8px; padding: 6px 13px; font-size: 13px; cursor: pointer; font-weight: 600;
-    }
-    .tab-btn:hover { border-color: var(--accent); color: var(--text); }
-    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .tab-btn.sub-tag { font-size: 12px; padding: 5px 11px; }
-    .panel { display: none; margin-top: 16px; }
-    .panel.active { display: block; }
-    .card {
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; max-width: 100%; }
+    .card, .cinema-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
       padding: 18px; margin-bottom: 18px; box-shadow: var(--shadow);
+      max-width: 100%; min-width: 0;
     }
-    .card h2 { margin: 0 0 10px; font-size: 18px; }
+    .cinema-card { border-top: 4px solid var(--purple); }
+    .card h2, .cinema-card h2 { margin: 0 0 10px; font-size: 18px; }
     .card h3 { margin: 0 0 8px; font-size: 15px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
-    @media (max-width: 640px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    .toolbar-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 12px; min-width: 0; max-width: 100%;
+    }
+    .cinema-stage {
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 16px; align-items: start; min-width: 0; max-width: 100%;
+    }
+    .cinema-stage > * { min-width: 0; max-width: 100%; }
+    @media (max-width: 960px) { .cinema-stage { grid-template-columns: 1fr; } }
+    .cinema-screen {
+      position: relative; background: #000; border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--border); aspect-ratio: 16 / 9;
+      display: flex; align-items: center; justify-content: center; max-width: 100%;
+    }
+    .cinema-screen video {
+      width: 100%; height: 100%; object-fit: contain; display: block; cursor: pointer;
+    }
+    .cinema-overlay {
+      position: absolute; left: 10px; bottom: 10px; right: 10px; pointer-events: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .cinema-overlay-pill {
+      background: rgba(14, 19, 29, 0.84); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      backdrop-filter: blur(6px); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .transport-bar {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; margin-top: 10px; display: flex; flex-direction: column; gap: 8px;
+      min-width: 0; max-width: 100%;
+    }
+    .transport-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      min-width: 0; max-width: 100%;
+    }
+    .transport-seek { flex: 1 1 140px; min-width: 0; max-width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .sync-vol { width: 88px; max-width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .sync-select {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 7px; padding: 5px 9px; font-size: 12.5px; font-weight: 600; max-width: 100%;
+    }
+    .track-rack {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; display: flex; flex-direction: column; gap: 10px;
+      max-height: 580px; overflow-y: auto; min-width: 0; max-width: 100%;
+    }
+    .track-group-title {
+      font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.02em;
+    }
+    .track-list { display: flex; flex-direction: column; gap: 6px; min-width: 0; max-width: 100%; }
+    .track-btn {
+      width: 100%; max-width: 100%; min-width: 0; text-align: left;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      border-radius: 8px; padding: 9px 11px; cursor: pointer;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 6px 8px; font-size: 12.5px;
+    }
+    .track-btn-main {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; min-width: 0; max-width: 100%;
+    }
+    .track-btn:hover { border-color: var(--accent); }
+    .track-btn.active {
+      border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .track-btn-meta { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; justify-content: flex-end; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; max-width: 100%; min-width: 0; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
-    th { background: var(--surface-alt); font-weight: 600; white-space: nowrap; }
+    th { background: var(--surface-alt); font-weight: 600; white-space: normal; }
+    .th-sub { display: block; font-weight: 500; color: var(--muted); font-size: 11px; line-height: 1.35; margin-top: 2px; }
+    td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    td.num.best { color: var(--green); font-weight: 700; }
     .badge {
-      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
-      background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border);
+      display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border); white-space: nowrap;
     }
     .badge.ok { background: var(--green-bg); color: var(--green); border-color: transparent; }
     .badge.warn { background: var(--amber-bg); color: var(--amber); border-color: transparent; }
@@ -117,565 +189,503 @@
     .badge.gender-f { background: var(--pink-bg); color: var(--pink); border-color: transparent; }
     .badge.gender-m { background: var(--cyan-bg); color: var(--cyan); border-color: transparent; }
     .rank-pill {
-      display: inline-flex; align-items: center; justify-content: center; min-width: 26px;
+      display: inline-flex; align-items: center; justify-content: center; min-width: 24px;
       padding: 1px 6px; border-radius: 6px; font-size: 11px; font-weight: 700;
       background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border);
     }
     .rank-pill.top3 { background: var(--green-bg); color: var(--green); border-color: transparent; }
+    .card-sync-btn {
+      background: var(--purple-bg); color: var(--purple); border: 1px solid transparent;
+      border-radius: 7px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .card-sync-btn:hover { border-color: var(--purple); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .muted { color: var(--muted); font-size: 12.5px; }
+    .sys-name { font-weight: 700; margin-bottom: 3px; }
+    .eng-line { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .eng-line strong { color: var(--text); font-weight: 650; }
+    .empty-state {
+      background: var(--surface-alt); border: 1px dashed var(--border); border-radius: 10px;
+      padding: 16px 18px; color: var(--text);
+    }
+    .empty-state strong { display: block; margin-bottom: 4px; }
+    .pipeline { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+    .pipe-step {
+      flex: 1 1 240px; background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 14px; min-width: 0;
+    }
+    .pipe-step.accent { border-top: 3px solid var(--accent); }
+    .pipe-step.purple { border-top: 3px solid var(--purple); }
+    .pipe-step.green { border-top: 3px solid var(--green); }
+    .pipe-kicker { font-size: 11px; letter-spacing: 0.04em; color: var(--accent); font-weight: 700; }
+    .pipe-arrow { align-self: center; color: var(--muted); font-size: 18px; padding: 0 2px; }
     .legend-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 8px; margin: 10px 0 14px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; margin-top: 12px;
     }
     .legend-item {
       background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px;
-      padding: 7px 10px; font-size: 12px; color: var(--muted);
+      padding: 8px 10px; font-size: 12px; color: var(--muted);
     }
     .legend-item strong { color: var(--text); }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
-    .sim-bar-wrap { background: var(--surface-alt); border-radius: 999px; height: 7px; overflow: hidden; margin-top: 4px; }
-    .sim-bar { height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); border-radius: 999px; }
-    audio { width: 100%; margin: 6px 0 2px; height: 36px; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
-    .muted { color: var(--muted); font-size: 12.5px; }
-    .script-box {
-      background: var(--surface-alt); border-left: 3px solid var(--accent);
-      padding: 10px 14px; border-radius: 6px; font-size: 13.5px; margin-bottom: 14px;
-    }
-    .subclip-box {
-      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px;
-      padding: 11px 12px; margin-top: 8px;
-    }
-    pre {
-      background: var(--surface-alt); padding: 10px; border-radius: 8px; overflow-x: auto; font-size: 12px;
-    }
-    .summary-card {
-      background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--accent);
-      border-radius: 12px; padding: 15px 16px; box-shadow: var(--shadow);
-    }
-    .summary-card.green { border-top-color: var(--green); }
-    .summary-card.purple { border-top-color: var(--purple); }
-    .summary-card.amber { border-top-color: var(--amber); }
-    .summary-card h3 { margin: 0 0 6px; font-size: 15.5px; }
-    .summary-card p { margin: 4px 0; font-size: 13px; color: var(--muted); }
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0;
-    }
-    @media (max-width: 780px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .kpi-box {
-      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px;
-      padding: 7px 9px;
-    }
-    .kpi-label { font-size: 11px; color: var(--muted); }
-    .kpi-val { font-size: 14px; font-weight: 700; margin-top: 2px; }
-    .model-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 15px 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px;
-    }
-    .model-card.priority { border-left: 4px solid var(--green); }
-    .model-card.diagnostic { border-left: 4px solid var(--amber); }
-    .model-card.text-driven { border-left: 4px solid var(--accent); }
-    .audio-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
-    @media (max-width: 720px) { .audio-pair { grid-template-columns: 1fr; } }
-    .audio-slot {
-      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
-    }
-    .audio-slot-title { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
-    details.collapsible-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px 18px; margin-bottom: 18px; box-shadow: var(--shadow);
-    }
-    details.collapsible-card > summary {
-      cursor: pointer; font-weight: 700; font-size: 15px; list-style: none;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-    }
-    details.collapsible-card > summary::-webkit-details-marker { display: none; }
-    details.inner-details {
-      margin-top: 6px; background: var(--surface-alt); border: 1px solid var(--border);
-      border-radius: 8px; padding: 7px 10px; font-size: 12px;
-    }
-    details.inner-details > summary { cursor: pointer; font-weight: 600; color: var(--muted); }
-    .voice-group-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
-    .voice-group-label { font-size: 12px; font-weight: 700; color: var(--muted); min-width: 112px; }
-    .toolbar-row {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px;
-    }
     .hidden { display: none !important; }
-    .cinema-card {
-      background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--purple);
-      border-radius: 12px; padding: 18px; margin-bottom: 18px; box-shadow: var(--shadow);
+    @media (max-width: 640px) {
+      .container { padding: 12px 12px 48px; }
+      .hero-top { padding: 0 12px; }
+      .nav-inner { padding: 8px 12px; }
+      .card, .cinema-card { padding: 13px; }
+      .pipe-arrow { display: none; }
+      .transport-seek { flex: 1 1 100%; order: 10; }
+      .track-rack { max-height: none; }
     }
-    .cinema-stage {
-      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: start;
+
+    .site-tabs-wrap {
+      max-width: 1440px;
+      margin: 14px auto 0;
+      padding: 0 20px;
+      min-width: 0;
     }
-    @media (max-width: 960px) { .cinema-stage { grid-template-columns: 1fr; } }
-    .cinema-screen {
-      position: relative; background: #000; border-radius: 10px; overflow: hidden;
-      border: 1px solid var(--border); aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center;
+    .site-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      min-width: 0;
+      max-width: 100%;
     }
-    .cinema-screen video {
-      width: 100%; height: 100%; object-fit: contain; display: block; cursor: pointer;
+    a.site-tab {
+      min-height: 54px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #ffffff !important;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      max-width: 100%;
+      opacity: 0.84;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease, opacity 0.14s ease;
     }
-    .cinema-overlay {
-      position: absolute; left: 10px; bottom: 10px; right: 10px; pointer-events: none;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    a.site-tab:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+      color: #ffffff !important;
     }
-    .cinema-overlay-pill {
-      background: rgba(14, 19, 29, 0.82); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);
-      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      backdrop-filter: blur(6px);
+    a.site-tab.tab-c1 {
+      background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%);
     }
-    .transport-bar {
-      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 12px; margin-top: 10px; display: flex; flex-direction: column; gap: 8px;
+    a.site-tab.tab-c2 {
+      background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
     }
-    .transport-row {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    a.site-tab.tab-c3 {
+      background: linear-gradient(135deg, #047857 0%, #10b981 100%);
     }
-    .transport-seek { flex: 1; min-width: 160px; accent-color: var(--accent); cursor: pointer; }
-    .sync-vol { width: 88px; accent-color: var(--accent); cursor: pointer; }
-    .sync-select {
-      background: var(--surface); color: var(--text); border: 1px solid var(--border);
-      border-radius: 7px; padding: 5px 9px; font-size: 12.5px; font-weight: 600;
+    a.site-tab.tab-c4 {
+      background: linear-gradient(135deg, #c2410c 0%, #f59e0b 100%);
     }
-    .track-rack {
-      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px;
-      padding: 12px; display: flex; flex-direction: column; gap: 10px; max-height: 540px; overflow-y: auto;
+    a.site-tab.active {
+      opacity: 1;
+      border: 2.5px solid #ffffff;
+      transform: translateY(-1px);
     }
-    .track-group-title {
-      font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em;
+    html.light a.site-tab.active {
+      border-color: #0f172a;
     }
-    .track-list { display: flex; flex-direction: column; gap: 6px; }
-    .track-btn {
-      width: 100%; text-align: left; border: 1px solid var(--border); background: var(--surface);
-      color: var(--text); border-radius: 8px; padding: 8px 10px; cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px;
+    a.site-tab.tab-c1.active { box-shadow: 0 6px 20px rgba(124, 58, 237, 0.45); }
+    a.site-tab.tab-c2.active { box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45); }
+    a.site-tab.tab-c3.active { box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45); }
+    a.site-tab.tab-c4.active { box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45); }
+    .site-tab-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
     }
-    .track-btn:hover { border-color: var(--accent); }
-    .track-btn.active {
-      border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent);
+    .site-tab-idx {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.24);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
     }
-    .track-btn-meta { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; justify-content: flex-end; }
-    .card-sync-btn {
-      background: var(--purple-bg); color: var(--purple); border: 1px solid transparent;
-      border-radius: 7px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    .site-tab-label {
+      overflow-wrap: anywhere;
     }
-    .card-sync-btn:hover { border-color: var(--purple); }
+    .site-tab-pill {
+      flex: 0 0 auto;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    @media (max-width: 960px) {
+      .site-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .site-tabs-wrap { padding: 0 12px; margin-top: 10px; }
+      .site-tabs { gap: 8px; }
+      a.site-tab { min-height: 48px; padding: 9px 10px; font-size: 13px; border-radius: 10px; }
+      .site-tab-idx { width: 19px; height: 19px; flex: 0 0 19px; font-size: 11px; }
+      .site-tab-pill { display: none; }
+    }
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="hero-top">
     <div>
-      <h1>🎞️ 《悲惨世界》完整版视频 × 全音色实时同步试听（04:43.7）</h1>
-      <div class="hero-meta" id="hero-meta"></div>
+      <h1>🎬 悲惨世界全长5模型对比（04:43.7）</h1>
+      <div class="hero-meta"><span class="badge accent">48 kHz GTSinger 真歌手</span> <span class="badge ok">10 条全长转换</span> <span class="badge ok">−16.0 LUFS 响度对齐</span> <span class="badge purple">MSST BS-RoFormer + De-Reverb</span> <span class="badge">MOS SingMOS-Pro</span> <span class="badge">F0 rmvpe</span> <span class="badge">2026-12-21 10:58:02 UTC</span></div>
     </div>
-    <div class="hero-actions" id="hero-actions">
-      <!-- svc-gtsinger-nav-link --><a class="theme-btn" href="svc-gtsinger/">→ 48 kHz 真唱实测（GTSinger）</a>
-      <!-- svc-ytdlp-nav-link --><a class="theme-btn" href="svc-ytdlp/">→ 10 首全曲实测（5 模型）</a>
-      <!-- svc-v2-nav-link --><a class="theme-btn" href="svc-v2/">→ SVC Benchmark v2（5 模型横向评测）</a>
-      <button class="theme-btn" id="theme-toggle">☀️ 切换浅色模式</button>
+    <div class="hero-actions">
+      <button class="theme-btn" id="theme-toggle" type="button">☀️ 切换浅色模式</button>
     </div>
   </div>
+  <nav class="site-tabs-wrap" aria-label="站点分页导航">
+  <div class="site-tabs">
+    <a class="site-tab tab-c1 active" href="./" aria-current="page"><span class="site-tab-main"><span class="site-tab-idx">1</span><span class="site-tab-label">悲惨世界全长5模型对比</span></span><span class="site-tab-pill">当前页</span></a>
+    <a class="site-tab tab-c2" href="svc-ytdlp/"><span class="site-tab-main"><span class="site-tab-idx">2</span><span class="site-tab-label">10首额外曲目</span></span></a>
+    <a class="site-tab tab-c3" href="svc-gtsinger/"><span class="site-tab-main"><span class="site-tab-idx">3</span><span class="site-tab-label">10首额外曲目(真实数据训练)</span></span></a>
+    <a class="site-tab tab-c4" href="lesmis-seedsvc/"><span class="site-tab-main"><span class="site-tab-idx">4</span><span class="site-tab-label">悲惨世界SeedSVC额外音色</span></span></a>
+  </div>
+</nav>
 </header>
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <div class="tabs">
+      <a class="tab-btn" href="#cinema">同步试听台</a>
+      <a class="tab-btn" href="#leaderboard">5 模型榜单</a>
+      <a class="tab-btn" href="#tracks">10 轨明细</a>
+      <a class="tab-btn" href="#pipeline">流程与指标说明</a>
+    </div>
+  </div>
+</nav>
+<main class="container">
+<section class="cinema-card" id="cinema">
+  <div class="toolbar-row">
+    <div>
+      <h2 style="margin:0;">🎬 完整版电影画面 × 5 模型真歌手实时同步试听（04:43.7）</h2>
+      <div class="muted">Audio-Master PLL 锁相严格同步：支持播放中热切原声 / MSST 去混响干声 / 纯管弦乐伴奏，以及 10 条 48 kHz 真歌手转换整曲。</div>
+    </div>
+    <span id="sync-status-badge" class="badge ok">🟢 同步就绪</span>
+  </div>
 
-<main class="container" id="full-song-root">
-  <section id="cinema-player-host" class="hidden"></section>
-  <div id="full-matrix-host"></div>
-</main>
+  <div class="toolbar-row">
+    <div class="tabs" id="sync-browse-pills">
+      <button type="button" class="tab-btn sub-tag active" data-browse="by_voice">🗣️ 按真歌手对比 5 模型</button>
+      <button type="button" class="tab-btn sub-tag" data-browse="by_model">🧩 按模型看双歌手</button>
+    </div>
+    <div class="tabs" id="sync-mode-pills">
+      <button type="button" class="tab-btn sub-tag active" data-mode="remix">🎼 叠加电影原配乐混音 (Remix)</button>
+      <button type="button" class="tab-btn sub-tag" data-mode="dry">🎤 纯人声干声 (Dry)</button>
+    </div>
+  </div>
 
-<script id="vc-data" type="application/json">{"generated_at": "2026-12-18T10:03:27.203068+00:00", "playback_target_lufs": -16.0, "standalone_mode": true, "include_dry": false, "home_url": null, "lesmis_full": {"scene": "Les Misérables (2012) - I Dreamed A Dream (Full Scene)", "generated_at": "2026-12-17T12:39:59.817748+00:00", "clip": {"clip_id": "LM_full", "title": "完整版 · I Dreamed A Dream (04:43.7)", "duration_sec": 283.7246, "chapters": [{"time_sec": 0.0, "label": "00:00 开篇轻吟 (LM1)"}, {"time_sec": 53.5, "label": "00:53 I Dreamed A Dream"}, {"time_sec": 108.5, "label": "01:48.5 泣诉爆发 (LM2)"}, {"time_sec": 164.0, "label": "02:44 柔声追忆"}, {"time_sec": 215.0, "label": "03:35 终章悲歌"}], "orig_url": "media/audio/full_orig.m4a", "vocals_url": null, "bgm_url": null, "silent_video_url": "media/full_video_silent.mp4"}, "voices": [{"voice_id": "xiaohe", "display_name": "小何 (Seed-TTS 3.0 女声)", "provider": "doubao_seed_tts_3", "gender": "female", "native_lang": "zh", "duration_sec": 9.888, "ref_text": "审判长，被告人周明在被害人倒地失去反抗能力后，仍持折叠刀连刺胸口三刀，刀刀致命，这就是蓄意故意杀人！"}, {"voice_id": "shuangkuaisisi", "display_name": "爽快思思 (Seed-TTS 3.0 女声)", "provider": "doubao_seed_tts_3", "gender": "female", "native_lang": "zh", "duration_sec": 9.95, "ref_text": "即使现在，欧罗巴的大片土地和许多历史悠久的著名国家已经陷入或可能陷入盖世太保以及纳粹统治的一切可憎机构的魔掌。"}, {"voice_id": "kore", "display_name": "Kore (Gemini 3.8 女声)", "provider": "gemini_3_8_flash_tts", "gender": "female", "native_lang": "zh", "duration_sec": 13.05, "ref_text": "即使现在，欧罗巴的大片土地和许多历史悠久的著名国家已经陷入或可能陷入盖世太保以及纳粹统治的一切可憎机构的魔掌。"}, {"voice_id": "orus", "display_name": "Orus (Gemini 3.8 男中音)", "provider": "gemini_3_8_flash_tts", "gender": "male", "native_lang": "zh", "duration_sec": 12.15, "ref_text": "即使现在，欧罗巴的大片土地和许多历史悠久的著名国家已经陷入或可能陷入盖世太保以及纳粹统治的一切可憎机构的魔掌。"}, {"voice_id": "tim", "display_name": "Tim (Seed-TTS 3.0 英文男声)", "provider": "doubao_seed_tts_3", "gender": "male", "native_lang": "en", "duration_sec": 8.15, "ref_text": "Man, I see in fight club the strongest and smartest men who've ever lived. I see all this potential, and I see squandering."}, {"voice_id": "fenrir", "display_name": "Fenrir (Gemini 3.8 英文男声)", "provider": "gemini_3_8_flash_tts", "gender": "male", "native_lang": "en", "duration_sec": 8.2, "ref_text": "Man, I see in fight club the strongest and smartest men who've ever lived. I see all this potential, and I see squandering."}, {"voice_id": "zephyr", "display_name": "Zephyr (Gemini 3.8 清亮女声)", "provider": "gemini_3_8_flash_tts", "gender": "female", "native_lang": "zh", "duration_sec": 10.5, "ref_text": "眼下太空还没有竞争、偏见和民族冲突。太空的危险对我们所有人都是敌对的。"}, {"voice_id": "cancan", "display_name": "灿灿 (Seed-TTS 3.0 温暖女声)", "provider": "doubao_seed_tts_3", "gender": "female", "native_lang": "zh", "duration_sec": 10.5, "ref_text": "即使现在，欧罗巴的大片土地和许多历史悠久的著名国家已经陷入或可能陷入盖世太保以及纳粹统治的一切可憎机构的魔掌。"}, {"voice_id": "charon", "display_name": "Charon (Gemini 3.8 低沉男声)", "provider": "gemini_3_8_flash_tts", "gender": "male", "native_lang": "yue", "duration_sec": 10.0, "ref_text": "不知道从什么时候开始，在什么东西上面都有个日期。"}, {"voice_id": "mpho", "display_name": "Mpho (Seed-TTS 3.0 磁性男声)", "provider": "doubao_seed_tts_3", "gender": "male", "native_lang": "yue", "duration_sec": 10.0, "ref_text": "不知道从什么时候开始，在什么东西上面都有个日期。"}, {"voice_id": "leda", "display_name": "Leda (Gemini 3.8 清亮女高音 · 英文平静干声)", "provider": "gemini_3_8_flash_tts", "gender": "female", "native_lang": "en", "duration_sec": 10.7, "ref_text": "Even the simplest thoughts seem bright, balanced, and easy to follow, with steady breath and quiet patience, she begins to write down the day's notes."}, {"voice_id": "sulafat", "display_name": "Sulafat (Gemini 3.8 清润女高音 · 英文平静干声)", "provider": "gemini_3_8_flash_tts", "gender": "female", "native_lang": "en", "duration_sec": 10.4, "ref_text": "Yet she always treasures these calm early minutes most when the entire coastline rests in stillness and even the simplest thoughts seem bright."}], "models": [{"model_id": "seedvc1_svc_f0_inkey", "display_name": "Seed-VC F0-44k SVC (严格合调 · 八度锁死伴奏)", "input_mode": "audio_driven", "paradigm": "Zero-Shot SVC In-Key (44.1kHz, 0/-12st)", "license_note": "GPL-3.0（44.1 kHz）", "native_sample_rate": 44100, "peak_vram_mb": 2651.6, "load_time_sec": 11.064, "items": [{"clip_id": "LM_full", "voice_id": "xiaohe", "voice_display_name": "小何 (Seed-TTS 3.0 女声)", "voice_gender": "female", "voice_native_lang": "zh", "sample_rate": 44100, "channels": 1, "duration_sec": 283.7246, "integrated_lufs": -14.1, "true_peak_dbtp": -0.0, "wall_clock_sec": null, "rtf": null, "sim_to_ref": 0.6095, "sim_to_emo_source": 0.5622, "mode_note": "full_song_SVC(f0_condition=True, auto_f0_adjust=False, semi_tone_shift=0, 44.1kHz)", "asr_cer": 0.1488, "pitch_inkey_error_cents": 10.4, "pitch_rel_error_cents": 10.4, "pitch_contour_corr": 0.9796, "pitch_median_shift_st": 0.01, "voiced_overlap_ratio": 0.9815, "wav_url": null, "remix_url": "media/audio/seedvc1_svc_f0_inkey__xiaohe_remix.m4a"}, {"clip_id": "LM_full", "voice_id": "shuangkuaisisi", "voice_display_name": "爽快思思 (Seed-TTS 3.0 女声)", "voice_gender": "female", "voice_native_lang": "zh", "sample_rate": 44100, "channels": 1, "duration_sec": 283.7246, "integrated_lufs": -14.2, "true_peak_dbtp": 0.0, "wall_clock_sec": null, "rtf": null, "sim_to_ref": 0.4769, "sim_to_emo_source": 0.5708, "mode_note": "full_song_SVC(f0_condition=True, auto_f0_adjust=False, semi_tone_shift=0, 44.1kHz)", "asr_cer": 0.1888, "pitch_inkey_error_cents": 11.3, "pitch_rel_error_cents": 11.2, "pitch_contour_corr": 0.9849, "pitch_median_shift_st": 0.01, "voiced_overlap_ratio": 0.9819, "wav_url": null, "remix_url": "media/audio/seedvc1_svc_f0_inkey__shuangkuaisisi_remix.m4a"}, {"clip_id": "LM_full", "voice_id": "kore", "voice_display_name": "Kore (Gemini 3.8 女声)", "voice_gender": "female", "voice_native_lang": "zh", "sample_rate": 44100, "channels": 1, "duration_sec": 283.7246, "integrated_lufs": -8.9, "true_peak_dbtp": 0.2, "wall_clock_sec": null, "rtf": null, "sim_to_ref": 0.6131, "sim_to_emo_source": 0.6605, "mode_note": "full_song_SVC(f0_condition=True, auto_f0_adjust=False, semi_tone_shift=0, 44.1kHz)", "asr_cer": 0.2049, "pitch_inkey_error_cents": 10.2, "pitch_rel_error_cents": 10.1, "pitch_contour_corr": 0.837, "pitch_median_shift_st": 0.0, "voiced_overlap_ratio": 0.9819, "wav_url": null, "remix_url": "media/audio/seedvc1_svc_f0_inkey__kore_remix.m4a"}, {"clip_id": "LM_full", "voice_id": "orus", "voice_display_name": "Orus (Gemini 3.8 男中音)", "voice_gender": "male", "voice_native_lang": "zh", "sample_rate": 44100, "channels": 1, "duration_sec": 283.7246, "integrated_lufs": -11.0, "true_peak_dbtp": 0.1, "wall_clock_sec": null, "rtf": null, "sim_to_ref": 0.6662, "sim_to_emo_source": 0.3482, "mode_note": "full_song_SVC(f0_condition=True, auto_f0_adjust=False, semi_tone_shift=-12, 44.1kHz)", "asr_cer": 0.1751, "pitch_inkey_error_cents": 17.8, "pitch_rel_error_cents": 17.1, "pitch_contour_corr": 0.9746, "pitch_median_shift_st": -11.97, "voiced_overlap_ratio": 0.9616, "wav_url": null, "remix_url": "media/audio/seedvc1_svc_f0_inkey__orus_remix.m4a"}, {"clip_id": "LM_full", "voice_id": "tim", "voice_display_name": "Tim (Seed-TTS 3.0 英文男声)", "voice_gender": "male", "voice_native_lang": "en", "sample_rate": 44100, "channels": 1, "duration_sec": 283.7246, "integrated_lufs": -14.7, "true_peak_dbtp": 0.2, "wall_clock_sec": null, "rtf": null, "sim_to_ref": 0.7934, "sim_to_emo_source": 0.451, "mode_note": "full_song_SVC(f0_condition=True, auto_f0_adjust=False, semi_tone_shift=-12, 44.1kHz)", "asr_cer": 0.1447, "pitch_inkey_error_cents": 16.9, "pitch_rel_error_cents": 16.4, "pitch_contour_corr": 0.83, "pitch_median_shift_st": -11.96, "voiced_overlap_ratio": 0.9671, "wav_url": null, "remix_url": "media/audio/seedvc1_svc_f0_inkey__tim_remix.m4a"}, {"clip_id": "LM_full", "voice_id": "fenrir", "voice_display_name": "Fenrir (Gemini 3.8 英文男声)", "voice_gender": "male", "voice_native_lang": "en", "sample_rate": 44100, "channels": 1, "duration_sec": 283.7246, "integrated_lufs": -14.7, "true_peak_dbtp": 0.2, "wall_clock_sec": null, "rtf": null, "sim_to_ref": 0.7756, "sim_to_emo_source": 0.36, "mode_note": "full_song_SVC(f0_condition=True, auto_f0_adjust=False, semi_tone_shift=-12, 44.1kHz)", "asr_cer": 0.1629, "pitch_inkey_error_cents": 15.5, "pitch_rel_error_cents": 15.4, "pitch_contour_corr": 0.7553, "pitch_median_shift_st": -11.98, "voiced_overlap_ratio": 0.9616, "wav_url": null, "remix_url": "media/audio/seedvc1_svc_f0_inkey__fenrir_remix.m4a"}, {"clip_id": "LM_full", "voice_id": "zephyr", "voice_display_name": "Zephyr (Gemini 3.8 清亮女声)", "voice_gender": "female", "voice_native_lang": "zh", "sample_rate": 44100, "channels": 1, "duration_sec": 283.7246, "integrated_lufs": -9.2, "true_peak_dbtp": 0.1, "wall_clock_sec": null, "rtf": null, "sim_to_ref": 0.5491, "sim_to_emo_source": 0.6058, "mode_note": "full_song_SVC(f0_condition=True, auto_f0_adjust=False, semi_tone_shift=0, 44.1kHz)", "asr_cer": 0.1949, "pitch_inkey_error_cents": 11.8, "pitch_rel_error_cents": 11.7, "pitch_contour_corr": 0.9829, "pitch_median_shift_st": 0.01, "voiced_overlap_ratio": 0.9758, "wav_url": null, "remix_url": "media/audio/seedvc1_svc_f0_inkey__zephyr_remix.m4a"}, {"clip_id": "LM_full", "voice_id": "cancan", "voice_display_name": "灿灿 (Seed-TTS 3.0 温暖女声)", "voice_gender": "female", "voice_native_lang": "zh", "sample_rate": 44100, "channels": 1, "duration_sec": 283.7246, "integrated_lufs": -14.0, "true_peak_dbtp": -0.0, "wall_clock_sec": null, "rtf": null, "sim_to_ref": 0.5475, "sim_to_emo_source": 0.547, "mode_note": "full_song_SVC(f0_condition=True, auto_f0_adjust=False, semi_tone_shift=0, 44.1kHz)", "asr_cer": 0.1689, "pitch_inkey_error_cents": 13.0, "pitch_rel_error_cents": 13.0, "pitch_contour_corr": 0.9893, "pitch_median_shift_st": 0.02, "voiced_overlap_ratio": 0.9721, "wav_url": null, "remix_url": "media/audio/seedvc1_svc_f0_inkey__cancan_remix.m4a"}, {"clip_id": "LM_full", "voice_id": "charon", "voice_display_name": "Charon (Gemini 3.8 低沉男声)", "voice_gender": "male", "voice_native_lang": "yue", "sample_rate": 44100, "channels": 1, "duration_sec": 283.7246, "integrated_lufs": -13.2, "true_peak_dbtp": 0.1, "wall_clock_sec": null, "rtf": null, "sim_to_ref": 0.6453, "sim_to_emo_source": 0.3651, "mode_note": "full_song_SVC(f0_condition=True, auto_f0_adjust=False, semi_tone_shift=-12, 44.1kHz)", "asr_cer": 0.2076, "pitch_inkey_error_cents": 16.8, "pitch_rel_error_cents": 16.9, "pitch_contour_corr": 0.7204, "pitch_median_shift_st": -11.98, "voiced_overlap_ratio": 0.9636, "wav_url": null, "remix_url": "media/audio/seedvc1_svc_f0_inkey__charon_remix.m4a"}, {"clip_id": "LM_full", "voice_id": "mpho", "voice_display_name": "Mpho (Seed-TTS 3.0 磁性男声)", "voice_gender": "male", "voice_native_lang": "yue", "sample_rate": 44100, "channels": 1, "duration_sec": 283.7246, "integrated_lufs": -15.2, "true_peak_dbtp": -0.1, "wall_clock_sec": null, "rtf": null, "sim_to_ref": 0.6373, "sim_to_emo_source": 0.3728, "mode_note": "full_song_SVC(f0_condition=True, auto_f0_adjust=False, semi_tone_shift=-12, 44.1kHz)", "asr_cer": 0.1632, "pitch_inkey_error_cents": 16.9, "pitch_rel_error_cents": 16.8, "pitch_contour_corr": 0.9753, "pitch_median_shift_st": -11.97, "voiced_overlap_ratio": 0.9653, "wav_url": null, "remix_url": "media/audio/seedvc1_svc_f0_inkey__mpho_remix.m4a"}, {"clip_id": "LM_full", "voice_id": "leda", "voice_display_name": "Leda (Gemini 3.8 清亮女高音 · 英文平静干声)", "voice_gender": "female", "voice_native_lang": "en", "sample_rate": 44100, "channels": 1, "duration_sec": 283.7246, "integrated_lufs": -11.2, "true_peak_dbtp": 0.1, "wall_clock_sec": null, "rtf": null, "sim_to_ref": 0.7306, "sim_to_emo_source": 0.614, "mode_note": "full_song_SVC(f0_condition=True, auto_f0_adjust=False, semi_tone_shift=0, 44.1kHz)", "asr_cer": 0.2227, "pitch_inkey_error_cents": 11.4, "pitch_rel_error_cents": 11.1, "pitch_contour_corr": 0.9866, "pitch_median_shift_st": 0.01, "voiced_overlap_ratio": 0.9729, "wav_url": null, "remix_url": "media/audio/seedvc1_svc_f0_inkey__leda_remix.m4a"}, {"clip_id": "LM_full", "voice_id": "sulafat", "voice_display_name": "Sulafat (Gemini 3.8 清润女高音 · 英文平静干声)", "voice_gender": "female", "voice_native_lang": "en", "sample_rate": 44100, "channels": 1, "duration_sec": 283.7246, "integrated_lufs": -10.3, "true_peak_dbtp": 0.1, "wall_clock_sec": null, "rtf": null, "sim_to_ref": 0.6392, "sim_to_emo_source": 0.6509, "mode_note": "full_song_SVC(f0_condition=True, auto_f0_adjust=False, semi_tone_shift=0, 44.1kHz)", "asr_cer": 0.2092, "pitch_inkey_error_cents": 9.9, "pitch_rel_error_cents": 9.9, "pitch_contour_corr": 0.9877, "pitch_median_shift_st": 0.01, "voiced_overlap_ratio": 0.9736, "wav_url": null, "remix_url": "media/audio/seedvc1_svc_f0_inkey__sulafat_remix.m4a"}]}]}}</script>
-<script>
-const DATA = JSON.parse(document.getElementById("vc-data").textContent);
-
-const THEME_KEY = "eval_report_theme";
-
-function applyTheme(theme) {
-  const isDark = theme !== "light";
-  document.documentElement.classList.toggle("dark", isDark);
-  const btn = document.getElementById("theme-toggle");
-  if (btn) btn.textContent = isDark ? "☀️ 切换浅色模式" : "🌙 切换深色模式";
-}
-
-function initThemeToggle() {
-  let saved = "dark";
-  try { saved = localStorage.getItem(THEME_KEY) || "dark"; } catch (e) {}
-  applyTheme(saved);
-  const btn = document.getElementById("theme-toggle");
-  if (btn) {
-    btn.addEventListener("click", () => {
-      const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
-      applyTheme(next);
-      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-    });
-  }
-}
-
-document.addEventListener("play", (ev) => {
-  const target = ev.target;
-  if (!(target instanceof HTMLMediaElement)) return;
-  const grp = target.dataset.syncGroup || "";
-  document.querySelectorAll("audio, video").forEach((m) => {
-    if (m === target || m.paused) return;
-    if (grp && m.dataset.syncGroup === grp) return;
-    m.pause();
-  });
-}, true);
-
-function esc(s) {
-  return String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-function fmtNum(v, digits=2) {
-  return (v === null || v === undefined || Number.isNaN(v)) ? "—" : Number(v).toFixed(digits);
-}
-
-function cerBadge(cer) {
-  if (cer === null || cer === undefined) return '<span class="badge">CER —</span>';
-  const pct = (cer * 100).toFixed(1) + '%';
-  const cls = cer <= 0.05 ? 'ok' : (cer <= 0.15 ? 'warn' : 'bad');
-  return `<span class="badge ${cls}">CER ${pct}</span>`;
-}
-
-function simBlock(sim, label="CAM++ 音色相似度") {
-  if (sim === null || sim === undefined) return '';
-  const pct = Math.max(0, Math.min(100, sim * 100));
-  const cls = sim >= 0.72 ? 'ok' : (sim >= 0.58 ? 'warn' : 'bad');
-  return `
-    <div style="margin-top:6px;">
-      <div style="display:flex;justify-content:space-between;font-size:12px;">
-        <span>${esc(label)}</span>
-        <span class="badge ${cls}">${sim.toFixed(4)}</span>
-      </div>
-      <div class="sim-bar-wrap"><div class="sim-bar" style="width:${pct.toFixed(1)}%"></div></div>
-    </div>`;
-}
-
-
-const HIGH_F0_VOICE_IDS = new Set(["leda", "sulafat"]);
-const MODEL_SHORT = {
-  seedvc1_svc_f0_inkey: "Seed-SVC 严格合调",
-  rvc_v2_trained: "RVC v2 默认 (idx=0.75)",
-  rvc_v2_tuned_inkey: "RVC v2 P1 调优 (idx=1.0)",
-};
-
-function shortVoiceName(vo) {
-  return String(vo.display_name || vo.voice_id || "").split("(")[0].trim();
-}
-
-function genderBadge(gender) {
-  if (gender === "female") return '<span class="badge gender-f">♀ 女声</span>';
-  if (gender === "male") return '<span class="badge gender-m">♂ 男声</span>';
-  return '';
-}
-
-function genderText(gender) {
-  if (gender === "female") return "♀ 女";
-  if (gender === "male") return "♂ 男";
-  return "";
-}
-
-function computeQualityScore(it) {
-  if (!it) return -1;
-  const sim = Math.max(0, Math.min(1, it.sim_to_ref ?? 0));
-  const corr = Math.max(0, Math.min(1, it.pitch_contour_corr ?? 0.9));
-  const cer = Math.max(0, Math.min(1, it.asr_cer ?? 0.2));
-  const inkey = Math.min(100, Math.max(0, it.pitch_inkey_error_cents ?? 15));
-  return Number((100 * (0.55 * sim + 0.15 * corr + 0.15 * (1 - cer) + 0.15 * (1 - inkey / 100))).toFixed(1));
-}
-
-function fmtTime(sec) {
-  if (!Number.isFinite(sec) || sec < 0) sec = 0;
-  const mins = Math.floor(sec / 60);
-  const rem = sec - mins * 60;
-  return `${String(mins).padStart(2, "0")}:${rem.toFixed(1).padStart(4, "0")}`;
-}
-
-function renderFullSongPage() {
-  const cinemaHost = document.getElementById("cinema-player-host");
-  const matrixHost = document.getElementById("full-matrix-host");
-  const lf = DATA.lesmis_full;
-
-  if (!lf || !(lf.models || []).length || !lf.clip) {
-    cinemaHost.classList.add("hidden");
-    matrixHost.innerHTML = `
-      <div class="card">
-        <h2>🎞️ 《悲惨世界》完整版视频 × 全音色同步试听</h2>
-        <p class="muted">尚未生成完整版（04:43.7）推理产物，请先运行以下命令生成 Seed-SVC 与 RVC v2 全音色完整音轨：</p>
-        <div class="script-box"><span class="mono">/home/hysheng/audio-eval-runtime/venvs/core/bin/evalctl run-vc-eval --stage stage_lesmis_full</span></div>
-      </div>`;
-    return;
-  }
-
-  const clip = lf.clip;
-  const voices = lf.voices || [];
-  const models = lf.models || [];
-  if (DATA.standalone_mode) {
-    document.querySelectorAll("#hero-actions .local-nav-link").forEach(el => el.remove());
-  }
-
-  const modelMetaParts = [];
-  const seedM = models.find(m => m.model_id === "seedvc1_svc_f0_inkey");
-  const rvcDefM = models.find(m => m.model_id === "rvc_v2_trained");
-  const rvcTuneM = models.find(m => m.model_id === "rvc_v2_tuned_inkey");
-  const handledModelIds = new Set();
-  if (seedM && (seedM.items || []).length) {
-    modelMetaParts.push(`<span>Seed-SVC：<strong>${seedM.items.length} 音色</strong></span>`);
-    handledModelIds.add("seedvc1_svc_f0_inkey");
-  }
-  if (rvcDefM && rvcTuneM && (rvcDefM.items || []).length && (rvcTuneM.items || []).length) {
-    modelMetaParts.push(`<span>RVC v2（默认 + P1调优）：<strong>${rvcDefM.items.length} 音色 × 2</strong></span>`);
-    handledModelIds.add("rvc_v2_trained");
-    handledModelIds.add("rvc_v2_tuned_inkey");
-  }
-  for (const m of models) {
-    if (handledModelIds.has(m.model_id) || !(m.items || []).length) continue;
-    modelMetaParts.push(`<span>${esc(MODEL_SHORT[m.model_id] || m.display_name)}：<strong>${m.items.length} 音色</strong></span>`);
-  }
-  const lufsNote = DATA.standalone_mode ? "" : "（原文件不变）";
-
-  document.getElementById("hero-meta").innerHTML = `
-    <span>完整时长：<strong>${fmtTime(clip.duration_sec || 283.7)}</strong></span>
-    ${modelMetaParts.length ? `<span>·</span>${modelMetaParts.join("<span>·</span>")}` : ""}
-    ${DATA.playback_target_lufs !== null && DATA.playback_target_lufs !== undefined ? `<span>·</span><span class="badge ok">🔊 试听响度已平衡至 ${DATA.playback_target_lufs.toFixed(1)} LUFS${lufsNote}</span>` : ''}
-    <span>·</span>
-    <span>生成时间：${esc((DATA.generated_at || "").slice(0, 19).replace('T', ' '))} UTC</span>
-  `;
-
-  const showBrowseToggle = models.length > 1;
-  const allowDry = DATA.include_dry !== false;
-  const showToolbarControls = showBrowseToggle || allowDry;
-  let trackAudioMode = "remix"; // remix | dry
-  let browseMode = "by_model"; // by_model | by_voice
-  let activeModelTab = models[0]?.model_id || "seedvc1_svc_f0_inkey";
-  let tableMode = models[0]?.model_id || "seedvc1_svc_f0_inkey";
-
-  const primaryModel = models[0];
-  const scoreMapPrimary = new Map();
-  for (const it of (primaryModel?.items || [])) {
-    scoreMapPrimary.set(it.voice_id, { score: computeQualityScore(it), sim: it.sim_to_ref ?? -1 });
-  }
-  const sortedVoices = [...voices].sort((a, b) => {
-    const sa = scoreMapPrimary.get(a.voice_id)?.score ?? -1;
-    const sb = scoreMapPrimary.get(b.voice_id)?.score ?? -1;
-    if (sb !== sa) return sb - sa;
-    return (scoreMapPrimary.get(b.voice_id)?.sim ?? -1) - (scoreMapPrimary.get(a.voice_id)?.sim ?? -1);
-  });
-
-  let selectedVoice = sortedVoices[0]?.voice_id || voices[0]?.voice_id || "xiaohe";
-  let selectedTrackKey = "orig:orig";
-  let lastCompareTrackKey = `track:${activeModelTab}:${selectedVoice}`;
-
-  function buildTrackList() {
-    const origTracks = [
-      clip.orig_url ? { key: "orig:orig", group: "orig", label: "🎬 电影原声（原唱 + 管弦配乐）", url: clip.orig_url, badges: ["原始参考"] } : null,
-      clip.vocals_url ? { key: "orig:vocals", group: "orig", label: "🎤 原唱纯干声（htdemucs）", url: clip.vocals_url, badges: ["无伴奏"] } : null,
-      clip.bgm_url ? { key: "orig:bgm", group: "orig", label: "🎻 纯管弦乐伴奏（无原唱）", url: clip.bgm_url, badges: ["伴奏参照"] } : null,
-    ].filter(Boolean);
-
-    const convertedTracks = [];
-    for (const m of models) {
-      const mTracks = [];
-      for (const it of (m.items || [])) {
-        const vo = voices.find(v => v.voice_id === it.voice_id) || {
-          voice_id: it.voice_id,
-          display_name: it.voice_display_name || it.voice_id,
-          gender: it.voice_gender,
-        };
-        const url = (trackAudioMode === "remix") ? (it.remix_url || it.wav_url) : it.wav_url;
-        if (!url) continue;
-        const gender = vo.gender || it.voice_gender || "";
-        const qualityScore = computeQualityScore(it);
-        const badges = [];
-        if (qualityScore >= 0) {
-          const qCls = qualityScore >= 75 ? "ok" : (qualityScore >= 70 ? "warn" : "");
-          badges.push(`<span class="badge ${qCls}">综合 ${qualityScore.toFixed(1)}</span>`);
-        }
-        if (it.sim_to_ref !== null && it.sim_to_ref !== undefined) {
-          badges.push(`<span class="badge ${it.sim_to_ref >= 0.65 ? 'ok' : (it.sim_to_ref >= 0.55 ? 'warn' : 'bad')}">SIM ${it.sim_to_ref.toFixed(3)}</span>`);
-        }
-        if (it.pitch_inkey_error_cents !== null && it.pitch_inkey_error_cents !== undefined) {
-          badges.push(`<span class="badge ${it.pitch_inkey_error_cents <= 35 ? 'ok' : (it.pitch_inkey_error_cents <= 90 ? 'warn' : 'bad')}">${it.pitch_inkey_error_cents.toFixed(0)}c</span>`);
-        } else if (it.sim_to_emo_source !== null && it.sim_to_emo_source !== undefined) {
-          badges.push(`<span class="badge">残留 ${it.sim_to_emo_source.toFixed(3)}</span>`);
-        }
-        mTracks.push({
-          key: `track:${m.model_id}:${it.voice_id}`,
-          group: "converted",
-          modelId: m.model_id,
-          modelLabel: MODEL_SHORT[m.model_id] || m.display_name,
-          voiceId: it.voice_id,
-          voiceLabel: shortVoiceName(vo),
-          gender,
-          qualityScore,
-          simRef: it.sim_to_ref ?? -1,
-          isHighF0: HIGH_F0_VOICE_IDS.has(it.voice_id),
-          label: `${shortVoiceName(vo)} (${gender === 'female' ? '女' : (gender === 'male' ? '男' : '—')}) · ${MODEL_SHORT[m.model_id] || m.display_name}`,
-          url,
-          badges,
-        });
-      }
-      mTracks.sort((a, b) => {
-        if (b.qualityScore !== a.qualityScore) return b.qualityScore - a.qualityScore;
-        return b.simRef - a.simRef;
-      });
-      mTracks.forEach((tr, idx) => { tr.rank = idx + 1; });
-      convertedTracks.push(...mTracks);
-    }
-    return { origTracks, convertedTracks, allTracks: [...origTracks, ...convertedTracks] };
-  }
-
-  cinemaHost.classList.remove("hidden");
-  const chapters = clip.chapters || [];
-  const refParts = ["原声"];
-  if (clip.vocals_url) refParts.push("干声");
-  if (clip.bgm_url) refParts.push("伴奏");
-  const modelDesc = models
-    .filter(m => (m.items || []).length > 0)
-    .map(m => `${MODEL_SHORT[m.model_id] || m.display_name}（${m.items.length} 音色）`)
-    .join("、");
-  const origTrackCount = [clip.orig_url, clip.vocals_url, clip.bgm_url].filter(Boolean).length;
-
-  cinemaHost.innerHTML = `
-    <div class="cinema-card">
-      <div class="toolbar-row">
-        <div>
-          <h2 style="margin:0;">🎬 完整版电影画面 × 全音色实时同步播放器（04:43.7）</h2>
-          <div class="muted">Audio-Master PLL 锁相严格同步：支持播放中随时热切${esc(refParts.join(" / "))}${modelDesc ? `与 ${esc(modelDesc)}` : ""} 整曲。</div>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-          <span id="sync-status-badge" class="badge ok">🟢 同步就绪</span>
+  <div class="cinema-stage">
+    <div>
+      <div class="cinema-screen">
+        <video id="sync-video" muted playsinline preload="metadata"></video>
+        <div class="cinema-overlay">
+          <span id="sync-overlay-track" class="cinema-overlay-pill">🎬 电影原声</span>
+          <span id="sync-overlay-time" class="cinema-overlay-pill mono">00:00.0 / 04:43.7</span>
         </div>
       </div>
+      <audio id="sync-audio" preload="auto"></audio>
 
-      <div class="toolbar-row${showToolbarControls ? '' : ' hidden'}" id="sync-toolbar-controls" style="margin-bottom:12px;">
-        <div class="tabs${showBrowseToggle ? '' : ' hidden'}" id="sync-browse-pills">
-          <button type="button" class="tab-btn sub-tag active" data-browse="by_model">🧩 按模型切全音色（一曲听遍全部音色）</button>
-          <button type="button" class="tab-btn sub-tag" data-browse="by_voice">🗣️ 按音色对比模型（单音色 PK）</button>
+      <div class="transport-bar">
+        <div class="transport-row">
+          <button type="button" id="sync-play-btn" class="tab-btn active">▶ 播放</button>
+          <button type="button" id="sync-zero-btn" class="tab-btn sub-tag">⏮ 归零</button>
+          <button type="button" id="sync-back10-btn" class="tab-btn sub-tag">-10s</button>
+          <button type="button" id="sync-fwd10-btn" class="tab-btn sub-tag">+10s</button>
+          <input id="sync-seek" class="transport-seek" type="range" min="0" max="283.725" step="0.01" value="0" />
+          <span id="sync-time-readout" class="mono muted">00:00.0 / 04:43.7</span>
         </div>
-        <div class="tabs${allowDry ? '' : ' hidden'}" id="sync-mode-pills">
-          <button type="button" class="tab-btn sub-tag active" data-mode="remix">🎼 叠加电影原配乐混音</button>
-          <button type="button" class="tab-btn sub-tag" data-mode="dry">🎤 纯人声干声</button>
-        </div>
-      </div>
-
-      <div class="cinema-stage">
-        <div>
-          <div class="cinema-screen">
-            <video id="sync-video" muted playsinline preload="${DATA.standalone_mode ? 'metadata' : 'auto'}" data-sync-group="lesmis-cinema"></video>
-            <div class="cinema-overlay">
-              <span id="sync-overlay-track" class="cinema-overlay-pill">🎬 电影原声</span>
-              <span id="sync-overlay-time" class="cinema-overlay-pill mono">00:00.0 / 04:43.7</span>
-            </div>
+        <div class="transport-row"><span class="muted" style="font-size:12px;">章节速跳：</span><button type="button" class="tab-btn sub-tag sync-chapter-btn" data-sec="0.0">00:00 开篇轻吟 (LM1)</button><button type="button" class="tab-btn sub-tag sync-chapter-btn" data-sec="53.5">00:53 I Dreamed A Dream</button><button type="button" class="tab-btn sub-tag sync-chapter-btn" data-sec="108.5">01:48.5 泣诉爆发 (LM2)</button><button type="button" class="tab-btn sub-tag sync-chapter-btn" data-sec="164.0">02:44 柔声追忆</button><button type="button" class="tab-btn sub-tag sync-chapter-btn" data-sec="215.0">03:35 终章悲歌</button></div>
+        <div class="transport-row" style="justify-content:space-between;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <label class="muted" style="display:inline-flex;align-items:center;gap:4px;">倍速
+              <select id="sync-rate" class="sync-select">
+                <option value="0.75">0.75×</option>
+                <option value="1" selected>1.0×</option>
+                <option value="1.25">1.25×</option>
+              </select>
+            </label>
+            <button type="button" id="sync-mute-btn" class="tab-btn sub-tag">🔊 音量</button>
+            <input id="sync-vol" class="sync-vol" type="range" min="0" max="1" step="0.02" value="1" />
           </div>
-          <audio id="sync-audio" preload="auto" data-sync-group="lesmis-cinema"></audio>
-
-          <div class="transport-bar">
-            <div class="transport-row">
-              <button type="button" id="sync-play-btn" class="tab-btn active">▶ 播放</button>
-              <button type="button" id="sync-zero-btn" class="tab-btn sub-tag">⏮ 归零</button>
-              <button type="button" id="sync-back10-btn" class="tab-btn sub-tag">-10s</button>
-              <button type="button" id="sync-fwd10-btn" class="tab-btn sub-tag">+10s</button>
-              <input id="sync-seek" class="transport-seek" type="range" min="0" max="${clip.duration_sec || 283.7}" step="0.01" value="0" />
-              <span id="sync-time-readout" class="mono muted" style="min-width:115px;text-align:right;">00:00.0 / ${fmtTime(clip.duration_sec || 283.7)}</span>
-            </div>
-            ${chapters.length ? `
-              <div class="transport-row">
-                <span class="muted" style="font-size:12px;">章节速跳：</span>
-                ${chapters.map(ch => `<button type="button" class="tab-btn sub-tag sync-chapter-btn" data-sec="${Number(ch.time_sec || 0)}">${esc(ch.label)}</button>`).join("")}
-              </div>
-            ` : ""}
-            <div class="transport-row" style="justify-content:space-between;">
-              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-                <label class="muted" style="display:inline-flex;align-items:center;gap:4px;">倍速
-                  <select id="sync-rate" class="sync-select">
-                    <option value="0.75">0.75×</option>
-                    <option value="1" selected>1.0×</option>
-                    <option value="1.25">1.25×</option>
-                  </select>
-                </label>
-                <button type="button" id="sync-mute-btn" class="tab-btn sub-tag">🔊 音量</button>
-                <input id="sync-vol" class="sync-vol" type="range" min="0" max="1" step="0.02" value="1" />
-              </div>
-              <button type="button" id="sync-ab-btn" class="tab-btn sub-tag">🔄 A/B 切回对比音轨</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="track-rack">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <span class="track-group-title" id="sync-orig-title">🎬 电影原片参考轨（${origTrackCount} 轨）</span>
-            <span class="muted">随时一键对比</span>
-          </div>
-          <div id="sync-orig-tracks" class="track-list"></div>
-
-          <div id="sync-subselector-host" style="margin-top:4px;"></div>
-          <div id="sync-model-tracks" class="track-list"></div>
+          <button type="button" id="sync-ab-btn" class="tab-btn sub-tag">🔄 A/B 切至电影原声</button>
         </div>
       </div>
     </div>
-  `;
 
-  const video = document.getElementById("sync-video");
-  const audio = document.getElementById("sync-audio");
-  const playBtn = document.getElementById("sync-play-btn");
-  const zeroBtn = document.getElementById("sync-zero-btn");
-  const back10Btn = document.getElementById("sync-back10-btn");
-  const fwd10Btn = document.getElementById("sync-fwd10-btn");
-  const seekInput = document.getElementById("sync-seek");
-  const timeReadout = document.getElementById("sync-time-readout");
-  const overlayTrack = document.getElementById("sync-overlay-track");
-  const overlayTime = document.getElementById("sync-overlay-time");
-  const statusBadge = document.getElementById("sync-status-badge");
-  const rateSelect = document.getElementById("sync-rate");
-  const muteBtn = document.getElementById("sync-mute-btn");
-  const volSlider = document.getElementById("sync-vol");
-  const abBtn = document.getElementById("sync-ab-btn");
-  const browsePills = document.getElementById("sync-browse-pills");
-  const modePills = document.getElementById("sync-mode-pills");
-  const origHost = document.getElementById("sync-orig-tracks");
-  const subSelectorHost = document.getElementById("sync-subselector-host");
-  const modelHost = document.getElementById("sync-model-tracks");
-
-  let baseRate = 1.0;
-  let rafId = 0;
-  let switchSeq = 0;
-  let isDragging = false;
-  let wasPlayingBeforeDrag = false;
-  let isSwapping = false;
-
-  if (clip.silent_video_url) {
-    video.src = clip.silent_video_url;
-    video.load();
+    <div class="track-rack">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <span class="track-group-title">🎬 电影原片参考轨</span>
+        <span class="muted">随时一键对比</span>
+      </div>
+      <div id="sync-orig-tracks" class="track-list"></div>
+      <div id="sync-subselector-host" style="margin-top:4px;"></div>
+      <div id="sync-model-tracks" class="track-list"></div>
+    </div>
+  </div>
+</section>
+<section class="card" id="leaderboard"><h2>5 模型客观总榜</h2><div class="toolbar-row">
+    <div class="tabs" role="group" aria-label="榜单筛选"><button class="tab-btn active" type="button" data-filter="overall">Overall（10 轨）</button><button class="tab-btn" type="button" data-filter="en_tenor_1">EN-Tenor-1（♂ 男高音 −12st）</button><button class="tab-btn" type="button" data-filter="zh_alto_1">ZH-Alto-1（♀ 女中音 0st）</button></div>
+    <span class="muted">绿色数字为当前筛选最优值。Seed-SVC 固定标为 Seed-SVC (Zero-Shot Baseline)。</span>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>系统 / 范式<span class="th-sub">Zero-Shot 与训练型</span></th><th>SingMOS-Pro ↑<span class="th-sub">歌声感知质量 1–5</span></th><th>WavLM-SV ↑<span class="th-sub">目标音色余弦像度</span></th><th>F0-RMSE (c) ↓<span class="th-sub">八度对齐音高误差</span></th><th>F0-Corr ↑<span class="th-sub">音高曲线相关度</span></th><th>GPE % ↓<span class="th-sub">大音偏帧 &gt;50c</span></th><th>VDE % ↓<span class="th-sub">清浊音判错率</span></th><th>FFE % ↓<span class="th-sub">综合音高帧错误率</span></th><th>4–22 kHz %<span class="th-sub">高频能量占比</span></th><th>训练耗时 / 推理 RTF<span class="th-sub">墙钟与实时倍率</span></th></tr></thead>
+    <tbody data-scope="overall"><tr><td><div class="sys-name">RVC v2 (Retrained)</div><div style="display:flex;gap:6px;align-items:center;"><span class="badge purple">训练型</span><span class="muted">n=2</span></div></td><td class="num">2.891</td><td class="num best">0.929</td><td class="num">95.25</td><td class="num">0.972</td><td class="num">19.68</td><td class="num">4.29</td><td class="num">13.47</td><td class="num">0.84</td><td><div class="eng-line">训练 <strong>52.8 min</strong></div><div class="eng-line">RTF <strong>0.087</strong></div></td></tr><tr><td><div class="sys-name">Seed-SVC (Zero-Shot Baseline)</div><div style="display:flex;gap:6px;align-items:center;"><span class="badge accent">Zero-Shot</span><span class="muted">n=2</span></div></td><td class="num best">2.904</td><td class="num">0.919</td><td class="num">82.24</td><td class="num">0.979</td><td class="num">9.37</td><td class="num best">2.38</td><td class="num">6.85</td><td class="num best">1.32</td><td><div class="eng-line">训练 <strong>无训练</strong></div><div class="eng-line">RTF <strong>0.387</strong></div></td></tr><tr><td><div class="sys-name">So-VITS-SVC 4.1</div><div style="display:flex;gap:6px;align-items:center;"><span class="badge purple">训练型</span><span class="muted">n=2</span></div></td><td class="num">2.469</td><td class="num">0.903</td><td class="num">68.34</td><td class="num">0.985</td><td class="num">3.89</td><td class="num">4.54</td><td class="num">6.38</td><td class="num">0.73</td><td><div class="eng-line">训练 <strong>28.8 min</strong></div><div class="eng-line">RTF <strong>0.127</strong></div></td></tr><tr><td><div class="sys-name">Reflow-VAE-SVC</div><div style="display:flex;gap:6px;align-items:center;"><span class="badge purple">训练型</span><span class="muted">n=2</span></div></td><td class="num">2.256</td><td class="num">0.920</td><td class="num best">50.98</td><td class="num best">0.992</td><td class="num best">2.58</td><td class="num">3.62</td><td class="num">4.83</td><td class="num">0.61</td><td><div class="eng-line">训练 <strong>8.8 min</strong></div><div class="eng-line">RTF <strong>0.219</strong></div></td></tr><tr><td><div class="sys-name">DDSP-SVC 6.3</div><div style="display:flex;gap:6px;align-items:center;"><span class="badge purple">训练型</span><span class="muted">n=2</span></div></td><td class="num">2.250</td><td class="num">0.919</td><td class="num">53.45</td><td class="num">0.991</td><td class="num">2.84</td><td class="num">2.48</td><td class="num best">3.80</td><td class="num">0.97</td><td><div class="eng-line">训练 <strong>3.5 min</strong></div><div class="eng-line">RTF <strong>0.101</strong></div></td></tr></tbody><tbody data-scope="en_tenor_1" hidden><tr><td><div class="sys-name">RVC v2 (Retrained)</div><div style="display:flex;gap:6px;align-items:center;"><span class="badge purple">训练型</span><span class="muted">n=1</span></div></td><td class="num">2.975</td><td class="num">0.899</td><td class="num">98.10</td><td class="num">0.969</td><td class="num">20.92</td><td class="num">4.00</td><td class="num">13.85</td><td class="num">0.37</td><td><div class="eng-line">训练 <strong>52.5 min</strong></div><div class="eng-line">RTF <strong>0.102</strong></div></td></tr><tr><td><div class="sys-name">Seed-SVC (Zero-Shot Baseline)</div><div style="display:flex;gap:6px;align-items:center;"><span class="badge accent">Zero-Shot</span><span class="muted">n=1</span></div></td><td class="num best">2.997</td><td class="num best">0.921</td><td class="num">76.74</td><td class="num">0.981</td><td class="num">11.08</td><td class="num">3.19</td><td class="num">8.46</td><td class="num best">1.02</td><td><div class="eng-line">训练 <strong>无训练</strong></div><div class="eng-line">RTF <strong>0.405</strong></div></td></tr><tr><td><div class="sys-name">So-VITS-SVC 4.1</div><div style="display:flex;gap:6px;align-items:center;"><span class="badge purple">训练型</span><span class="muted">n=1</span></div></td><td class="num">2.571</td><td class="num">0.874</td><td class="num">66.90</td><td class="num">0.985</td><td class="num">4.23</td><td class="num">5.68</td><td class="num">7.68</td><td class="num">0.51</td><td><div class="eng-line">训练 <strong>28.1 min</strong></div><div class="eng-line">RTF <strong>0.143</strong></div></td></tr><tr><td><div class="sys-name">Reflow-VAE-SVC</div><div style="display:flex;gap:6px;align-items:center;"><span class="badge purple">训练型</span><span class="muted">n=1</span></div></td><td class="num">2.321</td><td class="num">0.884</td><td class="num best">41.00</td><td class="num best">0.994</td><td class="num best">2.96</td><td class="num">4.70</td><td class="num">6.10</td><td class="num">0.32</td><td><div class="eng-line">训练 <strong>8.6 min</strong></div><div class="eng-line">RTF <strong>0.236</strong></div></td></tr><tr><td><div class="sys-name">DDSP-SVC 6.3</div><div style="display:flex;gap:6px;align-items:center;"><span class="badge purple">训练型</span><span class="muted">n=1</span></div></td><td class="num">2.307</td><td class="num">0.885</td><td class="num">56.15</td><td class="num">0.989</td><td class="num">3.37</td><td class="num best">2.68</td><td class="num best">4.26</td><td class="num">0.63</td><td><div class="eng-line">训练 <strong>3.5 min</strong></div><div class="eng-line">RTF <strong>0.103</strong></div></td></tr></tbody><tbody data-scope="zh_alto_1" hidden><tr><td><div class="sys-name">RVC v2 (Retrained)</div><div style="display:flex;gap:6px;align-items:center;"><span class="badge purple">训练型</span><span class="muted">n=1</span></div></td><td class="num">2.808</td><td class="num best">0.958</td><td class="num">92.41</td><td class="num">0.974</td><td class="num">18.43</td><td class="num">4.59</td><td class="num">13.10</td><td class="num">1.32</td><td><div class="eng-line">训练 <strong>53.0 min</strong></div><div class="eng-line">RTF <strong>0.071</strong></div></td></tr><tr><td><div class="sys-name">Seed-SVC (Zero-Shot Baseline)</div><div style="display:flex;gap:6px;align-items:center;"><span class="badge accent">Zero-Shot</span><span class="muted">n=1</span></div></td><td class="num best">2.812</td><td class="num">0.916</td><td class="num">87.74</td><td class="num">0.977</td><td class="num">7.65</td><td class="num best">1.58</td><td class="num">5.24</td><td class="num best">1.61</td><td><div class="eng-line">训练 <strong>无训练</strong></div><div class="eng-line">RTF <strong>0.369</strong></div></td></tr><tr><td><div class="sys-name">So-VITS-SVC 4.1</div><div style="display:flex;gap:6px;align-items:center;"><span class="badge purple">训练型</span><span class="muted">n=1</span></div></td><td class="num">2.367</td><td class="num">0.932</td><td class="num">69.78</td><td class="num">0.986</td><td class="num">3.54</td><td class="num">3.40</td><td class="num">5.08</td><td class="num">0.94</td><td><div class="eng-line">训练 <strong>29.4 min</strong></div><div class="eng-line">RTF <strong>0.110</strong></div></td></tr><tr><td><div class="sys-name">Reflow-VAE-SVC</div><div style="display:flex;gap:6px;align-items:center;"><span class="badge purple">训练型</span><span class="muted">n=1</span></div></td><td class="num">2.191</td><td class="num">0.955</td><td class="num">60.96</td><td class="num">0.989</td><td class="num best">2.21</td><td class="num">2.53</td><td class="num">3.57</td><td class="num">0.91</td><td><div class="eng-line">训练 <strong>8.9 min</strong></div><div class="eng-line">RTF <strong>0.202</strong></div></td></tr><tr><td><div class="sys-name">DDSP-SVC 6.3</div><div style="display:flex;gap:6px;align-items:center;"><span class="badge purple">训练型</span><span class="muted">n=1</span></div></td><td class="num">2.192</td><td class="num">0.952</td><td class="num best">50.75</td><td class="num best">0.992</td><td class="num">2.32</td><td class="num">2.27</td><td class="num best">3.35</td><td class="num">1.32</td><td><div class="eng-line">训练 <strong>3.5 min</strong></div><div class="eng-line">RTF <strong>0.099</strong></div></td></tr></tbody>
+  </table></div></section>
+<section class="card" id="tracks">
+  <div class="toolbar-row">
+    <h2 style="margin:0;">10 轨明细矩阵（点击任意行跳至顶部同步起播）</h2>
+    <div class="tabs" role="group" aria-label="歌手筛选">
+      <button type="button" class="tab-btn sub-tag active" data-track-filter="all">全部 (10)</button>
+      <button type="button" class="tab-btn sub-tag" data-track-filter="en_tenor_1">EN-Tenor-1 (5)</button>
+      <button type="button" class="tab-btn sub-tag" data-track-filter="zh_alto_1">ZH-Alto-1 (5)</button>
+    </div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr>
+      <th>真歌手 / 性别</th>
+      <th>模型 / 范式</th>
+      <th>移调</th>
+      <th>SingMOS-Pro ↑</th>
+      <th>WavLM-SV ↑</th>
+      <th>F0-RMSE (c) ↓</th>
+      <th>F0-Corr ↑</th>
+      <th>FFE % ↓</th>
+      <th>4–22 kHz %</th>
+      <th>RTF ↓</th>
+      <th>实测 LUFS<span class="th-sub">干声 / 混音</span></th>
+      <th>操作</th>
+    </tr></thead>
+    <tbody><tr data-voice="en_tenor_1"><td><strong>EN-Tenor-1</strong> <span class="badge gender-m">♂ 男高音</span></td><td><div class="sys-name">Seed-SVC (Zero-Shot Baseline)</div><span class="badge accent">Zero-Shot</span></td><td class="num">-12 st</td><td class="num">2.997</td><td class="num">0.921</td><td class="num">76.74</td><td class="num">0.981</td><td class="num">8.46</td><td class="num">1.02</td><td class="num">0.405</td><td class="num"><span class="muted">-15.90 / -16.00</span></td><td><button type="button" class="card-sync-btn" data-play-track="track:seed_svc:en_tenor_1">▶ 同步播放</button></td></tr><tr data-voice="en_tenor_1"><td><strong>EN-Tenor-1</strong> <span class="badge gender-m">♂ 男高音</span></td><td><div class="sys-name">RVC v2 (Retrained)</div><span class="badge purple">训练型</span></td><td class="num">-12 st</td><td class="num">2.975</td><td class="num">0.899</td><td class="num">98.10</td><td class="num">0.969</td><td class="num">13.85</td><td class="num">0.37</td><td class="num">0.102</td><td class="num"><span class="muted">-15.90 / -16.00</span></td><td><button type="button" class="card-sync-btn" data-play-track="track:rvc_v2_retrained:en_tenor_1">▶ 同步播放</button></td></tr><tr data-voice="en_tenor_1"><td><strong>EN-Tenor-1</strong> <span class="badge gender-m">♂ 男高音</span></td><td><div class="sys-name">So-VITS-SVC 4.1</div><span class="badge purple">训练型</span></td><td class="num">-12 st</td><td class="num">2.571</td><td class="num">0.874</td><td class="num">66.90</td><td class="num">0.985</td><td class="num">7.68</td><td class="num">0.51</td><td class="num">0.143</td><td class="num"><span class="muted">-16.00 / -15.90</span></td><td><button type="button" class="card-sync-btn" data-play-track="track:sovits_svc_4_1:en_tenor_1">▶ 同步播放</button></td></tr><tr data-voice="en_tenor_1"><td><strong>EN-Tenor-1</strong> <span class="badge gender-m">♂ 男高音</span></td><td><div class="sys-name">Reflow-VAE-SVC</div><span class="badge purple">训练型</span></td><td class="num">-12 st</td><td class="num">2.321</td><td class="num">0.884</td><td class="num">41.00</td><td class="num">0.994</td><td class="num">6.10</td><td class="num">0.32</td><td class="num">0.236</td><td class="num"><span class="muted">-16.10 / -16.00</span></td><td><button type="button" class="card-sync-btn" data-play-track="track:reflow_vae_svc:en_tenor_1">▶ 同步播放</button></td></tr><tr data-voice="en_tenor_1"><td><strong>EN-Tenor-1</strong> <span class="badge gender-m">♂ 男高音</span></td><td><div class="sys-name">DDSP-SVC 6.3</div><span class="badge purple">训练型</span></td><td class="num">-12 st</td><td class="num">2.307</td><td class="num">0.885</td><td class="num">56.15</td><td class="num">0.989</td><td class="num">4.26</td><td class="num">0.63</td><td class="num">0.103</td><td class="num"><span class="muted">-16.10 / -16.00</span></td><td><button type="button" class="card-sync-btn" data-play-track="track:ddsp_svc_6_3:en_tenor_1">▶ 同步播放</button></td></tr><tr data-voice="zh_alto_1"><td><strong>ZH-Alto-1</strong> <span class="badge gender-f">♀ 女中音</span></td><td><div class="sys-name">Seed-SVC (Zero-Shot Baseline)</div><span class="badge accent">Zero-Shot</span></td><td class="num">+0 st</td><td class="num">2.812</td><td class="num">0.916</td><td class="num">87.74</td><td class="num">0.977</td><td class="num">5.24</td><td class="num">1.61</td><td class="num">0.369</td><td class="num"><span class="muted">-15.90 / -16.00</span></td><td><button type="button" class="card-sync-btn" data-play-track="track:seed_svc:zh_alto_1">▶ 同步播放</button></td></tr><tr data-voice="zh_alto_1"><td><strong>ZH-Alto-1</strong> <span class="badge gender-f">♀ 女中音</span></td><td><div class="sys-name">RVC v2 (Retrained)</div><span class="badge purple">训练型</span></td><td class="num">+0 st</td><td class="num">2.808</td><td class="num">0.958</td><td class="num">92.41</td><td class="num">0.974</td><td class="num">13.10</td><td class="num">1.32</td><td class="num">0.071</td><td class="num"><span class="muted">-15.90 / -16.00</span></td><td><button type="button" class="card-sync-btn" data-play-track="track:rvc_v2_retrained:zh_alto_1">▶ 同步播放</button></td></tr><tr data-voice="zh_alto_1"><td><strong>ZH-Alto-1</strong> <span class="badge gender-f">♀ 女中音</span></td><td><div class="sys-name">So-VITS-SVC 4.1</div><span class="badge purple">训练型</span></td><td class="num">+0 st</td><td class="num">2.367</td><td class="num">0.932</td><td class="num">69.78</td><td class="num">0.986</td><td class="num">5.08</td><td class="num">0.94</td><td class="num">0.110</td><td class="num"><span class="muted">-15.90 / -15.90</span></td><td><button type="button" class="card-sync-btn" data-play-track="track:sovits_svc_4_1:zh_alto_1">▶ 同步播放</button></td></tr><tr data-voice="zh_alto_1"><td><strong>ZH-Alto-1</strong> <span class="badge gender-f">♀ 女中音</span></td><td><div class="sys-name">DDSP-SVC 6.3</div><span class="badge purple">训练型</span></td><td class="num">+0 st</td><td class="num">2.192</td><td class="num">0.952</td><td class="num">50.75</td><td class="num">0.992</td><td class="num">3.35</td><td class="num">1.32</td><td class="num">0.099</td><td class="num"><span class="muted">-16.10 / -16.00</span></td><td><button type="button" class="card-sync-btn" data-play-track="track:ddsp_svc_6_3:zh_alto_1">▶ 同步播放</button></td></tr><tr data-voice="zh_alto_1"><td><strong>ZH-Alto-1</strong> <span class="badge gender-f">♀ 女中音</span></td><td><div class="sys-name">Reflow-VAE-SVC</div><span class="badge purple">训练型</span></td><td class="num">+0 st</td><td class="num">2.191</td><td class="num">0.955</td><td class="num">60.96</td><td class="num">0.989</td><td class="num">3.57</td><td class="num">0.91</td><td class="num">0.202</td><td class="num"><span class="muted">-16.00 / -16.00</span></td><td><button type="button" class="card-sync-btn" data-play-track="track:reflow_vae_svc:zh_alto_1">▶ 同步播放</button></td></tr></tbody>
+  </table></div>
+</section>
+<footer class="card" id="pipeline">
+  <h2>评测流水线与指标说明</h2>
+  <div class="pipeline">
+    <div class="pipe-step accent">
+      <div class="pipe-kicker">STAGE 0</div>
+      <strong>全长 MSST BS-RoFormer + anvuew De-Reverb</strong>
+      <p class="muted">源人声中位 F0 364.2 Hz；整段 04:43.7 电影原声直接分离去混响，输出 48 kHz / 44.1 kHz 干声与立体声伴奏供 5 模型共用。</p>
+    </div>
+    <div class="pipe-arrow" aria-hidden="true">→</div>
+    <div class="pipe-step purple">
+      <div class="pipe-kicker">GTSINGER 48 kHz</div>
+      <strong>两位开源棚录真歌手（~25 min / 人）</strong>
+      <p class="muted">EN-Tenor-1（男高音 −12st）与 ZH-Alto-1（女中音 0st），4 个可训练模型均采用底模微调与验证集早停，零发散。</p>
+    </div>
+    <div class="pipe-arrow" aria-hidden="true">→</div>
+    <div class="pipe-step green">
+      <div class="pipe-kicker">HEAD-TO-HEAD</div>
+      <strong>5 模型 × 2 歌手整曲对齐与 −16 LUFS 混音</strong>
+      <p class="muted">Seed-SVC (Zero-Shot Baseline) 对照 4 套训练型 SVC，全部重采样/裁齐至 48 kHz、13,618,783 帧与画面锁相播放。</p>
+    </div>
+  </div>
+  <div class="legend-grid"><div class="legend-item"><strong>SingMOS-Pro</strong><div>歌声感知质量（1–5），按 30 s 分块在 16 kHz 单声道评估，越高越耐听。</div></div><div class="legend-item"><strong>WavLM-SV</strong><div>与目标歌手 curated ref_10s_wav 的说话人嵌入余弦相似度，越近 1 越像。</div></div><div class="legend-item"><strong>F0-RMSE (c)</strong><div>八度对齐（EN-Tenor-1 −12st、ZH-Alto-1 0st）后与 MSST 干声的音高均方根误差。</div></div><div class="legend-item"><strong>F0-Corr</strong><div>对齐后的音高曲线相关性，越近 1 越贴合原旋律走向。</div></div><div class="legend-item"><strong>GPE / VDE / FFE</strong><div>大音偏帧占比（&gt;50c）、清浊音判错率、以及综合音高帧错误率，越低越稳。</div></div><div class="legend-item"><strong>4–22 kHz %</strong><div>Welch PSD 频谱在 4–22 kHz 的能量占比，衡量高频延展与空气感。</div></div><div class="legend-item"><strong>推理 RTF</strong><div>单曲推理耗时 / 283.72 s 原片时长，小于 1 表示快于实时。</div></div><div class="legend-item"><strong>响度对齐</strong><div>全部干声与混音输出统一对齐至 −16.0 ± 0.1 LUFS、峰值 ≤ −1.4 dBTP，严格等长 13,618,783 帧。</div></div></div>
+</footer>
+</main>
+<script id="svc-v2-data" type="application/json">{"schema": "svc_lesmis_full_gtsinger", "target_lufs": -16.0, "clip": {"clip_id": "LM_full", "title": "完整版 · I Dreamed A Dream (04:43.7)", "duration_sec": 283.72464583333334, "silent_video_url": "media/full_video_silent.mp4", "chapters": [{"time_sec": 0.0, "label": "00:00 开篇轻吟 (LM1)"}, {"time_sec": 53.5, "label": "00:53 I Dreamed A Dream"}, {"time_sec": 108.5, "label": "01:48.5 泣诉爆发 (LM2)"}, {"time_sec": 164.0, "label": "02:44 柔声追忆"}, {"time_sec": 215.0, "label": "03:35 终章悲歌"}]}, "systems": ["rvc_v2_retrained", "seed_svc", "sovits_svc_4_1", "reflow_vae_svc", "ddsp_svc_6_3"], "voices": {"en_tenor_1": {"voice_id": "en_tenor_1", "short_name": "EN-Tenor-1", "display_name": "EN-Tenor-1（男高音 · GTSinger 48 kHz）", "gender": "male", "native_lang": "en", "pitch": -12, "median_f0_hz": 227.62, "dataset_min": 24.91}, "zh_alto_1": {"voice_id": "zh_alto_1", "short_name": "ZH-Alto-1", "display_name": "ZH-Alto-1（女中音 · GTSinger 48 kHz）", "gender": "female", "native_lang": "zh", "pitch": 0, "median_f0_hz": 304.43, "dataset_min": 25.05}}, "reference_tracks": [{"key": "orig:orig", "group": "orig", "label": "🎬 电影原声（原唱 + 管弦配乐）", "url": "media/audio/full_orig.m4a", "badge": "原始参考"}, {"key": "orig:vocals", "group": "orig", "label": "🎤 原唱纯干声（MSST BS-RoFormer + De-Reverb）", "url": "media/svc_v2/ref_vocals_dry.m4a", "badge": "去混响干声"}, {"key": "orig:bgm", "group": "orig", "label": "🎻 纯管弦乐伴奏（MSST）", "url": "media/svc_v2/ref_bgm_msst.m4a", "badge": "伴奏参照"}], "items": [{"clip_id": "LM_full", "system_id": "rvc_v2_retrained", "display_name": "RVC v2 (Retrained)", "voice_id": "en_tenor_1", "pitch": -12, "singmos_pro": 2.9747, "wavlm_sv_sim": 0.8995, "f0_rmse_cents": 98.1, "f0_corr": 0.9692, "ffe_pct": 13.85, "hf_4_22_pct": 0.3661722588194865, "infer_rtf": 0.10222939891178234, "dry_measured_lufs": -15.9, "remix_measured_lufs": -16.0, "remix_url": "media/svc_v2/rvc_v2_retrained__en_tenor_1_remix.m4a", "dry_url": "media/svc_v2/rvc_v2_retrained__en_tenor_1_dry.m4a"}, {"clip_id": "LM_full", "system_id": "rvc_v2_retrained", "display_name": "RVC v2 (Retrained)", "voice_id": "zh_alto_1", "pitch": 0, "singmos_pro": 2.8083, "wavlm_sv_sim": 0.9576, "f0_rmse_cents": 92.41, "f0_corr": 0.9744, "ffe_pct": 13.1, "hf_4_22_pct": 1.3229542298699308, "infer_rtf": 0.07080104000482275, "dry_measured_lufs": -15.9, "remix_measured_lufs": -16.0, "remix_url": "media/svc_v2/rvc_v2_retrained__zh_alto_1_remix.m4a", "dry_url": "media/svc_v2/rvc_v2_retrained__zh_alto_1_dry.m4a"}, {"clip_id": "LM_full", "system_id": "seed_svc", "display_name": "Seed-SVC (Zero-Shot Baseline)", "voice_id": "en_tenor_1", "pitch": -12, "singmos_pro": 2.9966, "wavlm_sv_sim": 0.9212, "f0_rmse_cents": 76.74, "f0_corr": 0.981, "ffe_pct": 8.46, "hf_4_22_pct": 1.0222240320901257, "infer_rtf": 0.40498067999174375, "dry_measured_lufs": -15.9, "remix_measured_lufs": -16.0, "remix_url": "media/svc_v2/seed_svc__en_tenor_1_remix.m4a", "dry_url": "media/svc_v2/seed_svc__en_tenor_1_dry.m4a"}, {"clip_id": "LM_full", "system_id": "seed_svc", "display_name": "Seed-SVC (Zero-Shot Baseline)", "voice_id": "zh_alto_1", "pitch": 0, "singmos_pro": 2.8121, "wavlm_sv_sim": 0.916, "f0_rmse_cents": 87.74, "f0_corr": 0.9774, "ffe_pct": 5.24, "hf_4_22_pct": 1.6127263168373631, "infer_rtf": 0.36938983461297537, "dry_measured_lufs": -15.9, "remix_measured_lufs": -16.0, "remix_url": "media/svc_v2/seed_svc__zh_alto_1_remix.m4a", "dry_url": "media/svc_v2/seed_svc__zh_alto_1_dry.m4a"}, {"clip_id": "LM_full", "system_id": "sovits_svc_4_1", "display_name": "So-VITS-SVC 4.1", "voice_id": "en_tenor_1", "pitch": -12, "singmos_pro": 2.5715, "wavlm_sv_sim": 0.8743, "f0_rmse_cents": 66.9, "f0_corr": 0.9853, "ffe_pct": 7.68, "hf_4_22_pct": 0.5146518525670556, "infer_rtf": 0.14289558766007213, "dry_measured_lufs": -16.0, "remix_measured_lufs": -15.9, "remix_url": "media/svc_v2/sovits_svc_4_1__en_tenor_1_remix.m4a", "dry_url": "media/svc_v2/sovits_svc_4_1__en_tenor_1_dry.m4a"}, {"clip_id": "LM_full", "system_id": "sovits_svc_4_1", "display_name": "So-VITS-SVC 4.1", "voice_id": "zh_alto_1", "pitch": 0, "singmos_pro": 2.3672, "wavlm_sv_sim": 0.9324, "f0_rmse_cents": 69.78, "f0_corr": 0.9855, "ffe_pct": 5.08, "hf_4_22_pct": 0.9439871427074394, "infer_rtf": 0.11025831015884459, "dry_measured_lufs": -15.9, "remix_measured_lufs": -15.9, "remix_url": "media/svc_v2/sovits_svc_4_1__zh_alto_1_remix.m4a", "dry_url": "media/svc_v2/sovits_svc_4_1__zh_alto_1_dry.m4a"}, {"clip_id": "LM_full", "system_id": "reflow_vae_svc", "display_name": "Reflow-VAE-SVC", "voice_id": "en_tenor_1", "pitch": -12, "singmos_pro": 2.3211, "wavlm_sv_sim": 0.8842, "f0_rmse_cents": 41.0, "f0_corr": 0.9944, "ffe_pct": 6.1, "hf_4_22_pct": 0.315615564606525, "infer_rtf": 0.23561576684201516, "dry_measured_lufs": -16.1, "remix_measured_lufs": -16.0, "remix_url": "media/svc_v2/reflow_vae_svc__en_tenor_1_remix.m4a", "dry_url": "media/svc_v2/reflow_vae_svc__en_tenor_1_dry.m4a"}, {"clip_id": "LM_full", "system_id": "reflow_vae_svc", "display_name": "Reflow-VAE-SVC", "voice_id": "zh_alto_1", "pitch": 0, "singmos_pro": 2.1906, "wavlm_sv_sim": 0.955, "f0_rmse_cents": 60.96, "f0_corr": 0.989, "ffe_pct": 3.57, "hf_4_22_pct": 0.9057178939415061, "infer_rtf": 0.20232644869956443, "dry_measured_lufs": -16.0, "remix_measured_lufs": -16.0, "remix_url": "media/svc_v2/reflow_vae_svc__zh_alto_1_remix.m4a", "dry_url": "media/svc_v2/reflow_vae_svc__zh_alto_1_dry.m4a"}, {"clip_id": "LM_full", "system_id": "ddsp_svc_6_3", "display_name": "DDSP-SVC 6.3", "voice_id": "en_tenor_1", "pitch": -12, "singmos_pro": 2.3074, "wavlm_sv_sim": 0.8855, "f0_rmse_cents": 56.15, "f0_corr": 0.9894, "ffe_pct": 4.26, "hf_4_22_pct": 0.63301436996948, "infer_rtf": 0.10282504684889979, "dry_measured_lufs": -16.1, "remix_measured_lufs": -16.0, "remix_url": "media/svc_v2/ddsp_svc_6_3__en_tenor_1_remix.m4a", "dry_url": "media/svc_v2/ddsp_svc_6_3__en_tenor_1_dry.m4a"}, {"clip_id": "LM_full", "system_id": "ddsp_svc_6_3", "display_name": "DDSP-SVC 6.3", "voice_id": "zh_alto_1", "pitch": 0, "singmos_pro": 2.1917, "wavlm_sv_sim": 0.9524, "f0_rmse_cents": 50.75, "f0_corr": 0.9921, "ffe_pct": 3.35, "hf_4_22_pct": 1.3165396486086474, "infer_rtf": 0.09944853369056544, "dry_measured_lufs": -16.1, "remix_measured_lufs": -16.0, "remix_url": "media/svc_v2/ddsp_svc_6_3__zh_alto_1_remix.m4a", "dry_url": "media/svc_v2/ddsp_svc_6_3__zh_alto_1_dry.m4a"}]}</script>
+<script>
+(function () {
+  var themeKey = "eval_report_theme";
+  function applyTheme(theme) {
+    var isDark = theme !== "light";
+    document.documentElement.classList.toggle("light", !isDark);
+    document.documentElement.classList.toggle("dark", isDark);
+    var btn = document.getElementById("theme-toggle");
+    if (btn) btn.textContent = isDark ? "☀️ 切换浅色模式" : "🌙 切换深色模式";
+  }
+  var saved = "dark";
+  try { saved = localStorage.getItem(themeKey) || "dark"; } catch (err) { saved = "dark"; }
+  applyTheme(saved);
+  var themeBtn = document.getElementById("theme-toggle");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var next = document.documentElement.classList.contains("dark") ? "light" : "dark";
+      try { localStorage.setItem(themeKey, next); } catch (err) {}
+      applyTheme(next);
+    });
   }
 
-  function setSyncBadge(cls, text) {
-    statusBadge.className = `badge ${cls}`;
+  // Leaderboard scope tabs
+  var bodies = document.querySelectorAll("#leaderboard tbody[data-scope]");
+  document.querySelectorAll("#leaderboard [data-filter]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var scope = btn.getAttribute("data-filter");
+      document.querySelectorAll("#leaderboard [data-filter]").forEach(function (el) {
+        el.classList.toggle("active", el === btn);
+      });
+      bodies.forEach(function (body) {
+        body.hidden = body.getAttribute("data-scope") !== scope;
+      });
+    });
+  });
+
+  // 10-track matrix singer filter
+  var trackRows = document.querySelectorAll("#tracks tbody tr[data-voice]");
+  document.querySelectorAll("#tracks [data-track-filter]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var f = btn.getAttribute("data-track-filter");
+      document.querySelectorAll("#tracks [data-track-filter]").forEach(function (el) {
+        el.classList.toggle("active", el === btn);
+      });
+      trackRows.forEach(function (row) {
+        row.hidden = f !== "all" && row.getAttribute("data-voice") !== f;
+      });
+    });
+  });
+
+  var dataEl = document.getElementById("svc-v2-data");
+  if (!dataEl) return;
+  var DATA;
+  try { DATA = JSON.parse(dataEl.textContent || "{}"); } catch (err) { return; }
+  var clip = DATA.clip || null;
+  var items = Array.isArray(DATA.items) ? DATA.items : [];
+  var voicesMap = DATA.voices || {};
+  var systemsOrder = Array.isArray(DATA.systems) ? DATA.systems : [];
+  var refTracksData = Array.isArray(DATA.reference_tracks) ? DATA.reference_tracks : [];
+
+  var video = document.getElementById("sync-video");
+  var audio = document.getElementById("sync-audio");
+  if (!video || !audio || !clip) return;
+
+  var playBtn = document.getElementById("sync-play-btn");
+  var zeroBtn = document.getElementById("sync-zero-btn");
+  var back10Btn = document.getElementById("sync-back10-btn");
+  var fwd10Btn = document.getElementById("sync-fwd10-btn");
+  var seekInput = document.getElementById("sync-seek");
+  var timeReadout = document.getElementById("sync-time-readout");
+  var overlayTrack = document.getElementById("sync-overlay-track");
+  var overlayTime = document.getElementById("sync-overlay-time");
+  var statusBadge = document.getElementById("sync-status-badge");
+  var rateSelect = document.getElementById("sync-rate");
+  var muteBtn = document.getElementById("sync-mute-btn");
+  var volSlider = document.getElementById("sync-vol");
+  var abBtn = document.getElementById("sync-ab-btn");
+  var browsePills = document.getElementById("sync-browse-pills");
+  var modePills = document.getElementById("sync-mode-pills");
+  var origHost = document.getElementById("sync-orig-tracks");
+  var subSelectorHost = document.getElementById("sync-subselector-host");
+  var modelHost = document.getElementById("sync-model-tracks");
+  var cinemaSection = document.getElementById("cinema");
+
+  var fallbackDur = Number.isFinite(clip.duration_sec) && clip.duration_sec > 0 ? clip.duration_sec : 283.7;
+  var browseMode = "by_voice";
+  var mixMode = "remix";
+  var voiceOrder = Object.keys(voicesMap);
+  if (voiceOrder.indexOf("en_tenor_1") >= 0 && voiceOrder.indexOf("zh_alto_1") >= 0) {
+    voiceOrder = ["en_tenor_1", "zh_alto_1"];
+  }
+  var activeVoiceTab = voiceOrder[0] || "en_tenor_1";
+  var activeModelTab = systemsOrder[0] || "rvc_v2_retrained";
+  var selectedTrackKey = refTracksData.length ? refTracksData[0].key : "";
+  var lastCompareTrackKey = "";
+  var baseRate = 1.0;
+  var rafId = 0;
+  var switchSeq = 0;
+  var isDragging = false;
+  var wasPlayingBeforeDrag = false;
+  var isSwapping = false;
+  var pendingSeekTime = null;
+  var pendingResumePlay = false;
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function fmtTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) sec = 0;
+    var mins = Math.floor(sec / 60);
+    var rem = sec - mins * 60;
+    return String(mins).padStart(2, "0") + ":" + rem.toFixed(1).padStart(4, "0");
+  }
+
+  function fmtMetric(v, digits) {
+    return Number.isFinite(v) ? v.toFixed(digits) : "—";
+  }
+
+  function buildTracks() {
+    var origTracks = refTracksData.filter(function (tr) { return Boolean(tr && tr.url); });
+    var converted = [];
+    items.forEach(function (it) {
+      if (!it) return;
+      var url = mixMode === "remix" ? (it.remix_url || it.dry_url) : (it.dry_url || it.remix_url);
+      if (!url) return;
+      var vo = voicesMap[it.voice_id] || {};
+      var isZeroShot = it.system_id === "seed_svc";
+      converted.push({
+        key: "track:" + it.system_id + ":" + it.voice_id,
+        group: "converted",
+        systemId: it.system_id,
+        voiceId: it.voice_id,
+        modelLabel: it.display_name || it.system_id,
+        voiceShort: vo.short_name || it.voice_id,
+        gender: vo.gender || "",
+        pitch: it.pitch,
+        isZeroShot: isZeroShot,
+        mos: Number.isFinite(it.singmos_pro) ? it.singmos_pro : null,
+        wavlm: Number.isFinite(it.wavlm_sv_sim) ? it.wavlm_sv_sim : null,
+        f0Rmse: Number.isFinite(it.f0_rmse_cents) ? it.f0_rmse_cents : null,
+        url: url,
+        label: (vo.short_name || it.voice_id) + " · " + (it.display_name || it.system_id) + (mixMode === "dry" ? " (干声)" : " (混音)")
+      });
+    });
+    return { origTracks: origTracks, converted: converted, all: origTracks.concat(converted) };
+  }
+
+  function setBadge(cls, text) {
+    if (!statusBadge) return;
+    statusBadge.className = "badge " + cls;
     statusBadge.textContent = text;
   }
 
   function updatePlayBtn() {
+    if (!playBtn) return;
     playBtn.textContent = audio.paused ? "▶ 播放" : "⏸ 暂停";
   }
 
+  function effectiveDuration() {
+    if (Number.isFinite(video.duration) && video.duration > 0) return video.duration;
+    if (Number.isFinite(audio.duration) && audio.duration > 0) return audio.duration;
+    return fallbackDur;
+  }
+
   function updateTimeUi(tOverride) {
-    const fallbackDur = clip.duration_sec || 283.7;
-    const dur = Number.isFinite(video.duration) && video.duration > 0
-      ? video.duration
-      : (Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : fallbackDur);
-    seekInput.max = String(dur);
-    const cur = tOverride !== undefined ? tOverride : (audio.currentTime || 0);
-    if (!isDragging && tOverride === undefined) {
-      seekInput.value = String(Math.min(cur, dur));
+    var dur = effectiveDuration();
+    if (seekInput) seekInput.max = String(dur);
+    var cur = tOverride !== undefined ? tOverride : (audio.currentTime || 0);
+    if (seekInput && !isDragging && tOverride === undefined) {
+      seekInput.value = String(Math.max(0, Math.min(cur, dur)));
     }
-    const txt = `${fmtTime(cur)} / ${fmtTime(dur)}`;
-    timeReadout.textContent = txt;
-    overlayTime.textContent = txt;
+    var txt = fmtTime(cur) + " / " + fmtTime(dur);
+    if (timeReadout) timeReadout.textContent = txt;
+    if (overlayTime) overlayTime.textContent = txt;
   }
 
   function stopLoop() {
-    if (rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = 0;
-    }
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
   }
 
   function syncTick() {
@@ -687,22 +697,22 @@ function renderFullSongPage() {
     }
     if (audio.readyState < 3) {
       if (!video.paused) video.pause();
-      setSyncBadge("warn", "⏳ 音频缓冲对齐中...");
+      setBadge("warn", "⏳ 音频缓冲对齐中...");
     } else if (video.readyState >= 2) {
-      if (video.paused) video.play().catch(() => {});
-      const drift = video.currentTime - audio.currentTime;
-      const absDrift = Math.abs(drift);
-      const ms = Math.round(drift * 1000);
+      if (video.paused) video.play().catch(function () {});
+      var drift = video.currentTime - audio.currentTime;
+      var absDrift = Math.abs(drift);
+      var ms = Math.round(drift * 1000);
       if (absDrift > 0.08) {
         video.currentTime = audio.currentTime;
         video.playbackRate = baseRate;
-        setSyncBadge("bad", `⚡ 校准跳转 Δ ${ms >= 0 ? "+" : ""}${ms}ms`);
+        setBadge("bad", "⚡ 校准跳转 Δ " + (ms >= 0 ? "+" : "") + ms + "ms");
       } else if (absDrift > 0.025) {
         video.playbackRate = baseRate * (drift > 0 ? 0.96 : 1.04);
-        setSyncBadge("warn", `🟢 音画微调 Δ ${ms >= 0 ? "+" : ""}${ms}ms`);
+        setBadge("warn", "🟢 音画微调 Δ " + (ms >= 0 ? "+" : "") + ms + "ms");
       } else {
         video.playbackRate = baseRate;
-        setSyncBadge("ok", `🟢 音画锁定 Δ ${ms >= 0 ? "+" : ""}${ms}ms`);
+        setBadge("ok", "🟢 音画锁定 Δ " + (ms >= 0 ? "+" : "") + ms + "ms");
       }
     }
     updateTimeUi();
@@ -714,15 +724,8 @@ function renderFullSongPage() {
     rafId = requestAnimationFrame(syncTick);
   }
 
-  function pauseOtherPagePlayers() {
-    document.querySelectorAll("audio, video").forEach((m) => {
-      if (m.dataset.syncGroup !== "lesmis-cinema" && !m.paused) m.pause();
-    });
-  }
-
-  async function startSyncedPlayback() {
-    pauseOtherPagePlayers();
-    const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (clip.duration_sec || 283.7);
+  function startSyncedPlayback() {
+    var dur = effectiveDuration();
     if (audio.ended || audio.currentTime >= dur - 0.05) {
       audio.currentTime = 0;
       if (video.readyState >= 1) video.currentTime = 0;
@@ -731,24 +734,26 @@ function renderFullSongPage() {
     }
     audio.playbackRate = baseRate;
     video.playbackRate = baseRate;
-    try {
-      await audio.play();
-      if (video.readyState >= 2) {
-        await video.play().catch(() => {});
-      } else {
-        video.addEventListener("canplay", () => {
-          if (!audio.paused) {
-            video.currentTime = audio.currentTime;
-            video.playbackRate = baseRate;
-            video.play().catch(() => {});
-          }
-        }, { once: true });
-      }
-      updatePlayBtn();
-      startLoop();
-    } catch (err) {
-      setSyncBadge("warn", "⏸ 点击播放以启动音画同步");
-      updatePlayBtn();
+    var playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise.then(function () {
+        if (video.readyState >= 2) {
+          video.play().catch(function () {});
+        } else {
+          video.addEventListener("canplay", function () {
+            if (!audio.paused) {
+              video.currentTime = audio.currentTime;
+              video.playbackRate = baseRate;
+              video.play().catch(function () {});
+            }
+          }, { once: true });
+        }
+        updatePlayBtn();
+        startLoop();
+      }).catch(function () {
+        setBadge("warn", "⏸ 点击播放以启动音画同步");
+        updatePlayBtn();
+      });
     }
   }
 
@@ -757,115 +762,164 @@ function renderFullSongPage() {
     audio.pause();
     video.pause();
     updatePlayBtn();
-    setSyncBadge("ok", "⏸ 已暂停（帧位置锁定）");
+    setBadge("ok", "⏸ 已暂停（帧位置锁定）");
   }
 
   function seekBoth(t) {
-    const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (clip.duration_sec || 283.7);
-    const vDur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : dur;
-    const clamped = Math.max(0, Math.min(t, Math.max(0, Math.min(dur, vDur) - 0.03)));
+    var dur = effectiveDuration();
+    var clamped = Math.max(0, Math.min(t, Math.max(0, dur - 0.03)));
     audio.currentTime = clamped;
     if (video.readyState >= 1) video.currentTime = clamped;
     updateTimeUi(clamped);
   }
 
+  function genderBadgeHtml(gender) {
+    if (gender === "female") return '<span class="badge gender-f">♀ 女声</span>';
+    if (gender === "male") return '<span class="badge gender-m">♂ 男声</span>';
+    return "";
+  }
+
   function renderRack() {
-    const { origTracks, convertedTracks, allTracks } = buildTrackList();
-    if (!allTracks.some(t => t.key === selectedTrackKey)) {
-      selectedTrackKey = origTracks[0]?.key || allTracks[0]?.key || "";
+    var pack = buildTracks();
+    if (!pack.all.some(function (t) { return t.key === selectedTrackKey; })) {
+      selectedTrackKey = pack.origTracks.length ? pack.origTracks[0].key : (pack.all.length ? pack.all[0].key : "");
     }
-    if (!lastCompareTrackKey || !allTracks.some(t => t.key === lastCompareTrackKey)) {
-      lastCompareTrackKey = convertedTracks[0]?.key || origTracks[1]?.key || null;
+    if (!lastCompareTrackKey || !pack.all.some(function (t) { return t.key === lastCompareTrackKey; })) {
+      lastCompareTrackKey = pack.converted.length ? pack.converted[0].key : (pack.origTracks.length > 1 ? pack.origTracks[1].key : "");
     }
-    if (selectedTrackKey && selectedTrackKey !== "orig:orig") {
+    if (selectedTrackKey && selectedTrackKey !== "orig:orig" && selectedTrackKey.indexOf("track:") === 0) {
       lastCompareTrackKey = selectedTrackKey;
     }
 
-    browsePills.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.browse === browseMode));
-    modePills.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.mode === trackAudioMode));
-
-    const makeTrackBtn = (tr, labelText) => {
-      const rankHtml = tr.rank ? `<span class="rank-pill ${tr.rank <= 3 ? 'top3' : ''}">#${tr.rank}</span> ` : '';
-      const gHtml = tr.gender ? ` ${genderBadge(tr.gender)}` : '';
-      return `
-      <button type="button" class="track-btn ${tr.key === selectedTrackKey ? 'active' : ''}" data-track="${esc(tr.key)}">
-        <span>${rankHtml}${esc(labelText || tr.label)}${gHtml}${tr.isHighF0 ? ' <span class="badge accent">★高F0英文</span>' : ''}</span>
-        <span class="track-btn-meta">${(tr.badges || []).map(b => b.startsWith("<") ? b : `<span class="badge">${esc(b)}</span>`).join("")}</span>
-      </button>`;
-    };
-
-    origHost.innerHTML = origTracks.map(tr => makeTrackBtn(tr, tr.label)).join("");
-
-    if (!models.some(m => m.model_id === activeModelTab)) {
-      activeModelTab = models[0]?.model_id || "";
-    }
-    if (!showBrowseToggle) {
-      browseMode = "by_model";
-      activeModelTab = models[0]?.model_id || activeModelTab;
-    }
-
-    if (browseMode === "by_model") {
-      if (models.length === 1) {
-        const singleModel = models[0];
-        activeModelTab = singleModel.model_id;
-        subSelectorHost.innerHTML = `<div class="track-group-title" style="margin-bottom:6px;">🎙️ ${esc(MODEL_SHORT[singleModel.model_id] || singleModel.display_name)}（按效果从好到坏排列 · 标注性别 · ${(singleModel.items || []).length} 音色）</div>`;
-      } else {
-        subSelectorHost.innerHTML = `
-          <div class="track-group-title" style="margin-bottom:6px;">🎙️ 按模型切换全音色（按效果从好到坏排列 · 标注性别）</div>
-          <div class="tabs">
-            ${models.map(m => `<button type="button" class="tab-btn sub-tag sync-model-tab ${m.model_id === activeModelTab ? 'active' : ''}" data-mid="${esc(m.model_id)}">${esc(MODEL_SHORT[m.model_id] || m.display_name)} (${(m.items || []).length})</button>`).join("")}
-          </div>`;
-        subSelectorHost.querySelectorAll(".sync-model-tab").forEach(b => b.addEventListener("click", () => {
-          activeModelTab = b.dataset.mid;
-          renderRack();
-        }));
-      }
-      const filtered = convertedTracks.filter(t => t.modelId === activeModelTab);
-      modelHost.innerHTML = filtered.map(tr => makeTrackBtn(tr, tr.voiceLabel)).join("");
-    } else {
-      subSelectorHost.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-          <span class="track-group-title">🗣️ 选择目标音色对比各模型（按综合效果排序）</span>
-          <select id="sync-voice-select" class="sync-select">
-            ${sortedVoices.map((v, idx) => `<option value="${esc(v.voice_id)}" ${v.voice_id === selectedVoice ? 'selected' : ''}>#${idx + 1} ${esc(shortVoiceName(v))} [${genderText(v.gender)}]${HIGH_F0_VOICE_IDS.has(v.voice_id) ? ' ★高F0' : ''}</option>`).join("")}
-          </select>
-        </div>`;
-      document.getElementById("sync-voice-select").addEventListener("change", (ev) => {
-        selectedVoice = ev.target.value;
-        renderRack();
+    if (browsePills) {
+      browsePills.querySelectorAll("button").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-browse") === browseMode);
       });
-      const filtered = convertedTracks.filter(t => t.voiceId === selectedVoice);
-      modelHost.innerHTML = filtered.map(tr => makeTrackBtn(tr, tr.modelLabel)).join("");
+    }
+    if (modePills) {
+      modePills.querySelectorAll("button").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-mode") === mixMode);
+      });
     }
 
-    cinemaHost.querySelectorAll(".track-btn").forEach(b => b.addEventListener("click", () => {
-      selectTrackHotSwap(b.dataset.track, { forcePlay: false });
-    }));
-
-    const active = allTracks.find(t => t.key === selectedTrackKey) || allTracks[0];
-    overlayTrack.textContent = active ? active.label : "未选择音轨";
-    if (selectedTrackKey === "orig:orig" && lastCompareTrackKey) {
-      const cmp = allTracks.find(t => t.key === lastCompareTrackKey);
-      abBtn.textContent = `🔄 A/B 切回：${cmp ? cmp.label.slice(0, 18) : "对比音轨"}`;
-      abBtn.disabled = false;
-    } else {
-      abBtn.textContent = "🔄 A/B 切至电影原声";
-      abBtn.disabled = !origTracks.some(t => t.key === "orig:orig");
+    if (origHost) {
+      origHost.innerHTML = pack.origTracks.map(function (tr) {
+        var activeCls = tr.key === selectedTrackKey ? " active" : "";
+        return '<button type="button" class="track-btn' + activeCls + '" data-track="' + esc(tr.key) + '">' +
+          '<span class="track-btn-main">' + esc(tr.label) + '</span>' +
+          '<span class="track-btn-meta"><span class="badge">' + esc(tr.badge || "参考") + '</span></span>' +
+          '</button>';
+      }).join("");
     }
-    return { allTracks };
+
+    if (subSelectorHost && modelHost) {
+      if (browseMode === "by_voice") {
+        if (voiceOrder.indexOf(activeVoiceTab) < 0 && voiceOrder.length) activeVoiceTab = voiceOrder[0];
+        subSelectorHost.innerHTML =
+          '<div class="track-group-title" style="margin-bottom:6px;">🗣️ 按真歌手对比 5 模型（按 SingMOS-Pro 排序）</div>' +
+          '<div class="tabs">' +
+          voiceOrder.map(function (vid) {
+            var vo = voicesMap[vid] || {};
+            var shiftText = Number.isFinite(vo.pitch) ? (vo.pitch > 0 ? "+" + vo.pitch + "st" : vo.pitch + "st") : "";
+            var gText = vo.gender === "male" ? "♂" : (vo.gender === "female" ? "♀" : "");
+            var label = (vo.short_name || vid) + "（" + gText + " " + shiftText + "）";
+            return '<button type="button" class="tab-btn sub-tag sync-voice-tab' + (vid === activeVoiceTab ? " active" : "") + '" data-vid="' + esc(vid) + '">' + esc(label) + '</button>';
+          }).join("") +
+          '</div>';
+        subSelectorHost.querySelectorAll(".sync-voice-tab").forEach(function (b) {
+          b.addEventListener("click", function () {
+            activeVoiceTab = b.getAttribute("data-vid");
+            renderRack();
+          });
+        });
+        var byVoice = pack.converted.filter(function (t) { return t.voiceId === activeVoiceTab; });
+        byVoice.sort(function (a, b) {
+          var ma = a.mos !== null ? a.mos : -1;
+          var mb = b.mos !== null ? b.mos : -1;
+          return mb - ma;
+        });
+        modelHost.innerHTML = byVoice.map(function (tr, idx) {
+          var pBadge = tr.isZeroShot
+            ? '<span class="badge accent">Zero-Shot</span>'
+            : '<span class="badge purple">训练型</span>';
+          var metas = [];
+          if (tr.mos !== null) metas.push('<span class="badge ok">MOS ' + fmtMetric(tr.mos, 3) + '</span>');
+          if (tr.wavlm !== null) metas.push('<span class="badge">WavLM ' + fmtMetric(tr.wavlm, 3) + '</span>');
+          if (tr.f0Rmse !== null) metas.push('<span class="badge">' + fmtMetric(tr.f0Rmse, 1) + 'c</span>');
+          return '<button type="button" class="track-btn' + (tr.key === selectedTrackKey ? " active" : "") + '" data-track="' + esc(tr.key) + '">' +
+            '<span class="track-btn-main"><span class="rank-pill' + (idx < 3 ? " top3" : "") + '">#' + (idx + 1) + '</span>' +
+            '<strong>' + esc(tr.modelLabel) + '</strong> ' + pBadge + '</span>' +
+            '<span class="track-btn-meta">' + metas.join("") + '</span>' +
+            '</button>';
+        }).join("");
+      } else {
+        if (systemsOrder.indexOf(activeModelTab) < 0 && systemsOrder.length) activeModelTab = systemsOrder[0];
+        subSelectorHost.innerHTML =
+          '<div class="track-group-title" style="margin-bottom:6px;">🧩 按模型看两位真歌手</div>' +
+          '<div class="tabs">' +
+          systemsOrder.map(function (sid) {
+            var sample = pack.converted.find(function (t) { return t.systemId === sid; });
+            var label = sample ? sample.modelLabel : sid;
+            return '<button type="button" class="tab-btn sub-tag sync-model-tab' + (sid === activeModelTab ? " active" : "") + '" data-sid="' + esc(sid) + '">' + esc(label) + '</button>';
+          }).join("") +
+          '</div>';
+        subSelectorHost.querySelectorAll(".sync-model-tab").forEach(function (b) {
+          b.addEventListener("click", function () {
+            activeModelTab = b.getAttribute("data-sid");
+            renderRack();
+          });
+        });
+        var byModel = pack.converted.filter(function (t) { return t.systemId === activeModelTab; });
+        modelHost.innerHTML = byModel.map(function (tr) {
+          var metas = [];
+          if (tr.mos !== null) metas.push('<span class="badge ok">MOS ' + fmtMetric(tr.mos, 3) + '</span>');
+          if (tr.wavlm !== null) metas.push('<span class="badge">WavLM ' + fmtMetric(tr.wavlm, 3) + '</span>');
+          if (tr.f0Rmse !== null) metas.push('<span class="badge">' + fmtMetric(tr.f0Rmse, 1) + 'c</span>');
+          var shift = Number.isFinite(tr.pitch) ? (tr.pitch > 0 ? "+" + tr.pitch + "st" : tr.pitch + "st") : "";
+          return '<button type="button" class="track-btn' + (tr.key === selectedTrackKey ? " active" : "") + '" data-track="' + esc(tr.key) + '">' +
+            '<span class="track-btn-main"><strong>' + esc(tr.voiceShort) + '</strong> ' + genderBadgeHtml(tr.gender) +
+            (shift ? ' <span class="badge">' + esc(shift) + '</span>' : "") + '</span>' +
+            '<span class="track-btn-meta">' + metas.join("") + '</span>' +
+            '</button>';
+        }).join("");
+      }
+    }
+
+    if (cinemaSection) {
+      cinemaSection.querySelectorAll(".track-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          selectTrackHotSwap(b.getAttribute("data-track"), false);
+        });
+      });
+    }
+
+    var active = pack.all.find(function (t) { return t.key === selectedTrackKey; }) || pack.all[0];
+    if (overlayTrack) overlayTrack.textContent = active ? active.label : "未选择音轨";
+    if (abBtn) {
+      if (selectedTrackKey === "orig:orig" && lastCompareTrackKey) {
+        var cmp = pack.all.find(function (t) { return t.key === lastCompareTrackKey; });
+        abBtn.textContent = "🔄 A/B 切回：" + (cmp ? cmp.label.slice(0, 20) : "对比音轨");
+        abBtn.disabled = false;
+      } else {
+        abBtn.textContent = "🔄 A/B 切至电影原声";
+        abBtn.disabled = !pack.origTracks.some(function (t) { return t.key === "orig:orig"; });
+      }
+    }
+    return pack;
   }
 
-  function selectTrackHotSwap(trackKey, { forcePlay = false } = {}) {
-    const { allTracks } = renderRack();
-    const targetTrack = allTracks.find(t => t.key === trackKey);
-    if (!targetTrack) return;
+  function selectTrackHotSwap(trackKey, forcePlay) {
+    var pack = renderRack();
+    var target = pack.all.find(function (t) { return t.key === trackKey; });
+    if (!target) return;
 
-    const needSwap = selectedTrackKey !== trackKey || audio.getAttribute("src") !== targetTrack.url;
+    var curSrc = audio.getAttribute("src") || "";
+    var needSwap = selectedTrackKey !== trackKey || curSrc !== target.url;
     selectedTrackKey = trackKey;
-    if (trackKey !== "orig:orig") lastCompareTrackKey = trackKey;
-    if (targetTrack.group === "converted") {
-      if (targetTrack.modelId) activeModelTab = targetTrack.modelId;
-      if (targetTrack.voiceId) selectedVoice = targetTrack.voiceId;
+    if (trackKey.indexOf("track:") === 0) lastCompareTrackKey = trackKey;
+    if (target.group === "converted") {
+      activeVoiceTab = target.voiceId;
+      activeModelTab = target.systemId;
     }
     renderRack();
 
@@ -874,291 +928,197 @@ function renderFullSongPage() {
       return;
     }
 
-    const resumeTime = audio.currentTime || video.currentTime || 0;
-    const shouldPlay = forcePlay || !audio.paused;
-    const seq = ++switchSeq;
+    // Race-safe capture: keep original pending seek/play across rapid consecutive clicks
+    if (!isSwapping) {
+      pendingSeekTime = Number.isFinite(audio.currentTime) && audio.currentTime > 0
+        ? audio.currentTime
+        : (Number.isFinite(video.currentTime) ? video.currentTime : 0);
+      pendingResumePlay = Boolean(forcePlay) || !audio.paused;
+    } else if (forcePlay) {
+      pendingResumePlay = true;
+    }
+
+    var seq = ++switchSeq;
     isSwapping = true;
     stopLoop();
     audio.pause();
     video.pause();
-    setSyncBadge("warn", "⏳ 切换音轨对齐中...");
+    setBadge("warn", "⏳ 切换音轨对齐中...");
 
-    audio.src = targetTrack.url;
+    audio.setAttribute("src", target.url);
     audio.load();
 
-    audio.addEventListener("canplay", () => {
+    function applyReady() {
       if (seq !== switchSeq) return;
       isSwapping = false;
-      const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (clip.duration_sec || 283.7);
-      const vDur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : dur;
-      const t = Math.max(0, Math.min(resumeTime, Math.max(0, Math.min(dur, vDur) - 0.05)));
-      audio.currentTime = t;
-      if (video.readyState >= 1) video.currentTime = t;
-      updateTimeUi(t);
-      if (shouldPlay) {
+      var dur = effectiveDuration();
+      var seekTo = Number.isFinite(pendingSeekTime) ? pendingSeekTime : 0;
+      var clamped = Math.max(0, Math.min(seekTo, Math.max(0, dur - 0.05)));
+      var resume = pendingResumePlay;
+      pendingSeekTime = null;
+      pendingResumePlay = false;
+      audio.currentTime = clamped;
+      if (video.readyState >= 1) video.currentTime = clamped;
+      updateTimeUi(clamped);
+      if (resume) {
         startSyncedPlayback();
       } else {
         updatePlayBtn();
-        setSyncBadge("ok", "🟢 音轨已对齐就绪");
+        setBadge("ok", "🟢 音轨已对齐就绪");
       }
-    }, { once: true });
+    }
+
+    if (audio.readyState >= 2) {
+      applyReady();
+    } else {
+      audio.addEventListener("canplay", applyReady, { once: true });
+    }
   }
 
-  playBtn.addEventListener("click", () => audio.paused ? startSyncedPlayback() : pauseSyncedPlayback());
-  video.addEventListener("click", () => audio.paused ? startSyncedPlayback() : pauseSyncedPlayback());
-  zeroBtn.addEventListener("click", () => {
-    const wasPlaying = !audio.paused;
-    seekBoth(0);
-    if (wasPlaying) startSyncedPlayback();
-  });
-  back10Btn.addEventListener("click", () => seekBoth((audio.currentTime || 0) - 10));
-  fwd10Btn.addEventListener("click", () => seekBoth((audio.currentTime || 0) + 10));
-  cinemaHost.querySelectorAll(".sync-chapter-btn").forEach(b => b.addEventListener("click", () => {
-    const sec = Number(b.dataset.sec || 0);
-    seekBoth(sec);
-    if (audio.paused) startSyncedPlayback();
-  }));
+  if (clip.silent_video_url) {
+    video.setAttribute("src", clip.silent_video_url);
+    video.load();
+  }
 
-  seekInput.addEventListener("input", () => {
-    if (!isDragging) {
-      isDragging = true;
-      wasPlayingBeforeDrag = !audio.paused;
-      stopLoop();
-      audio.pause();
-      video.pause();
-    }
-    const t = Number(seekInput.value || 0);
-    if (video.readyState >= 1) video.currentTime = t;
-    updateTimeUi(t);
-  });
-  seekInput.addEventListener("change", () => {
-    const t = Number(seekInput.value || 0);
-    isDragging = false;
-    seekBoth(t);
-    if (wasPlayingBeforeDrag) startSyncedPlayback();
-  });
+  if (playBtn) playBtn.addEventListener("click", function () { audio.paused ? startSyncedPlayback() : pauseSyncedPlayback(); });
+  video.addEventListener("click", function () { audio.paused ? startSyncedPlayback() : pauseSyncedPlayback(); });
+  if (zeroBtn) {
+    zeroBtn.addEventListener("click", function () {
+      var wasPlaying = !audio.paused;
+      seekBoth(0);
+      if (wasPlaying) startSyncedPlayback();
+    });
+  }
+  if (back10Btn) back10Btn.addEventListener("click", function () { seekBoth((audio.currentTime || 0) - 10); });
+  if (fwd10Btn) fwd10Btn.addEventListener("click", function () { seekBoth((audio.currentTime || 0) + 10); });
+  if (cinemaSection) {
+    cinemaSection.querySelectorAll(".sync-chapter-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var sec = Number(b.getAttribute("data-sec") || 0);
+        seekBoth(sec);
+        if (audio.paused) startSyncedPlayback();
+      });
+    });
+  }
+  if (seekInput) {
+    seekInput.addEventListener("input", function () {
+      if (!isDragging) {
+        isDragging = true;
+        wasPlayingBeforeDrag = !audio.paused;
+        stopLoop();
+        audio.pause();
+        video.pause();
+      }
+      var t = Number(seekInput.value || 0);
+      if (video.readyState >= 1) video.currentTime = t;
+      updateTimeUi(t);
+    });
+    seekInput.addEventListener("change", function () {
+      var t = Number(seekInput.value || 0);
+      isDragging = false;
+      seekBoth(t);
+      if (wasPlayingBeforeDrag) startSyncedPlayback();
+    });
+  }
+  if (rateSelect) {
+    rateSelect.addEventListener("change", function () {
+      baseRate = Number(rateSelect.value || 1.0);
+      audio.playbackRate = baseRate;
+      video.playbackRate = baseRate;
+    });
+  }
+  if (muteBtn) {
+    muteBtn.addEventListener("click", function () {
+      audio.muted = !audio.muted;
+      muteBtn.textContent = audio.muted ? "🔇 已静音" : "🔊 音量";
+    });
+  }
+  if (volSlider) {
+    volSlider.addEventListener("input", function () {
+      audio.volume = Number(volSlider.value);
+      if (audio.muted && audio.volume > 0) {
+        audio.muted = false;
+        if (muteBtn) muteBtn.textContent = "🔊 音量";
+      }
+    });
+  }
+  if (abBtn) {
+    abBtn.addEventListener("click", function () {
+      if (selectedTrackKey === "orig:orig") {
+        if (lastCompareTrackKey) selectTrackHotSwap(lastCompareTrackKey, false);
+      } else {
+        selectTrackHotSwap("orig:orig", false);
+      }
+    });
+  }
+  if (browsePills) {
+    browsePills.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        browseMode = b.getAttribute("data-browse");
+        renderRack();
+      });
+    });
+  }
+  if (modePills) {
+    modePills.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var next = b.getAttribute("data-mode");
+        if (next === mixMode) return;
+        mixMode = next;
+        // Do NOT reload or interrupt when a reference track (orig:*) is active
+        if (selectedTrackKey.indexOf("track:") === 0) {
+          selectTrackHotSwap(selectedTrackKey, false);
+        } else {
+          renderRack();
+        }
+      });
+    });
+  }
 
-  rateSelect.addEventListener("change", () => {
-    baseRate = Number(rateSelect.value || 1.0);
-    audio.playbackRate = baseRate;
-    video.playbackRate = baseRate;
-  });
-  muteBtn.addEventListener("click", () => {
-    audio.muted = !audio.muted;
-    muteBtn.textContent = audio.muted ? "🔇 已静音" : "🔊 音量";
-  });
-  volSlider.addEventListener("input", () => {
-    audio.volume = Number(volSlider.value);
-    if (audio.muted && audio.volume > 0) {
-      audio.muted = false;
-      muteBtn.textContent = "🔊 音量";
-    }
-  });
-  abBtn.addEventListener("click", () => {
-    if (selectedTrackKey === "orig:orig") {
-      if (lastCompareTrackKey) selectTrackHotSwap(lastCompareTrackKey);
-    } else {
-      selectTrackHotSwap("orig:orig");
-    }
-  });
-  browsePills.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
-    browseMode = b.dataset.browse;
-    renderRack();
-  }));
-  modePills.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
-    if (!allowDry) return;
-    const next = b.dataset.mode;
-    if (next === trackAudioMode) return;
-    trackAudioMode = next;
-    if (selectedTrackKey.startsWith("track:")) selectTrackHotSwap(selectedTrackKey);
-    else renderRack();
-  }));
-
-  audio.addEventListener("waiting", () => {
+  audio.addEventListener("waiting", function () {
     if (!isSwapping && !video.paused) video.pause();
-    setSyncBadge("warn", "⏳ 音频缓冲对齐中...");
+    setBadge("warn", "⏳ 音频缓冲对齐中...");
   });
-  audio.addEventListener("playing", () => {
+  audio.addEventListener("playing", function () {
     if (!audio.paused && !isSwapping && !isDragging) {
       if (video.paused && video.readyState >= 2) {
         video.currentTime = audio.currentTime;
         video.playbackRate = baseRate;
-        video.play().catch(() => {});
+        video.play().catch(function () {});
       }
       startLoop();
     }
   });
-  audio.addEventListener("pause", () => {
+  audio.addEventListener("pause", function () {
     if (!isSwapping && !isDragging && !video.paused) video.pause();
     updatePlayBtn();
   });
-  audio.addEventListener("ended", () => {
+  audio.addEventListener("ended", function () {
     stopLoop();
     video.pause();
     updatePlayBtn();
     updateTimeUi(Number.isFinite(audio.duration) ? audio.duration : undefined);
-    setSyncBadge("ok", "⏹ 播放结束（音画已对齐）");
+    setBadge("ok", "⏹ 播放结束（音画已对齐）");
   });
 
-  // Load default track
-  selectTrackHotSwap("orig:orig", { forcePlay: false });
+  // Matrix row play buttons
+  document.querySelectorAll("[data-play-track]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-play-track");
+      if (!key) return;
+      selectTrackHotSwap(key, true);
+      if (cinemaSection && typeof cinemaSection.scrollIntoView === "function") {
+        cinemaSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+  });
 
-  // Render full-song objective metrics table below
-  const legendHtml = `
-    <div class="legend-grid">
-      <div class="legend-item"><strong>综合分</strong>：音色 55% + 旋律 15% + 咬字 15% + 合调 15% 加权总评（越高越好）</div>
-      <div class="legend-item"><strong>音色 SIM-o</strong>：像目标音色程度（CAM++ 余弦相似度，越高越像）</div>
-      <div class="legend-item"><strong>原唱残留</strong>：残留原唱音色多少（越低越干净）</div>
-      <div class="legend-item"><strong>咬字 CER</strong>：歌词识别字错率（越低越清晰）</div>
-      <div class="legend-item"><strong>合调音分差</strong>：偏离原配乐调性（≤35c 不跑调）</div>
-      <div class="legend-item"><strong>旋律相关 r</strong>：音高走势贴合原唱度（越近 1.0 越准）</div>
-      <div class="legend-item"><strong>相对偏差 / 移调</strong>：去移调后音准抖动（越低越稳）与八度偏移</div>
-      <div class="legend-item"><strong>原始响度</strong>：均衡前输出响度（试听播放已统一 -16 LUFS）</div>
-    </div>
-  `;
-
-  function renderMatrix() {
-    const tableTabsHtml = models.length > 1
-      ? `<div class="tabs" style="margin-bottom:10px;">
-          ${models.map(m => `<button type="button" class="tab-btn sub-tag lf-mat-tab ${tableMode === m.model_id ? 'active' : ''}" data-tmode="${esc(m.model_id)}">${esc(MODEL_SHORT[m.model_id] || m.display_name)} (${(m.items || []).length})</button>`).join("")}
-          <button type="button" class="tab-btn sub-tag lf-mat-tab ${tableMode === 'compare_all' ? 'active' : ''}" data-tmode="compare_all">🔀 三模型横向对比</button>
-        </div>`
-      : '';
-
-    let tableHtml = '';
-    if (models.length > 1 && tableMode === "compare_all") {
-      const rowsHtml = sortedVoices.map((v, vIdx) => {
-        const cells = models.map(m => {
-          const it = (m.items || []).find(x => x.voice_id === v.voice_id);
-          if (!it) return `<td><span class="muted">—</span></td>`;
-          const q = computeQualityScore(it);
-          const sim = it.sim_to_ref;
-          const cls = (sim !== null && sim !== undefined) ? (sim >= 0.65 ? "ok" : (sim >= 0.55 ? "warn" : "bad")) : "";
-          const inkey = it.pitch_inkey_error_cents;
-          const cer = it.asr_cer;
-          const key = `track:${m.model_id}:${v.voice_id}`;
-          return `<td>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
-              <span>
-                <span class="badge ${q >= 75 ? 'ok' : (q >= 70 ? 'warn' : '')}">综合 ${q.toFixed(1)}</span>
-                ${sim !== null && sim !== undefined ? `<span class="badge ${cls}">SIM ${sim.toFixed(3)}</span>` : ''}<br>
-                <span class="muted">残留 ${fmtNum(it.sim_to_emo_source, 3)} · CER ${cer !== null && cer !== undefined ? (cer * 100).toFixed(1) + '%' : '—'} · 合调 ${inkey !== null && inkey !== undefined ? inkey.toFixed(0) + 'c' : '—'}</span>
-              </span>
-              <button type="button" class="card-sync-btn matrix-play-btn" data-track="${esc(key)}">▶ 同步播放</button>
-            </div>
-          </td>`;
-        }).join("");
-        return `<tr>
-          <td><span class="rank-pill ${vIdx < 3 ? 'top3' : ''}">#${vIdx + 1}</span> <strong>${esc(shortVoiceName(v))}</strong> ${genderBadge(v.gender)}${HIGH_F0_VOICE_IDS.has(v.voice_id) ? ' <span class="badge accent">★高F0英文</span>' : ''}<br><span class="muted">${esc(v.native_lang || '')}</span></td>
-          ${cells}
-        </tr>`;
-      }).join("");
-
-      tableHtml = `
-        <table>
-          <thead>
-            <tr>
-              <th>目标音色（按综合效果排序）</th>
-              ${models.map(m => `<th>${esc(MODEL_SHORT[m.model_id] || m.display_name)}</th>`).join("")}
-            </tr>
-          </thead>
-          <tbody>${rowsHtml}</tbody>
-        </table>`;
-    } else {
-      const targetModel = models.find(m => m.model_id === tableMode) || models[0];
-      const rankedItems = [...(targetModel.items || [])]
-        .map(it => {
-          const vo = voices.find(v => v.voice_id === it.voice_id) || {
-            voice_id: it.voice_id,
-            display_name: it.voice_display_name || it.voice_id,
-            gender: it.voice_gender,
-            native_lang: it.voice_native_lang,
-          };
-          return { it, vo, q: computeQualityScore(it) };
-        })
-        .sort((a, b) => {
-          if (b.q !== a.q) return b.q - a.q;
-          return (b.it.sim_to_ref ?? -1) - (a.it.sim_to_ref ?? -1);
-        });
-
-      const rowsHtml = rankedItems.map(({ it, vo, q }, idx) => {
-        const sim = it.sim_to_ref;
-        const simCls = (sim !== null && sim !== undefined) ? (sim >= 0.65 ? "ok" : (sim >= 0.55 ? "warn" : "bad")) : "";
-        const emo = it.sim_to_emo_source;
-        const cer = it.asr_cer;
-        const cerCls = (cer !== null && cer !== undefined) ? (cer <= 0.15 ? "ok" : (cer <= 0.25 ? "warn" : "bad")) : "";
-        const inkey = it.pitch_inkey_error_cents;
-        const inkCls = (inkey !== null && inkey !== undefined) ? (inkey <= 35 ? "ok" : (inkey <= 90 ? "warn" : "bad")) : "";
-        const corr = it.pitch_contour_corr;
-        const corCls = (corr !== null && corr !== undefined) ? (corr >= 0.85 ? "ok" : (corr >= 0.70 ? "warn" : "bad")) : "";
-        const rel = it.pitch_rel_error_cents;
-        const shift = it.pitch_median_shift_st;
-        const lufs = it.integrated_lufs;
-        const key = `track:${targetModel.model_id}:${it.voice_id}`;
-        return `<tr>
-          <td><span class="rank-pill ${idx < 3 ? 'top3' : ''}">#${idx + 1}</span></td>
-          <td>
-            <strong>${esc(shortVoiceName(vo))}</strong> ${genderBadge(vo.gender || it.voice_gender)}${HIGH_F0_VOICE_IDS.has(it.voice_id) ? ' <span class="badge accent">★高F0英文</span>' : ''}
-            <br><span class="muted">${esc(vo.native_lang || it.voice_native_lang || '—')}</span>
-          </td>
-          <td><span class="badge ${q >= 75 ? 'ok' : (q >= 70 ? 'warn' : '')}">${q.toFixed(1)}</span></td>
-          <td>${sim !== null && sim !== undefined ? `<span class="badge ${simCls}">${sim.toFixed(4)}</span>` : '—'}</td>
-          <td>${emo !== null && emo !== undefined ? emo.toFixed(4) : '—'}</td>
-          <td>${cer !== null && cer !== undefined ? `<span class="badge ${cerCls}">${(cer * 100).toFixed(1)}%</span>` : '—'}</td>
-          <td>${inkey !== null && inkey !== undefined ? `<span class="badge ${inkCls}">${inkey.toFixed(1)}c</span>` : '—'}</td>
-          <td>${corr !== null && corr !== undefined ? `<span class="badge ${corCls}">${corr.toFixed(3)}</span>` : '—'}</td>
-          <td>${rel !== null && rel !== undefined ? `${rel.toFixed(1)}c` : '—'} <span class="muted">/ ${shift !== null && shift !== undefined ? `${shift > 0 ? '+' : ''}${shift.toFixed(1)}st` : '—'}</span></td>
-          <td>${lufs !== null && lufs !== undefined ? `${lufs.toFixed(1)} LUFS` : '—'}</td>
-          <td><button type="button" class="card-sync-btn matrix-play-btn" data-track="${esc(key)}">▶ 同步播放</button></td>
-        </tr>`;
-      }).join("");
-
-      tableHtml = `
-        <table>
-          <thead>
-            <tr>
-              <th>排名</th>
-              <th>目标音色 / 性别</th>
-              <th>综合分<div class="muted" style="font-size:11px;font-weight:400;">总评↑</div></th>
-              <th>音色 SIM-o<div class="muted" style="font-size:11px;font-weight:400;">像目标↑</div></th>
-              <th>原唱残留<div class="muted" style="font-size:11px;font-weight:400;">原唱泄漏↓</div></th>
-              <th>咬字 CER<div class="muted" style="font-size:11px;font-weight:400;">字错率↓</div></th>
-              <th>合调音分差<div class="muted" style="font-size:11px;font-weight:400;">跑调程度↓</div></th>
-              <th>旋律相关 r<div class="muted" style="font-size:11px;font-weight:400;">曲线贴合↑</div></th>
-              <th>相对偏差 / 移调<div class="muted" style="font-size:11px;font-weight:400;">抖动↓ / 八度</div></th>
-              <th>原始响度<div class="muted" style="font-size:11px;font-weight:400;">均衡前</div></th>
-              <th>操作</th>
-            </tr>
-          </thead>
-          <tbody>${rowsHtml}</tbody>
-        </table>`;
-    }
-
-    matrixHost.innerHTML = `
-      <div class="card">
-        <h2>📊 全音色客观评测指标总表（按综合效果从高到低排序 · 点击任意行直接同步起播）</h2>
-        <div class="muted">完整版音频均与 ${fmtTime(clip.duration_sec || 283.7)} 电影原片严格等长对齐；SIM-o、原唱残留与原始响度为整曲实测，咬字 CER 与 RMVPE 音准指标取自同音色 LM1/LM2 核心唱段实测均值。</div>
-        ${legendHtml}
-        ${tableTabsHtml}
-        <div style="overflow-x:auto;">${tableHtml}</div>
-      </div>
-    `;
-
-    matrixHost.querySelectorAll(".lf-mat-tab").forEach(b => b.addEventListener("click", () => {
-      tableMode = b.dataset.tmode;
-      renderMatrix();
-    }));
-    matrixHost.querySelectorAll(".matrix-play-btn").forEach(b => b.addEventListener("click", () => {
-      selectTrackHotSwap(b.dataset.track, { forcePlay: true });
-      cinemaHost.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }));
+  if (selectedTrackKey) {
+    selectTrackHotSwap(selectedTrackKey, false);
+  } else {
+    renderRack();
   }
-
-  renderMatrix();
-}
-
-initThemeToggle();
-renderFullSongPage();
+})();
 </script>
 </body>
 </html>

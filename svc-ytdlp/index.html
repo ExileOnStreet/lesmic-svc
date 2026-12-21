@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SVC 10 首全曲实测 · 五系统歌声转换对照</title>
+  <title>10首额外曲目 · 五系统歌声转换对照</title>
   <style>
     :root {
       --bg: #0e131d;
@@ -54,7 +54,7 @@
       color-scheme: light;
     }
     * { box-sizing: border-box; }
-    html, body { overflow-x: hidden; max-width: 100%; }
+    html, body { overflow-x: clip; max-width: 100%; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -204,28 +204,137 @@
       .track-btn { padding: 8px; font-size: 12px; }
       .track-btn .track-sub { font-size: 10px; }
     }
+
+    .site-tabs-wrap {
+      max-width: 1440px;
+      margin: 14px auto 0;
+      padding: 0 20px;
+      min-width: 0;
+    }
+    .site-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    a.site-tab {
+      min-height: 54px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #ffffff !important;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      max-width: 100%;
+      opacity: 0.84;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease, opacity 0.14s ease;
+    }
+    a.site-tab:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+      color: #ffffff !important;
+    }
+    a.site-tab.tab-c1 {
+      background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%);
+    }
+    a.site-tab.tab-c2 {
+      background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+    }
+    a.site-tab.tab-c3 {
+      background: linear-gradient(135deg, #047857 0%, #10b981 100%);
+    }
+    a.site-tab.tab-c4 {
+      background: linear-gradient(135deg, #c2410c 0%, #f59e0b 100%);
+    }
+    a.site-tab.active {
+      opacity: 1;
+      border: 2.5px solid #ffffff;
+      transform: translateY(-1px);
+    }
+    html.light a.site-tab.active {
+      border-color: #0f172a;
+    }
+    a.site-tab.tab-c1.active { box-shadow: 0 6px 20px rgba(124, 58, 237, 0.45); }
+    a.site-tab.tab-c2.active { box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45); }
+    a.site-tab.tab-c3.active { box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45); }
+    a.site-tab.tab-c4.active { box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45); }
+    .site-tab-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .site-tab-idx {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.24);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .site-tab-label {
+      overflow-wrap: anywhere;
+    }
+    .site-tab-pill {
+      flex: 0 0 auto;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    @media (max-width: 960px) {
+      .site-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .site-tabs-wrap { padding: 0 12px; margin-top: 10px; }
+      .site-tabs { gap: 8px; }
+      a.site-tab { min-height: 48px; padding: 9px 10px; font-size: 13px; border-radius: 10px; }
+      .site-tab-idx { width: 19px; height: 19px; flex: 0 0 19px; font-size: 11px; }
+      .site-tab-pill { display: none; }
+    }
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="hero-top">
     <div>
-      <h1>SVC 10 首全曲实测 · 五系统歌声转换对照</h1>
+      <h1>🎵 10首额外曲目（5 模型调优对比）</h1>
       <div class="hero-meta"><span class="badge accent">svc_ytdlp_10songs</span> <span class="badge ok">10 首全曲</span> <span class="badge ok">100 条转换</span></div>
     </div>
     <div class="hero-actions">
-      <!-- svc-gtsinger-nav-link --><a class="theme-btn" href="../svc-gtsinger/">→ 48 kHz 真唱实测（GTSinger）</a>
-      <a href="../">← 返回主站</a>
-      <a href="../svc-v2/">SVC Benchmark v2</a>
       <button class="theme-btn" id="theme-toggle" type="button">☀️ 切换浅色模式</button>
     </div>
   </div>
+  <nav class="site-tabs-wrap" aria-label="站点分页导航">
+  <div class="site-tabs">
+    <a class="site-tab tab-c1" href="../"><span class="site-tab-main"><span class="site-tab-idx">1</span><span class="site-tab-label">悲惨世界全长5模型对比</span></span></a>
+    <a class="site-tab tab-c2 active" href="../svc-ytdlp/" aria-current="page"><span class="site-tab-main"><span class="site-tab-idx">2</span><span class="site-tab-label">10首额外曲目</span></span><span class="site-tab-pill">当前页</span></a>
+    <a class="site-tab tab-c3" href="../svc-gtsinger/"><span class="site-tab-main"><span class="site-tab-idx">3</span><span class="site-tab-label">10首额外曲目(真实数据训练)</span></span></a>
+    <a class="site-tab tab-c4" href="../lesmis-seedsvc/"><span class="site-tab-main"><span class="site-tab-idx">4</span><span class="site-tab-label">悲惨世界SeedSVC额外音色</span></span></a>
+  </div>
+</nav>
 </header>
 <nav class="sticky-nav">
   <div class="nav-inner">
     <div class="tabs">
-      <a href="../">← 返回主站</a>
-      <a href="../svc-v2/">SVC Benchmark v2</a>
       <a class="tab-btn" href="#listen">试听台</a>
       <a class="tab-btn" href="#leaderboard">总榜</a>
       <a class="tab-btn" href="#songs">曲目与移调</a>
